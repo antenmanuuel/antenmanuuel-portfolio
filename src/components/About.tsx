@@ -184,7 +184,7 @@ const About = () => {
                 <div>
                   <h4 className="text-xl font-semibold mb-2 text-foreground">Stony Brook Computing Society</h4>
                   <p className="text-muted-foreground group-hover:text-foreground transition-colors duration-300">
-                    As an active member of the Stony Brook Computing Society, I collaborate with fellow CS enthusiasts on coding challenges and hackathon projects. The society provides a supportive community where we share knowledge, discuss emerging technologies, and organize workshops to help members develop practical skills that complement our academic coursework.
+                    As a former member of the Stony Brook Computing Society during my computer science studies, I collaborated with fellow CS enthusiasts on coding challenges and hackathon projects. The society provided a supportive community where we shared knowledge, discussed emerging technologies, and organized workshops to help members develop practical skills that complemented our academic coursework.
                   </p>
                 </div>
               </div>
@@ -200,7 +200,7 @@ const About = () => {
                 <div>
                   <h4 className="text-xl font-semibold mb-2 text-foreground">Artificial Intelligence Club</h4>
                   <p className="text-muted-foreground group-hover:text-foreground transition-colors duration-300">
-                    Through the AI Club, I explore cutting-edge developments in machine learning and artificial intelligence. We work on projects ranging from computer vision applications to natural language processing models. The club hosts guest speakers from industry and academia, providing valuable insights into real-world AI applications and research opportunities that have directly influenced my interest in NLP and attention mechanisms.
+                    As a former member of the AI Club, I explored cutting-edge developments in machine learning and artificial intelligence. We worked on projects ranging from computer vision applications to natural language processing models. The club hosted guest speakers from industry and academia, providing valuable insights into real-world AI applications and research opportunities that directly influenced my interest in NLP and attention mechanisms.
                   </p>
                 </div>
               </div>
