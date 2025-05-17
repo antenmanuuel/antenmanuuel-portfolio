@@ -62,7 +62,7 @@ const About = () => {
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl" />
                 <h3 className="text-lg font-semibold mb-2 text-foreground">Academic Journey</h3>
                 <p className="text-base relative z-10 text-muted-foreground group-hover:text-foreground transition-colors duration-300">
-                  I am currently pursuing a degree in Computer Science at Stony Brook University, graduating in May 2026. My academic journey has equipped me with strong foundations in software engineering, algorithms, and machine learning.
+                  I am a Computer Science graduate from Stony Brook University, having completed my degree in May 2025. My academic journey has equipped me with strong foundations in software engineering, algorithms, and machine learning.
                 </p>
               </div>
 
