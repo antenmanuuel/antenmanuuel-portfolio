@@ -5,13 +5,15 @@ const Projects = () => {
       description: "A hospital management tool for real-time resource tracking and staff coordination. Features instant updates with Socket.IO, deployed on Heroku using CI/CD pipelines for seamless updates and high reliability.",
       technologies: ["React.js", "Express.js", "MongoDB", "Node.js", "Socket.io", "Heroku", "Github CI/CD", "Tailwind CSS", "JavaScript", "Material-UI"
       ],
-      link: "https://github.com/antenmanuuel/Medical360"
+      link: "https://github.com/antenmanuuel/Medical360",
+      liveLink: "https://medical360-d65d823d7d75.herokuapp.com/"
     },
     {
       title: "Bert Attention Visualizer",
       description: "A web-based tool designed to visualize attention patterns in BERT and RoBERTa models, helping users explore how these models process and interpret text.",
       technologies: ["React.js", "FastAPI", "D3.js", "Tailwind CSS", "Python", "JavaScript", "Vercel", "Hugging Face", "Pytorch", "Numpy", "Pandas", "Scikit-learn", "Docker", "Transformers"],
-      link: "https://github.com/Team-Lasso/bert-attention-visualizer"
+      link: "https://github.com/Team-Lasso/bert-attention-visualizer",
+      liveLink: "https://bert-attention-visualizer.vercel.app/"
     },
     {
       title: "Dev Collab Net",
@@ -23,7 +25,8 @@ const Projects = () => {
       "title": "P4SBU",
       "description": "A full-stack parking management system for Stony Brook University, optimizing space allocation using Dijkstra's algorithm to reduce search time by 37%. Features real-time navigation with Google Maps API and secure payments via Stripe API, processing 200+ transactions monthly with a 98% success rate. Deployed on Heroku with GitHub Actions, ensuring 99.9% uptime.",
       "technologies": ["React.js", "Express.js", "MongoDB", "JavaScript", "Mapbox API", "Heroku", "GitHub Actions", "Stripe API"],
-      "link": "https://github.com/antenmanuuel/p4sbu-sbu11"
+      "link": "https://github.com/antenmanuuel/p4sbu-sbu11",
+      "liveLink": "https://p4sbu-parking-app-8897a44819c2.herokuapp.com/"
     }
 
   ];
@@ -71,30 +74,54 @@ const Projects = () => {
                   ))}
                 </div>
 
-                {/* GitHub Link with Hover Effect */}
-                <a
-                  href={project.link}
-                  className="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-medium group/link relative overflow-hidden"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg
-                    className="w-5 h-5 transition-transform group-hover/link:rotate-12 duration-300"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
+                {/* Project Links */}
+                <div className="flex flex-wrap gap-4">
+                  {/* GitHub Link */}
+                  <a
+                    href={project.link}
+                    className="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-medium group/link relative overflow-hidden"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"
-                    />
-                  </svg>
-                  <span className="relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-primary after:origin-left after:scale-x-0 after:transition-transform group-hover/link:after:scale-x-100">
-                    View on GitHub
-                  </span>
-                </a>
+                    <svg
+                      className="w-5 h-5 transition-transform group-hover/link:rotate-12 duration-300"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                    </svg>
+                    <span className="relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-primary after:origin-left after:scale-x-0 after:transition-transform group-hover/link:after:scale-x-100">
+                      GitHub
+                    </span>
+                  </a>
+
+                  {/* Live Website Link */}
+                  {project.liveLink && (
+                    <a
+                      href={project.liveLink}
+                      className="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-medium group/link relative overflow-hidden"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <svg
+                        className="w-5 h-5 transition-transform group-hover/link:scale-110 duration-300"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                        />
+                      </svg>
+                      <span className="relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-primary after:origin-left after:scale-x-0 after:transition-transform group-hover/link:after:scale-x-100">
+                        Live Demo
+                      </span>
+                    </a>
+                  )}
+                </div>
               </div>
 
               {/* Background Gradient Effect */}
