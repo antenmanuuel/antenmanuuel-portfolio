@@ -20,12 +20,22 @@ const Hero = () => {
                     'Hi, I\'m',
                     1000,
                     'Hi, I\'m\nAnten Manuuel',
-                    2000,
+                    3000,
+                    'Hi, I\'m',
+                    1000,
+                    'Hi, I\'m\nAnten Manuuel',
+                    3000,
                   ]}
                   wrapper="span"
                   speed={50}
-                  style={{ whiteSpace: 'pre-line' }}
-                  repeat={0}
+                  style={{ 
+                    whiteSpace: 'pre-line',
+                    background: 'linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text'
+                  }}
+                  repeat={Infinity}
                   cursor={false}
                 />
                 <span className="ml-3 animate-bounce-gentle">👋</span>
@@ -36,7 +46,7 @@ const Hero = () => {
               <div className="text-2xl md:text-3xl text-muted-foreground h-20 flex items-center justify-center lg:justify-start">
                 <TypeAnimation
                   sequence={[
-                    3000, // Wait for name animation to complete
+                    5000, // Wait for name animation to complete first cycle
                     'Fresh Computer Science Graduate',
                     2000,
                     'Aspiring Software Engineer',
