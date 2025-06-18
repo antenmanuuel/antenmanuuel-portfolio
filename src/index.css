@@ -159,7 +159,7 @@
 
 .card-hover::before {
   content: '';
-  @apply absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 transition-opacity duration-300 rounded-inherit;
+  @apply absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 transition-opacity duration-300 rounded-lg;
 }
 
 .card-hover:hover::before {
