@@ -10,7 +10,7 @@ const Hero = () => {
       <div className="absolute bottom-20 left-20 w-96 h-96 bg-accent/10 rounded-full blur-3xl"></div>
 
       <div className="max-w-7xl mx-auto relative z-10">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-20 items-center">
           {/* Content */}
           <div className="text-center lg:text-left space-y-8">
             <div className="animate-fade-in-up">
@@ -112,7 +112,7 @@ const Hero = () => {
 
           {/* Profile Image */}
           <div className="order-first lg:order-last animate-fade-in-up animate-delay-100">
-            <div className="relative">
+            <div className="relative max-w-md mx-auto">
               <div className="w-80 h-80 lg:w-96 lg:h-96 mx-auto rounded-3xl overflow-hidden shadow-2xl border-4 border-primary/20">
                 <img
                   src="/images/profile.jpg"
