@@ -35,7 +35,7 @@ const Skills = () => {
     {
       title: "Frameworks & Libraries",
       icon: Server,
-      color: "from-green-500 to-emerald-500",
+      color: "from-emerald-500 to-teal-500",
       skills: [
         { name: "React.js", level: 95, icon: "⚛️" },
         { name: "Node.js", level: 90, icon: "🟢" },
@@ -98,48 +98,53 @@ const Skills = () => {
   ];
 
   return (
-    <section id="skills" className="py-20 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-slate-900 dark:to-slate-800 relative overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute top-20 left-20 w-72 h-72 bg-indigo-400/10 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 right-20 w-96 h-96 bg-purple-400/10 rounded-full blur-3xl"></div>
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center mb-16">
-          <Badge className="mb-4 bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200 px-4 py-2">
+    <section id="skills" className="section-padding bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-900 noise-texture">
+      <div className="container-padding">
+        <div className="text-center mb-20 animate-fade-in-up">
+          <Badge className="mb-6 bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300 px-6 py-2 text-sm font-medium">
             Technical Expertise
           </Badge>
-          <h2 className="text-4xl lg:text-6xl font-black mb-6">
-            <span className="text-slate-900 dark:text-white">Skills & </span>
-            <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Technologies</span>
+          <h2 className="text-heading-1 text-high-contrast mb-6">
+            Skills &{' '}
+            <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+              Technologies
+            </span>
           </h2>
-          <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto">
+          <p className="text-body-large text-medium-contrast max-w-3xl mx-auto">
             A comprehensive toolkit built through academic studies, research, and hands-on experience
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {skillCategories.map((category, index) => (
-            <Card key={index} className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+            <Card key={index} className="card-interactive group animate-fade-in-up" style={{ animationDelay: `${index * 0.1}s` }}>
               <CardHeader className="pb-4">
-                <div className="flex items-center gap-3">
-                  <div className={`p-3 bg-gradient-to-r ${category.color} rounded-xl`}>
+                <div className="flex items-center gap-4">
+                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${category.color} flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
                     <category.icon className="w-6 h-6 text-white" />
                   </div>
-                  <CardTitle className="text-xl font-bold text-slate-900 dark:text-white">{category.title}</CardTitle>
+                  <CardTitle className="text-xl font-bold text-high-contrast">{category.title}</CardTitle>
                 </div>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
+                <div className="space-y-6">
                   {category.skills.map((skill, skillIndex) => (
-                    <div key={skillIndex} className="space-y-2">
+                    <div key={skillIndex} className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-sm font-semibold flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                          <span>{skill.icon}</span>
+                        <span className="text-sm font-semibold flex items-center gap-2 text-medium-contrast">
+                          <span className="text-base">{skill.icon}</span>
                           {skill.name}
                         </span>
-                        <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">{skill.level}%</span>
+                        <span className="text-sm text-low-contrast font-medium">{skill.level}%</span>
                       </div>
-                      <Progress value={skill.level} className="h-2" />
+                      <div className="relative">
+                        <div className="h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                          <div 
+                            className={`h-full bg-gradient-to-r ${category.color} rounded-full transition-all duration-1000 ease-out`}
+                            style={{ width: `${skill.level}%` }}
+                          />
+                        </div>
+                      </div>
                     </div>
                   ))}
                 </div>

@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ThemeToggle } from './ThemeToggle';
-import { FileText, Menu } from 'lucide-react';
+import { FileText, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -26,20 +25,24 @@ const Navigation = () => {
     { label: 'Contact', href: '#contact' },
   ];
 
-  const NavLinks = () => (
+  const NavLinks = ({ mobile = false }) => (
     <>
       {navItems.map((item) => (
         <a
           key={item.label}
           href={item.href}
-          className="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all hover:scale-105 font-semibold relative group"
+          className={`text-medium-contrast hover:text-primary transition-all duration-200 font-medium relative group ${
+            mobile ? 'block py-3 px-4 rounded-xl hover:bg-accent' : ''
+          }`}
           onClick={() => setIsMobileMenuOpen(false)}
         >
           {item.label}
-          <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+          {!mobile && (
+            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
+          )}
         </a>
       ))}
-      <Button asChild variant="outline" className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white font-semibold">
+      <Button asChild className="btn-primary">
         <a
           href="https://drive.google.com/file/d/1hPCqksK4iDhtRClZhwxcocL1b6yCmLsv/view?usp=sharing"
           target="_blank"
@@ -54,43 +57,60 @@ const Navigation = () => {
   );
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${
-      isScrolled 
-        ? 'bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-xl border-b border-slate-200 dark:border-slate-700 py-4' 
-        : 'bg-transparent py-6'
-    }`}>
-      <div className="container mx-auto flex justify-between items-center px-6">
-        <a
-          href="#"
-          className="text-3xl font-black bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent hover:scale-105 transition-all"
-        >
-          Anten Manuuel
-        </a>
+    <>
+      <nav className={`fixed w-full z-50 transition-all duration-300 ${
+        isScrolled 
+          ? 'glass border-b border-white/20 dark:border-slate-700/50 py-4' 
+          : 'bg-transparent py-6'
+      }`}>
+        <div className="container-padding">
+          <div className="flex justify-between items-center">
+            {/* Logo */}
+            <a
+              href="#"
+              className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent hover-scale focus-ring rounded-lg"
+            >
+              Anten Manuuel
+            </a>
 
-        <div className="flex items-center gap-6">
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            <NavLinks />
-          </div>
+            {/* Desktop Navigation */}
+            <div className="hidden lg:flex items-center space-x-8">
+              <NavLinks />
+            </div>
 
-          <ThemeToggle />
-
-          {/* Mobile Navigation */}
-          <Sheet>
-            <SheetTrigger asChild className="md:hidden">
-              <Button variant="outline" size="icon" className="border-slate-300 dark:border-slate-600">
-                <Menu className="h-6 w-6" />
+            {/* Mobile Menu Button & Theme Toggle */}
+            <div className="flex items-center gap-4">
+              <ThemeToggle />
+              
+              <Button
+                variant="ghost"
+                size="icon"
+                className="lg:hidden focus-ring"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              >
+                {isMobileMenuOpen ? (
+                  <X className="h-6 w-6" />
+                ) : (
+                  <Menu className="h-6 w-6" />
+                )}
               </Button>
-            </SheetTrigger>
-            <SheetContent className="bg-white dark:bg-slate-900">
-              <div className="flex flex-col space-y-6 mt-8">
-                <NavLinks />
-              </div>
-            </SheetContent>
-          </Sheet>
+            </div>
+          </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+
+      {/* Mobile Menu Overlay */}
+      {isMobileMenuOpen && (
+        <div className="fixed inset-0 z-40 lg:hidden">
+          <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setIsMobileMenuOpen(false)} />
+          <div className="fixed top-0 right-0 h-full w-80 max-w-[80vw] glass border-l border-white/20 dark:border-slate-700/50 p-6 pt-24">
+            <div className="flex flex-col space-y-4">
+              <NavLinks mobile />
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 };
 

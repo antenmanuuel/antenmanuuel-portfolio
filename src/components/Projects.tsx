@@ -1,7 +1,7 @@
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ExternalLink, Github, Star, TrendingUp } from 'lucide-react';
+import { ExternalLink, Github, Star, TrendingUp, Zap } from 'lucide-react';
 
 const Projects = () => {
   const projects = [
@@ -25,7 +25,7 @@ const Projects = () => {
       featured: true,
       impact: "37% search time reduction, 200+ monthly transactions",
       category: "Full-Stack Application",
-      color: "from-green-500 to-emerald-500"
+      color: "from-emerald-500 to-teal-500"
     },
     {
       title: "Medical360",
@@ -49,7 +49,7 @@ const Projects = () => {
   ];
 
   const ProjectCard = ({ project, featured = false }) => (
-    <Card className={`group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:scale-105 hover:-translate-y-2 ${featured ? 'lg:col-span-2' : ''}`}>
+    <Card className={`card-interactive group overflow-hidden ${featured ? 'lg:col-span-2' : ''}`}>
       {/* Featured badge */}
       {featured && (
         <div className="absolute top-6 right-6 z-20">
@@ -62,16 +62,17 @@ const Projects = () => {
 
       {/* Category badge */}
       <div className="absolute top-6 left-6 z-20">
-        <Badge className="bg-white/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 backdrop-blur-sm border border-slate-200 dark:border-slate-600">
+        <Badge className="glass text-medium-contrast backdrop-blur-sm border border-white/30 dark:border-slate-600/30">
           {project.category}
         </Badge>
       </div>
 
       {/* Project Header */}
-      <div className={`relative p-8 bg-gradient-to-br ${project.color} text-white`}>
-        <div className="absolute inset-0 bg-black/10"></div>
+      <div className={`relative p-8 bg-gradient-to-br ${project.color} text-white overflow-hidden`}>
+        <div className="absolute inset-0 bg-black/10" />
+        <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl transform translate-x-16 -translate-y-16" />
         <div className="relative z-10 pt-8">
-          <h3 className={`${featured ? 'text-3xl lg:text-4xl' : 'text-2xl lg:text-3xl'} font-bold mb-3`}>
+          <h3 className={`${featured ? 'text-3xl lg:text-4xl' : 'text-2xl lg:text-3xl'} font-bold mb-4`}>
             {project.title}
           </h3>
           {project.impact && (
@@ -85,7 +86,7 @@ const Projects = () => {
 
       {/* Project Content */}
       <CardContent className="p-8">
-        <p className={`text-slate-600 dark:text-slate-400 mb-6 ${featured ? 'text-lg' : 'text-base'} leading-relaxed`}>
+        <p className={`text-medium-contrast mb-6 ${featured ? 'text-lg' : 'text-base'} leading-relaxed`}>
           {project.description}
         </p>
 
@@ -103,17 +104,17 @@ const Projects = () => {
 
         {/* Project Links */}
         <div className="flex flex-wrap gap-4">
-          <Button asChild className="bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100">
+          <Button asChild className="btn-primary group">
             <a href={project.link} target="_blank" rel="noopener noreferrer">
-              <Github className="w-5 h-5 mr-2" />
+              <Github className="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform" />
               View Code
             </a>
           </Button>
 
           {project.liveLink && (
-            <Button asChild variant="outline" className="border-2 border-slate-300 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500">
+            <Button asChild className="btn-secondary group">
               <a href={project.liveLink} target="_blank" rel="noopener noreferrer">
-                <ExternalLink className="w-5 h-5 mr-2" />
+                <ExternalLink className="w-5 h-5 mr-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                 Live Demo
               </a>
             </Button>
@@ -127,46 +128,51 @@ const Projects = () => {
   const otherProjects = projects.filter(p => !p.featured);
 
   return (
-    <section id="projects" className="py-20 bg-white dark:bg-slate-900 relative overflow-hidden">
-      {/* Background elements */}
-      <div className="absolute top-20 right-20 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 left-20 w-96 h-96 bg-purple-400/10 rounded-full blur-3xl"></div>
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center mb-16">
-          <Badge className="mb-4 bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 px-4 py-2">
+    <section id="projects" className="section-padding bg-gradient-to-br from-slate-50 to-white dark:from-slate-900 dark:to-slate-800 noise-texture">
+      <div className="container-padding">
+        <div className="text-center mb-20 animate-fade-in-up">
+          <Badge className="mb-6 bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 px-6 py-2 text-sm font-medium">
             Portfolio
           </Badge>
-          <h2 className="text-4xl lg:text-6xl font-black mb-6">
-            <span className="text-slate-900 dark:text-white">Featured </span>
-            <span className="bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">Projects</span>
+          <h2 className="text-heading-1 text-high-contrast mb-6">
+            Featured{' '}
+            <span className="bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent">
+              Projects
+            </span>
           </h2>
-          <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto">
+          <p className="text-body-large text-medium-contrast max-w-3xl mx-auto">
             Showcasing full-stack development, AI research, and system optimization through real-world applications
           </p>
         </div>
 
         {/* Featured Projects */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-20">
           {featuredProjects.map((project, index) => (
-            <ProjectCard key={index} project={project} featured={true} />
+            <div key={index} className="animate-fade-in-up" style={{ animationDelay: `${index * 0.2}s` }}>
+              <ProjectCard project={project} featured={true} />
+            </div>
           ))}
         </div>
 
         {/* Other Projects */}
-        <div className="space-y-8">
-          <div className="text-center">
-            <h3 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">
-              Other Notable Projects
-            </h3>
-            <p className="text-slate-600 dark:text-slate-400">
+        <div className="space-y-12">
+          <div className="text-center animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+            <div className="flex items-center justify-center gap-3 mb-6">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-600 to-slate-800 flex items-center justify-center">
+                <Zap className="w-5 h-5 text-white" />
+              </div>
+              <h3 className="text-heading-3 text-high-contrast">Other Notable Projects</h3>
+            </div>
+            <p className="text-body text-medium-contrast">
               Additional projects demonstrating diverse technical skills
             </p>
           </div>
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {otherProjects.map((project, index) => (
-              <ProjectCard key={index} project={project} />
+              <div key={index} className="animate-fade-in-up" style={{ animationDelay: `${(index + 2) * 0.2}s` }}>
+                <ProjectCard project={project} />
+              </div>
             ))}
           </div>
         </div>
