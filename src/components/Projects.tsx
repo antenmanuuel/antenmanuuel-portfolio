@@ -1,4 +1,4 @@
-import { ExternalLink, Github, Calendar, Users, Star } from 'lucide-react';
+import { ExternalLink, Github, Star } from 'lucide-react';
 
 const Projects = () => {
   const projects = [
@@ -9,7 +9,6 @@ const Projects = () => {
       link: "https://github.com/antenmanuuel/Medical360",
       liveLink: "https://medical360-d65d823d7d75.herokuapp.com/",
       featured: true,
-      stats: { users: "500+", uptime: "99%" },
       category: "Full-Stack"
     },
     {
@@ -19,7 +18,6 @@ const Projects = () => {
       link: "https://github.com/Team-Lasso/bert-attention-visualizer",
       liveLink: "https://bert-attention-visualizer.vercel.app/",
       featured: true,
-      stats: { efficiency: "20%", models: "4+" },
       category: "Machine Learning"
     },
     {
@@ -27,7 +25,6 @@ const Projects = () => {
       description: "A StackOverflow-inspired platform with reputation scoring, user profiles, tagging, and comments to foster community engagement. Features a scalable RESTful API for fast interactions and secure user authentication with bcrypt and custom middleware.",
       technologies: ["React.js", "Express.js", "MongoDB", "Node.js", "JavaScript", "Tailwind CSS", "Material-UI"],
       link: "https://github.com/antenmanuuel/DevCollabNet",
-      stats: { features: "10+", security: "bcrypt" },
       category: "Web Platform"
     },
     {
@@ -36,7 +33,6 @@ const Projects = () => {
       technologies: ["React.js", "Express.js", "MongoDB", "JavaScript", "Mapbox API", "Heroku", "GitHub Actions", "Stripe API"],
       link: "https://github.com/antenmanuuel/p4sbu-sbu11",
       liveLink: "https://p4sbu-parking-app-8897a44819c2.herokuapp.com/",
-      stats: { efficiency: "37%", success: "98%" },
       category: "University System"
     }
   ];
@@ -104,18 +100,6 @@ const Projects = () => {
                     <p className="text-muted-foreground leading-relaxed mb-6">
                       {project.description}
                     </p>
-
-                    {/* Stats */}
-                    {project.stats && (
-                      <div className="flex flex-wrap gap-4 mb-6">
-                        {Object.entries(project.stats).map(([key, value]) => (
-                          <div key={key} className="flex items-center gap-2 px-3 py-2 rounded-xl bg-muted/50">
-                            <span className="text-xs text-muted-foreground capitalize">{key}:</span>
-                            <span className="text-sm font-semibold text-foreground">{value}</span>
-                          </div>
-                        ))}
-                      </div>
-                    )}
 
                     {/* Links */}
                     <div className="flex flex-wrap gap-3">
