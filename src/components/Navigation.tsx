@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { ThemeToggle } from './ThemeToggle';
 import { FileText, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -78,14 +77,12 @@ const Navigation = () => {
               <NavLinks />
             </div>
 
-            {/* Mobile Menu Button & Theme Toggle */}
-            <div className="flex items-center gap-4">
-              <ThemeToggle />
-              
+            {/* Mobile Menu Button */}
+            <div className="lg:hidden">
               <Button
                 variant="ghost"
                 size="icon"
-                className="lg:hidden focus-ring"
+                className="focus-ring"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               >
                 {isMobileMenuOpen ? (
