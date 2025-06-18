@@ -1,158 +1,66 @@
 import { TypeAnimation } from 'react-type-animation';
-import { ArrowDown, Download, Github, Linkedin, Mail, MapPin, Calendar, Sparkles } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-white via-gray-50 to-gray-100 dark:from-black dark:via-gray-900 dark:to-black noise-texture">
-      {/* Background Elements */}
-      <div className="absolute inset-0 grid-pattern opacity-40" />
-      
-      {/* Floating Elements */}
-      <div className="absolute top-20 left-20 w-72 h-72 bg-gradient-to-br from-black/10 to-gray-900/10 rounded-full blur-3xl animate-float" />
-      <div className="absolute bottom-20 right-20 w-96 h-96 bg-gradient-to-br from-gray-800/10 to-black/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-br from-gray-700/5 to-black/5 rounded-full blur-2xl animate-float" style={{ animationDelay: '4s' }} />
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Animated background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-primary/10 to-background animate-gradient">
+        <div className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: 'linear-gradient(135deg, #000 25%, transparent 25%) -10px 0/ 20px 20px, linear-gradient(225deg, #000 25%, transparent 25%) -10px 0/ 20px 20px, linear-gradient(315deg, #000 25%, transparent 25%) 0px 0/ 20px 20px, linear-gradient(45deg, #000 25%, transparent 25%) 0px 0/ 20px 20px'
+          }}>
+        </div>
+      </div>
 
-      <div className="container-padding relative z-10">
-        <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
-          {/* Content Section */}
-          <div className="lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left space-y-8">
-            {/* Main Heading */}
-            <div className="space-y-4 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-              <h1 className="text-display text-high-contrast leading-none">
-                Hi, I'm{' '}
-                <span className="bg-gradient-to-r from-black via-gray-800 to-black bg-clip-text text-transparent">
-                  Anten
-                </span>
-              </h1>
-              
-              {/* Animated Role */}
-              <div className="text-heading-2 text-medium-contrast min-h-[80px] flex items-center justify-center lg:justify-start">
-                <TypeAnimation
-                  sequence={[
-                    'Full-Stack Developer',
-                    2000,
-                    'AI/ML Researcher',
-                    2000,
-                    'Software Engineer',
-                    2000,
-                    'Problem Solver',
-                    2000,
-                  ]}
-                  wrapper="span"
-                  speed={50}
-                  repeat={Infinity}
-                />
-              </div>
-            </div>
-
-            {/* Description */}
-            <p className="text-body-large text-medium-contrast max-w-2xl leading-relaxed animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-              Computer Science graduate passionate about creating innovative solutions at the intersection of{' '}
-              <span className="text-black dark:text-gray-400 font-medium">AI research</span> and{' '}
-              <span className="text-gray-800 dark:text-gray-300 font-medium">full-stack development</span>.
-            </p>
-
-            {/* Quick Info */}
-            <div className="flex flex-wrap gap-6 text-caption animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-gray-600" />
-                <span>New York, USA</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-gray-700" />
-                <span>CS Graduate 2025</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-black" />
-                <span>3+ Years Experience</span>
-              </div>
-            </div>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
-              <Button
-                asChild
-                size="lg"
-                className="btn-primary hover-glow group"
-              >
-                <a
-                  href="https://drive.google.com/file/d/1hPCqksK4iDhtRClZhwxcocL1b6yCmLsv/view?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Download className="w-5 h-5 mr-2 group-hover:animate-bounce" />
-                  Download Resume
-                </a>
-              </Button>
-              
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="btn-secondary hover-glow"
-              >
-                <a href="#contact">
-                  <Mail className="w-5 h-5 mr-2" />
-                  Get In Touch
-                </a>
-              </Button>
-            </div>
-
-            {/* Social Links */}
-            <div className="flex gap-4 animate-fade-in-up" style={{ animationDelay: '1s' }}>
-              {[
-                { href: "https://github.com/antenmanuuel", icon: Github, label: "GitHub" },
-                { href: "https://www.linkedin.com/in/anten-manuuel/", icon: Linkedin, label: "LinkedIn" },
-                { href: "mailto:antenmanuuel01@gmail.com", icon: Mail, label: "Email" }
-              ].map(({ href, icon: Icon, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target={href.startsWith('mailto:') ? undefined : "_blank"}
-                  rel={href.startsWith('mailto:') ? undefined : "noopener noreferrer"}
-                  className="p-3 glass rounded-xl hover-lift hover-glow focus-ring group"
-                  aria-label={label}
-                >
-                  <Icon className="w-6 h-6 text-medium-contrast group-hover:text-black transition-colors" />
-                </a>
-              ))}
-            </div>
+      <div className="max-w-3xl mx-auto text-center px-4 relative z-10">
+        <div className="flex flex-col items-center gap-6 mb-8">
+          <div className="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-primary/20 flex-shrink-0 bg-primary/5 transition-all duration-500 hover:scale-105">
+            <img
+              src="/images/profile.jpg"
+              alt="Profile"
+              className="w-full h-full object-cover"
+            />
           </div>
-
-          {/* Profile Image */}
-          <div className="lg:w-1/2 flex justify-center animate-scale-in" style={{ animationDelay: '0.4s' }}>
-            <div className="relative">
-              {/* Glow Effect */}
-              <div className="absolute -inset-8 bg-gradient-to-r from-black/20 to-gray-900/20 rounded-full blur-3xl animate-pulse-glow" />
-              
-              {/* Main Image Container */}
-              <div className="relative w-80 h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden glass border-4 border-white/50 dark:border-gray-700/50 hover-lift">
-                <img
-                  src="/images/profile.jpg"
-                  alt="Anten Manuuel"
-                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
-                />
-              </div>
-              
-              {/* Floating Badges */}
-              <div className="absolute -top-4 -right-4 glass rounded-2xl px-4 py-2 animate-float">
-                <span className="text-sm font-medium text-black dark:text-gray-400">CS Graduate</span>
-              </div>
-              <div className="absolute -bottom-4 -left-4 glass rounded-2xl px-4 py-2 animate-float" style={{ animationDelay: '2s' }}>
-                <span className="text-sm font-medium text-gray-800 dark:text-gray-300">3+ Years</span>
-              </div>
+          <div>
+            <h1 className="flex items-center justify-center gap-3 text-4xl md:text-6xl font-bold mb-4 text-primary animate-slide-up whitespace-nowrap">
+              Hi, I'm Anten Manuuel
+              <span className="animate-wave inline-block">👋</span>
+            </h1>
+            <div className="text-xl text-muted-foreground h-[32px] animate-fade-in">
+              <TypeAnimation
+                sequence={[
+                  'Aspiring Software Engineer',
+                  1000,
+                  'Former Machine Learning Researcher',
+                  1000,
+                  'Former Walgreens Software Engineer Intern',
+                  1000,
+                  'Computer Science Graduate',
+                  1000,
+                ]}
+                wrapper="span"
+                speed={50}
+                repeat={Infinity}
+              />
             </div>
           </div>
         </div>
-
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-smooth-bounce">
-          <div className="flex flex-col items-center gap-2 text-low-contrast">
-            <span className="text-caption font-medium">Scroll to explore</span>
-            <ArrowDown className="w-5 h-5" />
-          </div>
+        <div className="flex justify-center gap-4 mb-8 animate-slide-up">
+          <a href="https://github.com/antenmanuuel" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-primary transition-colors hover:scale-110 transform duration-300">
+            <svg className="w-8 h-8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" /></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/anten-manuuel/" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-primary transition-colors hover:scale-110 transform duration-300">
+            <svg className="w-8 h-8" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
+          </a>
         </div>
+        <a
+          href="https://drive.google.com/file/d/1hPCqksK4iDhtRClZhwxcocL1b6yCmLsv/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block bg-primary text-primary-foreground px-8 py-3 rounded-full text-lg font-semibold hover:bg-primary/90 transition-colors shadow-lg hover:shadow-xl animate-bounce-slow"
+        >
+          View Resume
+        </a>
       </div>
     </section>
   );
