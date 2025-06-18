@@ -36,7 +36,7 @@ const HomePage = () => {
       <Hero />
       <About />
 
-      {/* Education Section */}
+      {/* Education Section - Enhanced with Logo Support */}
       <section id="education" className="section-padding">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-20 animate-fade-in-up">
@@ -54,31 +54,59 @@ const HomePage = () => {
                 key={index}
                 className={`group animate-fade-in-up animate-delay-${(index + 1) * 100}`}
               >
-                <div className="p-10 lg:p-12 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle">
-                  {/* Header Section */}
-                  <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 mb-10">
-                    <div className="flex items-start gap-6">
-                      <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center text-3xl border border-border flex-shrink-0">
-                        🎓
-                      </div>
-                      <div>
-                        <h3 className="text-3xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
-                          {edu.degree}
-                        </h3>
-                        <p className="text-xl text-muted-foreground font-semibold mb-4">{edu.institution}</p>
-                        <div className="mb-4">
-                          <p className="text-lg text-muted-foreground leading-relaxed">{edu.specialization}</p>
+                <div className="p-8 lg:p-10 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle">
+                  {/* Enhanced Header Section with Logo Support */}
+                  <div className="mb-10">
+                    <div className="flex flex-col xl:flex-row xl:items-start xl:justify-between gap-6">
+                      {/* Education Info with Logo */}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start gap-5 mb-6">
+                          {/* University Logo with Fallback */}
+                          <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center border border-border flex-shrink-0 overflow-hidden">
+                            {edu.logo ? (
+                              <img
+                                src={edu.logo}
+                                alt={`${edu.institution} logo`}
+                                className="w-full h-full object-contain p-2"
+                                onError={(e) => {
+                                  // Fallback to emoji if logo fails to load
+                                  const target = e.target as HTMLImageElement;
+                                  const parent = target.parentElement;
+                                  if (parent) {
+                                    parent.innerHTML = `<span class="text-3xl">${edu.logoFallback}</span>`;
+                                  }
+                                }}
+                              />
+                            ) : (
+                              <span className="text-3xl">{edu.logoFallback}</span>
+                            )}
+                          </div>
+                          
+                          <div className="min-w-0 flex-1">
+                            <h3 className="text-2xl lg:text-3xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors leading-tight">
+                              {edu.degree}
+                            </h3>
+                            <p className="text-lg lg:text-xl text-muted-foreground font-semibold mb-4">
+                              {edu.institution}
+                            </p>
+                            <div className="mb-4">
+                              <p className="text-base lg:text-lg text-muted-foreground leading-relaxed">
+                                {edu.specialization}
+                              </p>
+                            </div>
+                          </div>
                         </div>
                       </div>
-                    </div>
 
-                    <div className="flex flex-col gap-3 lg:items-end">
-                      <span className="px-6 py-3 text-sm bg-primary/10 text-primary rounded-2xl font-semibold border border-primary/20 whitespace-nowrap">
-                        {edu.period}
-                      </span>
-                      <span className="px-6 py-3 text-sm bg-accent/10 text-accent rounded-2xl font-semibold border border-accent/20 whitespace-nowrap">
-                        Recent Graduate
-                      </span>
+                      {/* Period and Status Badges */}
+                      <div className="flex flex-col gap-3 xl:items-end xl:ml-6">
+                        <span className="px-6 py-3 text-sm bg-primary/10 text-primary rounded-2xl font-semibold border border-primary/20 whitespace-nowrap">
+                          {edu.period}
+                        </span>
+                        <span className="px-6 py-3 text-sm bg-accent/10 text-accent rounded-2xl font-semibold border border-accent/20 whitespace-nowrap">
+                          Recent Graduate
+                        </span>
+                      </div>
                     </div>
                   </div>
 

@@ -5,6 +5,8 @@ const Experience = () => {
       institution: "Stony Brook University",
       period: "Spring 2022 - May 2025",
       specialization: "Artificial Intelligence and Data Science",
+      logo: "/images/stony-brook-logo.png", // Optional university logo
+      logoFallback: "🎓", // Fallback emoji if logo fails to load
       coursework: [
         "System Fundamentals I",
         "System Fundamentals II", 
