@@ -7,47 +7,47 @@
 @layer base {
   :root {
     --background: 255 255 255;
-    --foreground: 15 23 42;
+    --foreground: 0 0 0;
     --card: 255 255 255;
-    --card-foreground: 15 23 42;
+    --card-foreground: 0 0 0;
     --popover: 255 255 255;
-    --popover-foreground: 15 23 42;
-    --primary: 15 23 42;
+    --popover-foreground: 0 0 0;
+    --primary: 0 0 0;
     --primary-foreground: 255 255 255;
     --secondary: 248 250 252;
-    --secondary-foreground: 15 23 42;
+    --secondary-foreground: 0 0 0;
     --muted: 248 250 252;
     --muted-foreground: 100 116 139;
     --accent: 241 245 249;
-    --accent-foreground: 15 23 42;
+    --accent-foreground: 0 0 0;
     --destructive: 239 68 68;
     --destructive-foreground: 255 255 255;
     --border: 226 232 240;
     --input: 226 232 240;
-    --ring: 15 23 42;
+    --ring: 0 0 0;
     --radius: 0.75rem;
   }
 
   .dark {
-    --background: 2 6 23;
-    --foreground: 248 250 252;
-    --card: 15 23 42;
-    --card-foreground: 248 250 252;
-    --popover: 15 23 42;
-    --popover-foreground: 248 250 252;
-    --primary: 15 23 42;
+    --background: 0 0 0;
+    --foreground: 255 255 255;
+    --card: 10 10 10;
+    --card-foreground: 255 255 255;
+    --popover: 10 10 10;
+    --popover-foreground: 255 255 255;
+    --primary: 0 0 0;
     --primary-foreground: 255 255 255;
-    --secondary: 30 41 59;
-    --secondary-foreground: 248 250 252;
-    --muted: 30 41 59;
-    --muted-foreground: 148 163 184;
-    --accent: 51 65 85;
-    --accent-foreground: 248 250 252;
+    --secondary: 20 20 20;
+    --secondary-foreground: 255 255 255;
+    --muted: 20 20 20;
+    --muted-foreground: 163 163 163;
+    --accent: 30 30 30;
+    --accent-foreground: 255 255 255;
     --destructive: 239 68 68;
     --destructive-foreground: 255 255 255;
-    --border: 51 65 85;
-    --input: 51 65 85;
-    --ring: 15 23 42;
+    --border: 40 40 40;
+    --input: 40 40 40;
+    --ring: 0 0 0;
   }
 
   * {
@@ -152,11 +152,11 @@
 
   @keyframes pulse-glow {
     0%, 100% { 
-      box-shadow: 0 0 20px rgba(15, 23, 42, 0.4);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
       transform: scale(1);
     }
     50% { 
-      box-shadow: 0 0 40px rgba(15, 23, 42, 0.6);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
       transform: scale(1.02);
     }
   }
@@ -206,11 +206,11 @@
 
   /* Glass morphism */
   .glass {
-    @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-white/20 dark:border-slate-700/50;
+    @apply bg-white/80 dark:bg-black/80 backdrop-blur-xl border border-white/20 dark:border-gray-800/50;
   }
 
   .glass-card {
-    @apply bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl border border-white/30 dark:border-slate-700/30;
+    @apply bg-white/60 dark:bg-black/60 backdrop-blur-xl border border-white/30 dark:border-gray-700/30;
   }
 
   /* Hover effects */
@@ -223,12 +223,12 @@
   }
 
   .hover-glow {
-    @apply transition-all duration-300 ease-out hover:shadow-lg hover:shadow-slate-800/25;
+    @apply transition-all duration-300 ease-out hover:shadow-lg hover:shadow-black/25;
   }
 
   /* Focus states */
   .focus-ring {
-    @apply focus:outline-none focus:ring-2 focus:ring-slate-800 focus:ring-offset-2 focus:ring-offset-background;
+    @apply focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 focus:ring-offset-background;
   }
 
   /* Section spacing */
@@ -250,16 +250,16 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply bg-slate-300 dark:bg-slate-600 rounded-full;
+    @apply bg-slate-300 dark:bg-gray-600 rounded-full;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-slate-400 dark:bg-slate-500;
+    @apply bg-slate-400 dark:bg-gray-500;
   }
 
   /* Selection */
   ::selection {
-    @apply bg-slate-800/20 text-slate-900;
+    @apply bg-black/20 text-black;
   }
 
   /* Smooth transitions for theme switching */
@@ -269,33 +269,33 @@
 
   /* Better contrast for accessibility */
   .text-high-contrast {
-    @apply text-slate-900 dark:text-slate-50;
+    @apply text-black dark:text-white;
   }
 
   .text-medium-contrast {
-    @apply text-slate-700 dark:text-slate-300;
+    @apply text-gray-700 dark:text-gray-300;
   }
 
   .text-low-contrast {
-    @apply text-slate-500 dark:text-slate-400;
+    @apply text-gray-500 dark:text-gray-400;
   }
 
   /* Card styles */
   .card-elevated {
-    @apply bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-slate-200/50 dark:border-slate-700/50;
+    @apply bg-white dark:bg-black rounded-2xl shadow-lg border border-slate-200/50 dark:border-gray-800/50;
   }
 
   .card-interactive {
-    @apply card-elevated hover-lift hover:border-slate-800/20 dark:hover:border-slate-600/30 transition-all duration-500;
+    @apply card-elevated hover-lift hover:border-black/20 dark:hover:border-gray-600/30 transition-all duration-500;
   }
 
   /* Button styles */
   .btn-primary {
-    @apply bg-gradient-to-r from-slate-800 to-slate-900 text-white hover:from-slate-900 hover:to-black focus-ring rounded-xl px-6 py-3 font-medium transition-all duration-300 hover:scale-105;
+    @apply bg-gradient-to-r from-black to-gray-900 text-white hover:from-gray-900 hover:to-black focus-ring rounded-xl px-6 py-3 font-medium transition-all duration-300 hover:scale-105;
   }
 
   .btn-secondary {
-    @apply bg-transparent border-2 border-slate-800 text-slate-800 dark:text-slate-400 hover:bg-slate-800 hover:text-white dark:hover:bg-slate-800 dark:hover:text-white focus-ring rounded-xl px-6 py-3 font-medium transition-all duration-300;
+    @apply bg-transparent border-2 border-black text-black dark:text-gray-400 hover:bg-black hover:text-white dark:hover:bg-black dark:hover:text-white focus-ring rounded-xl px-6 py-3 font-medium transition-all duration-300;
   }
 
   .btn-ghost {
@@ -304,12 +304,12 @@
 
   /* Grid patterns */
   .grid-pattern {
-    background-image: radial-gradient(circle, rgba(15, 23, 42, 0.1) 1px, transparent 1px);
+    background-image: radial-gradient(circle, rgba(0, 0, 0, 0.1) 1px, transparent 1px);
     background-size: 24px 24px;
   }
 
   .dark .grid-pattern {
-    background-image: radial-gradient(circle, rgba(15, 23, 42, 0.2) 1px, transparent 1px);
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
   }
 
   /* Noise texture for depth */

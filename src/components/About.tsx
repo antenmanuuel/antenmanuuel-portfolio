@@ -4,32 +4,32 @@ import { Code, Brain, Users, Award, Target, Lightbulb, BookOpen, Coffee, Zap, Ro
 
 const About = () => {
   const stats = [
-    { label: "Years Experience", value: "3+", icon: Code, color: "text-blue-600" },
-    { label: "Projects Built", value: "15+", icon: Rocket, color: "text-blue-700" },
-    { label: "Technologies", value: "20+", icon: Brain, color: "text-blue-800" },
-    { label: "Collaborations", value: "10+", icon: Users, color: "text-blue-900" },
+    { label: "Years Experience", value: "3+", icon: Code, color: "text-black" },
+    { label: "Projects Built", value: "15+", icon: Rocket, color: "text-gray-800" },
+    { label: "Technologies", value: "20+", icon: Brain, color: "text-gray-700" },
+    { label: "Collaborations", value: "10+", icon: Users, color: "text-gray-600" },
   ];
 
   const interests = [
-    { name: "Frontend Development", icon: "🎨", desc: "React, Next.js, TypeScript", color: "from-blue-500 to-blue-600" },
-    { name: "Backend Development", icon: "⚙️", desc: "Node.js, Python, APIs", color: "from-blue-600 to-blue-700" },
-    { name: "AI/ML Research", icon: "🧠", desc: "Transformers, NLP", color: "from-blue-700 to-blue-800" },
-    { name: "System Design", icon: "🏗️", desc: "Scalable architectures", color: "from-blue-800 to-blue-900" },
-    { name: "Open Source", icon: "🌟", desc: "Community contributions", color: "from-indigo-500 to-blue-600" },
-    { name: "Problem Solving", icon: "🧩", desc: "Algorithm optimization", color: "from-slate-600 to-blue-700" }
+    { name: "Frontend Development", icon: "🎨", desc: "React, Next.js, TypeScript", color: "from-black to-gray-800" },
+    { name: "Backend Development", icon: "⚙️", desc: "Node.js, Python, APIs", color: "from-gray-800 to-gray-700" },
+    { name: "AI/ML Research", icon: "🧠", desc: "Transformers, NLP", color: "from-gray-700 to-gray-600" },
+    { name: "System Design", icon: "🏗️", desc: "Scalable architectures", color: "from-gray-600 to-gray-500" },
+    { name: "Open Source", icon: "🌟", desc: "Community contributions", color: "from-gray-900 to-black" },
+    { name: "Problem Solving", icon: "🧩", desc: "Algorithm optimization", color: "from-gray-800 to-gray-900" }
   ];
 
   return (
-    <section id="about" className="section-padding bg-gradient-to-br from-slate-50 to-white dark:from-slate-900 dark:to-slate-800 noise-texture">
+    <section id="about" className="section-padding bg-gradient-to-br from-slate-50 to-white dark:from-black dark:to-gray-900 noise-texture">
       <div className="container-padding">
         {/* Section Header */}
         <div className="text-center mb-20 animate-fade-in-up">
-          <Badge className="mb-6 bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 px-6 py-2 text-sm font-medium">
+          <Badge className="mb-6 bg-gray-50 text-black dark:bg-gray-900/30 dark:text-gray-300 px-6 py-2 text-sm font-medium">
             About Me
           </Badge>
           <h2 className="text-heading-1 text-high-contrast mb-6">
             Building the{' '}
-            <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-black to-gray-800 bg-clip-text text-transparent">
               Future
             </span>
           </h2>
@@ -43,7 +43,7 @@ const About = () => {
           {stats.map((stat, index) => (
             <Card key={index} className="card-interactive text-center group">
               <CardContent className="p-8">
-                <div className={`w-12 h-12 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-blue-100 to-blue-200 dark:from-blue-800 dark:to-blue-900 flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
+                <div className={`w-12 h-12 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-900 flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
                   <stat.icon className={`w-6 h-6 ${stat.color}`} />
                 </div>
                 <div className="text-3xl font-bold text-high-contrast mb-2">{stat.value}</div>
@@ -57,7 +57,7 @@ const About = () => {
         <div className="grid lg:grid-cols-2 gap-20 items-center mb-20">
           {/* Profile Image */}
           <div className="relative animate-slide-in-left">
-            <div className="absolute -inset-6 bg-gradient-to-r from-blue-400/20 to-blue-600/20 rounded-3xl blur-2xl" />
+            <div className="absolute -inset-6 bg-gradient-to-r from-black/20 to-gray-800/20 rounded-3xl blur-2xl" />
             <div className="relative card-elevated p-8">
               <div className="aspect-square rounded-2xl overflow-hidden">
                 <img
@@ -78,7 +78,7 @@ const About = () => {
             {/* Story */}
             <div className="space-y-6">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-black to-gray-800 flex items-center justify-center">
                   <BookOpen className="w-5 h-5 text-white" />
                 </div>
                 <h3 className="text-heading-3 text-high-contrast">My Story</h3>
@@ -87,7 +87,7 @@ const About = () => {
               <div className="space-y-4 text-body text-medium-contrast leading-relaxed">
                 <p>
                   I'm a recent Computer Science graduate from{' '}
-                  <span className="font-semibold text-blue-600 dark:text-blue-400">Stony Brook University</span>{' '}
+                  <span className="font-semibold text-black dark:text-gray-400">Stony Brook University</span>{' '}
                   with a genuine passion for technology and problem-solving. What excites me most is the intersection of AI research and practical software development.
                 </p>
                 <p>
@@ -96,9 +96,9 @@ const About = () => {
                 </p>
                 <p>
                   I'm actively seeking opportunities in{' '}
-                  <span className="font-semibold text-blue-600 dark:text-blue-400">full-stack development</span>,{' '}
-                  <span className="font-semibold text-blue-700 dark:text-blue-300">frontend/backend roles</span>, or{' '}
-                  <span className="font-semibold text-blue-800 dark:text-blue-200">AI-based positions</span>{' '}
+                  <span className="font-semibold text-black dark:text-gray-400">full-stack development</span>,{' '}
+                  <span className="font-semibold text-gray-800 dark:text-gray-300">frontend/backend roles</span>, or{' '}
+                  <span className="font-semibold text-gray-700 dark:text-gray-200">AI-based positions</span>{' '}
                   where I can contribute to meaningful projects.
                 </p>
               </div>
@@ -110,7 +110,7 @@ const About = () => {
         <div className="space-y-8 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
           <div className="text-center">
             <div className="flex items-center justify-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-gray-800 to-black flex items-center justify-center">
                 <Target className="w-5 h-5 text-white" />
               </div>
               <h3 className="text-heading-3 text-high-contrast">What I Do</h3>
@@ -136,7 +136,7 @@ const About = () => {
         <div className="mt-20 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
           <div className="text-center mb-12">
             <div className="flex items-center justify-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-700 to-blue-900 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-gray-700 to-black flex items-center justify-center">
                 <Users className="w-5 h-5 text-white" />
               </div>
               <h3 className="text-heading-3 text-high-contrast">Community Involvement</h3>
@@ -147,7 +147,7 @@ const About = () => {
             <Card className="card-interactive">
               <CardContent className="p-8">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-black to-gray-800 flex items-center justify-center">
                     <Code className="w-6 h-6 text-white" />
                   </div>
                   <h4 className="text-xl font-bold text-high-contrast">Stony Brook Computing Society</h4>
@@ -162,7 +162,7 @@ const About = () => {
             <Card className="card-interactive">
               <CardContent className="p-8">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-gray-800 to-black flex items-center justify-center">
                     <Brain className="w-6 h-6 text-white" />
                   </div>
                   <h4 className="text-xl font-bold text-high-contrast">Artificial Intelligence Club</h4>
