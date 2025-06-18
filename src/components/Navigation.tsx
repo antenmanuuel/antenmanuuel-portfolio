@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { FileText, Menu, X } from 'lucide-react';
-import { ThemeToggle } from './ThemeToggle';
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -50,7 +49,6 @@ const Navigation = () => {
                 {item.label}
               </a>
             ))}
-            <ThemeToggle />
             <a
               href="https://drive.google.com/file/d/1hPCqksK4iDhtRClZhwxcocL1b6yCmLsv/view?usp=sharing"
               target="_blank"
@@ -63,8 +61,7 @@ const Navigation = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-4">
-            <ThemeToggle />
+          <div className="md:hidden">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="p-2 text-muted-foreground hover:text-primary transition-colors rounded-xl"
