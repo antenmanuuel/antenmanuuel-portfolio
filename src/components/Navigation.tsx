@@ -18,9 +18,8 @@ const Navigation = () => {
 
   const navItems = [
     { label: 'About', href: '#about' },
-    { label: 'Club Involvement', href: '#club-involvement' },
     { label: 'Education', href: '#education' },
-    { label: 'Work Experience', href: '#work-experience' },
+    { label: 'Experience', href: '#work-experience' },
     { label: 'Skills', href: '#skills' },
     { label: 'Projects', href: '#projects' },
     { label: 'Contact', href: '#contact' },
@@ -32,7 +31,7 @@ const Navigation = () => {
         <a
           key={item.label}
           href={item.href}
-          className="hover:text-primary transition-all hover:scale-105 animate-fade-in"
+          className="text-foreground hover:text-primary transition-all hover:scale-105 animate-fade-in font-medium"
           onClick={() => setIsMobileMenuOpen(false)}
         >
           {item.label}
@@ -42,7 +41,7 @@ const Navigation = () => {
         href="https://drive.google.com/file/d/1hPCqksK4iDhtRClZhwxcocL1b6yCmLsv/view?usp=sharing"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-2 text-foreground hover:text-primary transition-all hover:scale-105 animate-fade-in"
+        className="flex items-center gap-2 text-foreground hover:text-primary transition-all hover:scale-105 animate-fade-in font-medium"
         onClick={() => setIsMobileMenuOpen(false)}
       >
         <FileText className="w-4 h-4" />
@@ -52,8 +51,11 @@ const Navigation = () => {
   );
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-background/80 backdrop-blur-md shadow-md py-4' : 'bg-transparent py-6'
-      }`}>
+    <nav className={`fixed w-full z-50 transition-all duration-300 ${
+      isScrolled 
+        ? 'bg-background/95 backdrop-blur-md shadow-lg border-b border-border/50 py-4' 
+        : 'bg-transparent py-6'
+    }`}>
       <div className="container mx-auto flex justify-between items-center px-4">
         <a
           href="#"
@@ -73,7 +75,7 @@ const Navigation = () => {
           {/* Mobile Navigation */}
           <Sheet>
             <SheetTrigger asChild className="md:hidden">
-              <button className="p-2 hover:bg-primary/10 rounded-lg">
+              <button className="p-2 hover:bg-primary/10 rounded-lg text-foreground hover:text-primary transition-colors">
                 <Menu className="h-6 w-6" />
               </button>
             </SheetTrigger>
