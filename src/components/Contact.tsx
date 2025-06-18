@@ -1,176 +1,87 @@
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Linkedin, Phone, Mail, Clock, MapPin, Send, MessageCircle, Zap } from "lucide-react";
+import { Linkedin } from "lucide-react";
+import { Phone } from "lucide-react";
+import { Mail } from "lucide-react";
 
 const Contact = () => {
   return (
-    <section id="contact" className="section-padding bg-gradient-to-br from-white to-gray-50/30 dark:from-black dark:to-gray-900 noise-texture">
-      <div className="container-padding">
-        {/* Section Header */}
-        <div className="text-center mb-20 animate-fade-in-up">
-          <Badge className="mb-6 bg-gray-50 text-black dark:bg-gray-900/30 dark:text-gray-300 px-6 py-2 text-sm font-medium">
-            Let's Connect
-          </Badge>
-          <h2 className="text-heading-1 text-high-contrast mb-6">
-            Get in{' '}
-            <span className="bg-gradient-to-r from-black to-gray-800 bg-clip-text text-transparent">
-              Touch
-            </span>
+    <section id="contact" className="py-16 bg-background relative overflow-hidden">
+      {/* Background decorations */}
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/5 pointer-events-none" />
+      <div className="absolute inset-0 bg-grid-white/[0.02] pointer-events-none" />
+      
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="text-center mb-12">
+          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent animate-fade-in">
+            Get in Touch
           </h2>
-          <p className="text-body-large text-medium-contrast max-w-3xl mx-auto">
-            I'm always open to new opportunities and collaborations. Let's discuss how we can work together!
+          <p className="mt-4 text-muted-foreground max-w-2xl mx-auto animate-fade-in">
+            I'm always open to new opportunities and collaborations. Feel free to reach out through any of these channels.
           </p>
         </div>
 
-        {/* Contact Cards */}
-        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-20">
+        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {/* Email Card */}
-          <Card className="card-interactive group animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
-            <CardContent className="p-8 text-center">
-              <div className="w-16 h-16 bg-gradient-to-br from-black to-gray-800 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                <Mail className="w-8 h-8 text-white" />
+          <div className="group relative transform transition-all duration-300 hover:-translate-y-2">
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-70 transition-all duration-500" />
+            <a
+              href="mailto:antenmanuuel01@gmail.com"
+              className="block relative p-6 bg-card/50 backdrop-blur-sm rounded-2xl border border-border/50 shadow-lg transition-all duration-300 group-hover:shadow-2xl group-hover:border-primary/50"
+            >
+              <div className="flex flex-col items-center text-center space-y-4">
+                <div className="p-3 bg-primary/10 rounded-full transform transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary/20">
+                  <Mail className="w-6 h-6 text-primary transition-colors group-hover:text-primary/80" />
+                </div>
+                <h3 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">Email</h3>
+                <p className="text-sm text-muted-foreground group-hover:text-foreground/80 transition-colors">antenmanuuel01@gmail.com</p>
               </div>
-              <h3 className="text-2xl font-bold text-high-contrast mb-3">Email</h3>
-              <p className="text-medium-contrast mb-4">Drop me a line anytime</p>
-              <a
-                href="mailto:antenmanuuel01@gmail.com"
-                className="text-black dark:text-gray-400 font-semibold hover:text-gray-800 dark:hover:text-gray-300 transition-colors break-all"
-              >
-                antenmanuuel01@gmail.com
-              </a>
-              <div className="mt-6">
-                <Button asChild className="btn-primary w-full group">
-                  <a href="mailto:antenmanuuel01@gmail.com">
-                    <Send className="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform" />
-                    Send Email
-                  </a>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+            </a>
+          </div>
 
           {/* LinkedIn Card */}
-          <Card className="card-interactive group animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-            <CardContent className="p-8 text-center">
-              <div className="w-16 h-16 bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                <Linkedin className="w-8 h-8 text-white" />
+          <div className="group relative transform transition-all duration-300 hover:-translate-y-2">
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0077B5]/20 to-[#0077B5]/30 rounded-2xl blur-xl opacity-0 group-hover:opacity-70 transition-all duration-500" />
+            <a
+              href="https://www.linkedin.com/in/anten-manuuel"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block relative p-6 bg-card/50 backdrop-blur-sm rounded-2xl border border-border/50 shadow-lg transition-all duration-300 group-hover:shadow-2xl group-hover:border-[#0077B5]/50"
+            >
+              <div className="flex flex-col items-center text-center space-y-4">
+                <div className="p-3 bg-[#0077B5]/10 rounded-full transform transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#0077B5]/20">
+                  <Linkedin className="w-6 h-6 text-[#0077B5] transition-colors group-hover:text-[#0077B5]/80" />
+                </div>
+                <h3 className="text-xl font-semibold text-foreground group-hover:text-[#0077B5] transition-colors">LinkedIn</h3>
+                <p className="text-sm text-muted-foreground group-hover:text-foreground/80 transition-colors">Connect with me professionally</p>
               </div>
-              <h3 className="text-2xl font-bold text-high-contrast mb-3">LinkedIn</h3>
-              <p className="text-medium-contrast mb-4">Let's connect professionally</p>
-              <a
-                href="https://www.linkedin.com/in/anten-manuuel"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-black dark:text-gray-400 font-semibold hover:text-gray-800 dark:hover:text-gray-300 transition-colors"
-              >
-                /in/anten-manuuel
-              </a>
-              <div className="mt-6">
-                <Button asChild className="w-full bg-gray-800 hover:bg-black text-white focus-ring group">
-                  <a href="https://www.linkedin.com/in/anten-manuuel" target="_blank" rel="noopener noreferrer">
-                    <Linkedin className="w-4 h-4 mr-2 group-hover:scale-110 transition-transform" />
-                    Connect
-                  </a>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+            </a>
+          </div>
 
           {/* Phone Card */}
-          <Card className="card-interactive group animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-            <CardContent className="p-8 text-center">
-              <div className="w-16 h-16 bg-gradient-to-br from-gray-700 to-black rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                <Phone className="w-8 h-8 text-white" />
+          <div className="group relative transform transition-all duration-300 hover:-translate-y-2">
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-70 transition-all duration-500" />
+            <a
+              href="tel:+16312027772"
+              className="block relative p-6 bg-card/50 backdrop-blur-sm rounded-2xl border border-border/50 shadow-lg transition-all duration-300 group-hover:shadow-2xl group-hover:border-primary/50"
+            >
+              <div className="flex flex-col items-center text-center space-y-4">
+                <div className="p-3 bg-primary/10 rounded-full transform transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary/20">
+                  <Phone className="w-6 h-6 text-primary transition-colors group-hover:text-primary/80" />
+                </div>
+                <h3 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">Phone</h3>
+                <p className="text-sm text-muted-foreground group-hover:text-foreground/80 transition-colors">+1 (631) 202-7772</p>
               </div>
-              <h3 className="text-2xl font-bold text-high-contrast mb-3">Phone</h3>
-              <p className="text-medium-contrast mb-4">Call for urgent matters</p>
-              <a
-                href="tel:+16312027772"
-                className="text-black dark:text-gray-400 font-semibold hover:text-gray-800 dark:hover:text-gray-300 transition-colors"
-              >
-                +1 (631) 202-7772
-              </a>
-              <div className="mt-6">
-                <Button asChild className="w-full bg-gray-700 hover:bg-gray-800 text-white focus-ring group">
-                  <a href="tel:+16312027772">
-                    <Phone className="w-4 h-4 mr-2 group-hover:rotate-12 transition-transform" />
-                    Call Now
-                  </a>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+            </a>
+          </div>
         </div>
 
-        {/* Additional Info */}
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-20">
-          {/* Response Time */}
-          <Card className="card-interactive animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-            <CardContent className="p-8 text-center">
-              <div className="flex items-center justify-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-gradient-to-br from-gray-600 to-gray-800 rounded-2xl flex items-center justify-center">
-                  <Clock className="w-6 h-6 text-white" />
-                </div>
-                <h4 className="text-xl font-bold text-high-contrast">Response Time</h4>
-              </div>
-              <p className="text-medium-contrast leading-relaxed">
-                I typically respond within <span className="font-bold text-black dark:text-gray-400">24 hours</span> during business days. 
-                For urgent matters, please feel free to call directly.
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* Location */}
-          <Card className="card-interactive animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
-            <CardContent className="p-8 text-center">
-              <div className="flex items-center justify-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-gradient-to-br from-gray-800 to-black rounded-2xl flex items-center justify-center">
-                  <MapPin className="w-6 h-6 text-white" />
-                </div>
-                <h4 className="text-xl font-bold text-high-contrast">Location</h4>
-              </div>
-              <p className="text-medium-contrast leading-relaxed">
-                Based in <span className="font-bold text-black dark:text-gray-400">New York</span>, open to remote opportunities 
-                and willing to relocate for the right position.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Call to Action */}
-        <div className="text-center animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
-          <Card className="max-w-4xl mx-auto overflow-hidden">
-            <div className="relative p-12 bg-gradient-to-br from-black via-gray-800 to-gray-900 text-white">
-              <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full blur-3xl transform translate-x-20 -translate-y-20" />
-              <div className="absolute bottom-0 left-0 w-32 h-32 bg-white/10 rounded-full blur-2xl transform -translate-x-16 translate-y-16" />
-              
-              <div className="relative z-10">
-                <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                  <MessageCircle className="w-8 h-8 text-white" />
-                </div>
-                <h3 className="text-3xl font-bold mb-4">Ready to Start a Conversation?</h3>
-                <p className="text-xl mb-8 opacity-90 leading-relaxed max-w-2xl mx-auto">
-                  Whether you have a project in mind, want to discuss opportunities, or just want to connect, 
-                  I'd love to hear from you. Let's build something amazing together!
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Button asChild size="lg" className="bg-white text-black hover:bg-gray-100 font-semibold px-8 py-4 group">
-                    <a href="mailto:antenmanuuel01@gmail.com">
-                      <Mail className="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform" />
-                      Send Email
-                    </a>
-                  </Button>
-                  <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-black font-semibold px-8 py-4 group">
-                    <a href="https://www.linkedin.com/in/anten-manuuel" target="_blank" rel="noopener noreferrer">
-                      <Linkedin className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
-                      Connect on LinkedIn
-                    </a>
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </Card>
+        {/* Response Time Note */}
+        <div className="mt-12 text-center">
+          <div className="inline-block p-4 bg-card/50 backdrop-blur-sm rounded-xl border border-border/50 max-w-xl mx-auto hover:border-primary/50 transition-all duration-300">
+            <p className="text-sm text-muted-foreground">
+              I typically respond within 24 hours during business days. For urgent matters,
+              please feel free to call directly.
+            </p>
+          </div>
         </div>
       </div>
     </section>
