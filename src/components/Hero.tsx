@@ -19,7 +19,6 @@ const Hero = () => {
                 <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
                   Anten Manuuel
                 </span>
-                <span className="ml-3 animate-bounce-gentle">👋</span>
               </h1>
             </div>
 
