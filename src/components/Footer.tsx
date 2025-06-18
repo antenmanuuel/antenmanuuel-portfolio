@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Phone, MapPin, Heart } from 'lucide-react';
+import { Github, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -97,37 +97,11 @@ const Footer = () => {
         {/* Divider */}
         <div className="border-t border-border my-8"></div>
 
-        {/* Bottom Footer */}
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <span>© {currentYear} Anten Manuuel. Made with</span>
-            <Heart className="w-4 h-4 text-red-500 fill-current" />
-            <span>and lots of coffee ☕</span>
-          </div>
-          
-          <div className="flex items-center gap-6 text-sm text-muted-foreground">
-            <span className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
-              Available for opportunities
-            </span>
-            <a
-              href="https://drive.google.com/file/d/1hPCqksK4iDhtRClZhwxcocL1b6yCmLsv/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-primary transition-colors duration-300"
-            >
-              Download Resume
-            </a>
-          </div>
-        </div>
-
-        {/* Tech Stack Credit */}
-        <div className="mt-6 pt-6 border-t border-border/50">
-          <div className="text-center">
-            <p className="text-xs text-muted-foreground">
-              Built with React, TypeScript, Tailwind CSS, and deployed on Vercel
-            </p>
-          </div>
+        {/* Bottom Footer - Simplified */}
+        <div className="text-center">
+          <p className="text-sm text-muted-foreground">
+            © {currentYear} Anten Manuuel. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>
