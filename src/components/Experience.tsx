@@ -7,7 +7,7 @@ const Experience = () => {
       specialization: "Artificial Intelligence and Data Science",
       coursework: [
         "System Fundamentals I",
-        "System Fundamentals II",
+        "System Fundamentals II", 
         "Object-Oriented Programming",
         "Data Structures and Algorithms",
         "Machine Learning",
@@ -25,10 +25,9 @@ const Experience = () => {
       title: "Machine Learning Researcher",
       company: "Stony Brook University",
       period: "January 2025 - May 2025",
-
       achievements: [
         "Built a full-stack attention visualizer using React (Vite), D3.js, Tailwind CSS, and FastAPI, empowering 500+ researchers to interpret transformer behavior across BERT, RoBERTa, DistilBERT, and TinyBERT.",
-        "Implemented raw, rollout, and flow-based attention visualizations with token masking and word replacementanalysis, reducing model debugging time by 40%.",
+        "Implemented raw, rollout, and flow-based attention visualizations with token masking and word replacement analysis, reducing model debugging time by 40%.",
         "Automated deployment workflows with GitHub Actions, achieving 99% uptime across Vercel (frontend) and Hugging Face Spaces (backend) and cutting release time to zero."
       ]
     },
@@ -40,7 +39,6 @@ const Experience = () => {
         "Developed a reconciliation reporting tool using React.js, Tailwind CSS, and Spring Boot, replacing Tableau and cutting $30K in licensing costs while streamlining Pharma reporting.",
         "Created a unified data view by consolidating IC+ and Promote Oracle databases, integrating 10M+ prescriptions and 200M+ drug transactions annually, enabling seamless access and improving reporting clarity.",
         "Tested Spring Boot microservices, executing 10+ regression tests in Postman and verifying logs in Microsoft Azure, ensuring accurate data exchange for 200M+ prescriptions processed annually."
-
       ]
     },
     {
@@ -59,8 +57,3 @@ const Experience = () => {
 };
 
 export default Experience;
-
-
-
-
-
