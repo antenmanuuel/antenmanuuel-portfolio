@@ -5,18 +5,18 @@ import { Code, Brain, Users, Award, Target, Lightbulb, BookOpen, Coffee, Zap, Ro
 const About = () => {
   const stats = [
     { label: "Years Experience", value: "3+", icon: Code, color: "text-blue-600" },
-    { label: "Projects Built", value: "15+", icon: Rocket, color: "text-purple-600" },
-    { label: "Technologies", value: "20+", icon: Brain, color: "text-emerald-600" },
-    { label: "Collaborations", value: "10+", icon: Users, color: "text-orange-600" },
+    { label: "Projects Built", value: "15+", icon: Rocket, color: "text-blue-700" },
+    { label: "Technologies", value: "20+", icon: Brain, color: "text-blue-800" },
+    { label: "Collaborations", value: "10+", icon: Users, color: "text-blue-900" },
   ];
 
   const interests = [
-    { name: "Frontend Development", icon: "🎨", desc: "React, Next.js, TypeScript", color: "from-blue-500 to-cyan-500" },
-    { name: "Backend Development", icon: "⚙️", desc: "Node.js, Python, APIs", color: "from-emerald-500 to-teal-500" },
-    { name: "AI/ML Research", icon: "🧠", desc: "Transformers, NLP", color: "from-purple-500 to-pink-500" },
-    { name: "System Design", icon: "🏗️", desc: "Scalable architectures", color: "from-orange-500 to-red-500" },
-    { name: "Open Source", icon: "🌟", desc: "Community contributions", color: "from-indigo-500 to-purple-500" },
-    { name: "Problem Solving", icon: "🧩", desc: "Algorithm optimization", color: "from-green-500 to-emerald-500" }
+    { name: "Frontend Development", icon: "🎨", desc: "React, Next.js, TypeScript", color: "from-blue-500 to-blue-600" },
+    { name: "Backend Development", icon: "⚙️", desc: "Node.js, Python, APIs", color: "from-blue-600 to-blue-700" },
+    { name: "AI/ML Research", icon: "🧠", desc: "Transformers, NLP", color: "from-blue-700 to-blue-800" },
+    { name: "System Design", icon: "🏗️", desc: "Scalable architectures", color: "from-blue-800 to-blue-900" },
+    { name: "Open Source", icon: "🌟", desc: "Community contributions", color: "from-indigo-500 to-blue-600" },
+    { name: "Problem Solving", icon: "🧩", desc: "Algorithm optimization", color: "from-slate-600 to-blue-700" }
   ];
 
   return (
@@ -29,7 +29,7 @@ const About = () => {
           </Badge>
           <h2 className="text-heading-1 text-high-contrast mb-6">
             Building the{' '}
-            <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
               Future
             </span>
           </h2>
@@ -43,7 +43,7 @@ const About = () => {
           {stats.map((stat, index) => (
             <Card key={index} className="card-interactive text-center group">
               <CardContent className="p-8">
-                <div className={`w-12 h-12 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-700 dark:to-slate-800 flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
+                <div className={`w-12 h-12 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-blue-100 to-blue-200 dark:from-blue-800 dark:to-blue-900 flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
                   <stat.icon className={`w-6 h-6 ${stat.color}`} />
                 </div>
                 <div className="text-3xl font-bold text-high-contrast mb-2">{stat.value}</div>
@@ -57,7 +57,7 @@ const About = () => {
         <div className="grid lg:grid-cols-2 gap-20 items-center mb-20">
           {/* Profile Image */}
           <div className="relative animate-slide-in-left">
-            <div className="absolute -inset-6 bg-gradient-to-r from-blue-400/20 to-purple-400/20 rounded-3xl blur-2xl" />
+            <div className="absolute -inset-6 bg-gradient-to-r from-blue-400/20 to-blue-600/20 rounded-3xl blur-2xl" />
             <div className="relative card-elevated p-8">
               <div className="aspect-square rounded-2xl overflow-hidden">
                 <img
@@ -78,7 +78,7 @@ const About = () => {
             {/* Story */}
             <div className="space-y-6">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center">
                   <BookOpen className="w-5 h-5 text-white" />
                 </div>
                 <h3 className="text-heading-3 text-high-contrast">My Story</h3>
@@ -96,9 +96,9 @@ const About = () => {
                 </p>
                 <p>
                   I'm actively seeking opportunities in{' '}
-                  <span className="font-semibold text-purple-600 dark:text-purple-400">full-stack development</span>,{' '}
-                  <span className="font-semibold text-emerald-600 dark:text-emerald-400">frontend/backend roles</span>, or{' '}
-                  <span className="font-semibold text-orange-600 dark:text-orange-400">AI-based positions</span>{' '}
+                  <span className="font-semibold text-blue-600 dark:text-blue-400">full-stack development</span>,{' '}
+                  <span className="font-semibold text-blue-700 dark:text-blue-300">frontend/backend roles</span>, or{' '}
+                  <span className="font-semibold text-blue-800 dark:text-blue-200">AI-based positions</span>{' '}
                   where I can contribute to meaningful projects.
                 </p>
               </div>
@@ -110,7 +110,7 @@ const About = () => {
         <div className="space-y-8 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
           <div className="text-center">
             <div className="flex items-center justify-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center">
                 <Target className="w-5 h-5 text-white" />
               </div>
               <h3 className="text-heading-3 text-high-contrast">What I Do</h3>
@@ -136,7 +136,7 @@ const About = () => {
         <div className="mt-20 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
           <div className="text-center mb-12">
             <div className="flex items-center justify-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-700 to-blue-900 flex items-center justify-center">
                 <Users className="w-5 h-5 text-white" />
               </div>
               <h3 className="text-heading-3 text-high-contrast">Community Involvement</h3>
@@ -147,7 +147,7 @@ const About = () => {
             <Card className="card-interactive">
               <CardContent className="p-8">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center">
                     <Code className="w-6 h-6 text-white" />
                   </div>
                   <h4 className="text-xl font-bold text-high-contrast">Stony Brook Computing Society</h4>
@@ -162,7 +162,7 @@ const About = () => {
             <Card className="card-interactive">
               <CardContent className="p-8">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center">
                     <Brain className="w-6 h-6 text-white" />
                   </div>
                   <h4 className="text-xl font-bold text-high-contrast">Artificial Intelligence Club</h4>

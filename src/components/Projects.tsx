@@ -14,7 +14,7 @@ const Projects = () => {
       featured: true,
       impact: "500+ researchers, 40% debugging time reduction",
       category: "AI/ML Research",
-      color: "from-blue-500 to-cyan-500"
+      color: "from-blue-500 to-blue-600"
     },
     {
       title: "P4SBU Parking System",
@@ -25,7 +25,7 @@ const Projects = () => {
       featured: true,
       impact: "37% search time reduction, 200+ monthly transactions",
       category: "Full-Stack Application",
-      color: "from-emerald-500 to-teal-500"
+      color: "from-blue-600 to-blue-700"
     },
     {
       title: "Medical360",
@@ -35,7 +35,7 @@ const Projects = () => {
       liveLink: "https://medical360-d65d823d7d75.herokuapp.com/",
       impact: "Real-time hospital resource management",
       category: "Healthcare Tech",
-      color: "from-purple-500 to-pink-500"
+      color: "from-blue-700 to-blue-800"
     },
     {
       title: "Dev Collab Net",
@@ -44,7 +44,7 @@ const Projects = () => {
       link: "https://github.com/antenmanuuel/DevCollabNet",
       impact: "Community-driven developer platform",
       category: "Social Platform",
-      color: "from-indigo-500 to-purple-500"
+      color: "from-blue-800 to-blue-900"
     }
   ];
 
@@ -53,7 +53,7 @@ const Projects = () => {
       {/* Featured badge */}
       {featured && (
         <div className="absolute top-6 right-6 z-20">
-          <Badge className="bg-gradient-to-r from-blue-500 to-purple-500 text-white flex items-center gap-1 px-3 py-1">
+          <Badge className="bg-gradient-to-r from-blue-500 to-blue-700 text-white flex items-center gap-1 px-3 py-1">
             <Star className="w-3 h-3" />
             Featured
           </Badge>
@@ -95,7 +95,7 @@ const Projects = () => {
           {project.technologies.map((tech, techIndex) => (
             <span
               key={techIndex}
-              className="bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-3 py-1 rounded-full text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-600 transition-all duration-300 hover:scale-105"
+              className="bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-3 py-1 rounded-full text-sm font-medium hover:bg-blue-100 dark:hover:bg-blue-900/30 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300 hover:scale-105"
             >
               {tech}
             </span>
@@ -131,12 +131,12 @@ const Projects = () => {
     <section id="projects" className="section-padding bg-gradient-to-br from-slate-50 to-white dark:from-slate-900 dark:to-slate-800 noise-texture">
       <div className="container-padding">
         <div className="text-center mb-20 animate-fade-in-up">
-          <Badge className="mb-6 bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 px-6 py-2 text-sm font-medium">
+          <Badge className="mb-6 bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 px-6 py-2 text-sm font-medium">
             Portfolio
           </Badge>
           <h2 className="text-heading-1 text-high-contrast mb-6">
             Featured{' '}
-            <span className="bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
               Projects
             </span>
           </h2>
@@ -158,7 +158,7 @@ const Projects = () => {
         <div className="space-y-12">
           <div className="text-center animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
             <div className="flex items-center justify-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-600 to-slate-800 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center">
                 <Zap className="w-5 h-5 text-white" />
               </div>
               <h3 className="text-heading-3 text-high-contrast">Other Notable Projects</h3>

@@ -9,12 +9,12 @@ const Contact = () => {
       <div className="container-padding">
         {/* Section Header */}
         <div className="text-center mb-20 animate-fade-in-up">
-          <Badge className="mb-6 bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-300 px-6 py-2 text-sm font-medium">
+          <Badge className="mb-6 bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 px-6 py-2 text-sm font-medium">
             Let's Connect
           </Badge>
           <h2 className="text-heading-1 text-high-contrast mb-6">
             Get in{' '}
-            <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
               Touch
             </span>
           </h2>
@@ -28,7 +28,7 @@ const Contact = () => {
           {/* Email Card */}
           <Card className="card-interactive group animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
             <CardContent className="p-8 text-center">
-              <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+              <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                 <Mail className="w-8 h-8 text-white" />
               </div>
               <h3 className="text-2xl font-bold text-high-contrast mb-3">Email</h3>
@@ -62,12 +62,12 @@ const Contact = () => {
                 href="https://www.linkedin.com/in/anten-manuuel"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#0077B5] font-semibold hover:text-[#005885] transition-colors"
+                className="text-blue-600 dark:text-blue-400 font-semibold hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
               >
                 /in/anten-manuuel
               </a>
               <div className="mt-6">
-                <Button asChild className="w-full bg-[#0077B5] hover:bg-[#005885] text-white focus-ring group">
+                <Button asChild className="w-full bg-blue-600 hover:bg-blue-700 text-white focus-ring group">
                   <a href="https://www.linkedin.com/in/anten-manuuel" target="_blank" rel="noopener noreferrer">
                     <Linkedin className="w-4 h-4 mr-2 group-hover:scale-110 transition-transform" />
                     Connect
@@ -80,19 +80,19 @@ const Contact = () => {
           {/* Phone Card */}
           <Card className="card-interactive group animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
             <CardContent className="p-8 text-center">
-              <div className="w-16 h-16 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+              <div className="w-16 h-16 bg-gradient-to-br from-blue-700 to-blue-800 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                 <Phone className="w-8 h-8 text-white" />
               </div>
               <h3 className="text-2xl font-bold text-high-contrast mb-3">Phone</h3>
               <p className="text-medium-contrast mb-4">Call for urgent matters</p>
               <a
                 href="tel:+16312027772"
-                className="text-emerald-600 dark:text-emerald-400 font-semibold hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors"
+                className="text-blue-600 dark:text-blue-400 font-semibold hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
               >
                 +1 (631) 202-7772
               </a>
               <div className="mt-6">
-                <Button asChild className="w-full bg-emerald-600 hover:bg-emerald-700 text-white focus-ring group">
+                <Button asChild className="w-full bg-blue-700 hover:bg-blue-800 text-white focus-ring group">
                   <a href="tel:+16312027772">
                     <Phone className="w-4 h-4 mr-2 group-hover:rotate-12 transition-transform" />
                     Call Now
@@ -109,7 +109,7 @@ const Contact = () => {
           <Card className="card-interactive animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
             <CardContent className="p-8 text-center">
               <div className="flex items-center justify-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-500 rounded-2xl flex items-center justify-center">
+                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center">
                   <Clock className="w-6 h-6 text-white" />
                 </div>
                 <h4 className="text-xl font-bold text-high-contrast">Response Time</h4>
@@ -125,13 +125,13 @@ const Contact = () => {
           <Card className="card-interactive animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
             <CardContent className="p-8 text-center">
               <div className="flex items-center justify-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-gradient-to-br from-red-500 to-pink-500 rounded-2xl flex items-center justify-center">
+                <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl flex items-center justify-center">
                   <MapPin className="w-6 h-6 text-white" />
                 </div>
                 <h4 className="text-xl font-bold text-high-contrast">Location</h4>
               </div>
               <p className="text-medium-contrast leading-relaxed">
-                Based in <span className="font-bold text-red-600 dark:text-red-400">New York</span>, open to remote opportunities 
+                Based in <span className="font-bold text-blue-600 dark:text-blue-400">New York</span>, open to remote opportunities 
                 and willing to relocate for the right position.
               </p>
             </CardContent>
@@ -141,7 +141,7 @@ const Contact = () => {
         {/* Call to Action */}
         <div className="text-center animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
           <Card className="max-w-4xl mx-auto overflow-hidden">
-            <div className="relative p-12 bg-gradient-to-br from-blue-600 via-purple-600 to-blue-800 text-white">
+            <div className="relative p-12 bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 text-white">
               <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full blur-3xl transform translate-x-20 -translate-y-20" />
               <div className="absolute bottom-0 left-0 w-32 h-32 bg-white/10 rounded-full blur-2xl transform -translate-x-16 translate-y-16" />
               

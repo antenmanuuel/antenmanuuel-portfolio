@@ -9,9 +9,9 @@ const Hero = () => {
       <div className="absolute inset-0 grid-pattern opacity-40" />
       
       {/* Floating Elements */}
-      <div className="absolute top-20 left-20 w-72 h-72 bg-gradient-to-br from-blue-400/10 to-purple-400/10 rounded-full blur-3xl animate-float" />
-      <div className="absolute bottom-20 right-20 w-96 h-96 bg-gradient-to-br from-emerald-400/10 to-blue-400/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-br from-purple-400/5 to-pink-400/5 rounded-full blur-2xl animate-float" style={{ animationDelay: '4s' }} />
+      <div className="absolute top-20 left-20 w-72 h-72 bg-gradient-to-br from-blue-400/10 to-blue-600/10 rounded-full blur-3xl animate-float" />
+      <div className="absolute bottom-20 right-20 w-96 h-96 bg-gradient-to-br from-blue-500/10 to-blue-700/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
+      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-br from-blue-400/5 to-blue-600/5 rounded-full blur-2xl animate-float" style={{ animationDelay: '4s' }} />
 
       <div className="container-padding relative z-10">
         <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
@@ -21,7 +21,7 @@ const Hero = () => {
             <div className="space-y-4 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
               <h1 className="text-display text-high-contrast leading-none">
                 Hi, I'm{' '}
-                <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-blue-800 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800 bg-clip-text text-transparent">
                   Anten
                 </span>
               </h1>
@@ -50,7 +50,7 @@ const Hero = () => {
             <p className="text-body-large text-medium-contrast max-w-2xl leading-relaxed animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
               Computer Science graduate passionate about creating innovative solutions at the intersection of{' '}
               <span className="text-blue-600 dark:text-blue-400 font-medium">AI research</span> and{' '}
-              <span className="text-purple-600 dark:text-purple-400 font-medium">full-stack development</span>.
+              <span className="text-blue-700 dark:text-blue-300 font-medium">full-stack development</span>.
             </p>
 
             {/* Quick Info */}
@@ -60,11 +60,11 @@ const Hero = () => {
                 <span>New York, USA</span>
               </div>
               <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-purple-500" />
+                <Calendar className="w-4 h-4 text-blue-600" />
                 <span>CS Graduate 2025</span>
               </div>
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-emerald-500" />
+                <Sparkles className="w-4 h-4 text-blue-700" />
                 <span>3+ Years Experience</span>
               </div>
             </div>
@@ -114,7 +114,7 @@ const Hero = () => {
                   className="p-3 glass rounded-xl hover-lift hover-glow focus-ring group"
                   aria-label={label}
                 >
-                  <Icon className="w-6 h-6 text-medium-contrast group-hover:text-primary transition-colors" />
+                  <Icon className="w-6 h-6 text-medium-contrast group-hover:text-blue-600 transition-colors" />
                 </a>
               ))}
             </div>
@@ -124,7 +124,7 @@ const Hero = () => {
           <div className="lg:w-1/2 flex justify-center animate-scale-in" style={{ animationDelay: '0.4s' }}>
             <div className="relative">
               {/* Glow Effect */}
-              <div className="absolute -inset-8 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-full blur-3xl animate-pulse-glow" />
+              <div className="absolute -inset-8 bg-gradient-to-r from-blue-600/20 to-blue-800/20 rounded-full blur-3xl animate-pulse-glow" />
               
               {/* Main Image Container */}
               <div className="relative w-80 h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden glass border-4 border-white/50 dark:border-slate-700/50 hover-lift">
@@ -140,14 +140,14 @@ const Hero = () => {
                 <span className="text-sm font-medium text-blue-600 dark:text-blue-400">CS Graduate</span>
               </div>
               <div className="absolute -bottom-4 -left-4 glass rounded-2xl px-4 py-2 animate-float" style={{ animationDelay: '2s' }}>
-                <span className="text-sm font-medium text-purple-600 dark:text-purple-400">3+ Years</span>
+                <span className="text-sm font-medium text-blue-700 dark:text-blue-300">3+ Years</span>
               </div>
             </div>
           </div>
         </div>
 
         {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-smooth-bounce">
           <div className="flex flex-col items-center gap-2 text-low-contrast">
             <span className="text-caption font-medium">Scroll to explore</span>
             <ArrowDown className="w-5 h-5" />
