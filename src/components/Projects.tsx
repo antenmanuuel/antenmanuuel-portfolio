@@ -1,4 +1,4 @@
-import { ExternalLink, Github, Calendar, Users } from 'lucide-react';
+import { ExternalLink, Github } from 'lucide-react';
 
 const Projects = () => {
   const projects = [
@@ -7,35 +7,27 @@ const Projects = () => {
       description: "Hospital management tool for real-time resource tracking and staff coordination with Socket.IO and CI/CD pipelines.",
       technologies: ["React.js", "Express.js", "MongoDB", "Node.js", "Socket.io", "Heroku"],
       link: "https://github.com/antenmanuuel/Medical360",
-      liveLink: "https://medical360-d65d823d7d75.herokuapp.com/",
-      timeline: "Academic Project",
-      teamSize: "Individual"
+      liveLink: "https://medical360-d65d823d7d75.herokuapp.com/"
     },
     {
       title: "BERT Attention Visualizer",
       description: "Web-based tool to visualize attention patterns in BERT and RoBERTa models for ML research.",
       technologies: ["React.js", "FastAPI", "D3.js", "Python", "PyTorch", "Hugging Face"],
       link: "https://github.com/Team-Lasso/bert-attention-visualizer",
-      liveLink: "https://bert-attention-visualizer.vercel.app/",
-      timeline: "Research Project",
-      teamSize: "Team of 4"
+      liveLink: "https://bert-attention-visualizer.vercel.app/"
     },
     {
       title: "Dev Collab Net",
       description: "StackOverflow-inspired platform with reputation scoring, user profiles, and community engagement features.",
       technologies: ["React.js", "Express.js", "MongoDB", "Node.js", "Tailwind CSS"],
-      link: "https://github.com/antenmanuuel/DevCollabNet",
-      timeline: "Course Project",
-      teamSize: "Individual"
+      link: "https://github.com/antenmanuuel/DevCollabNet"
     },
     {
       title: "P4SBU Parking System",
       description: "University parking management system with Dijkstra's algorithm optimization and real-time navigation.",
       technologies: ["React.js", "Express.js", "MongoDB", "Mapbox API", "Stripe API"],
       link: "https://github.com/antenmanuuel/p4sbu-sbu11",
-      liveLink: "https://p4sbu-parking-app-8897a44819c2.herokuapp.com/",
-      timeline: "Capstone Project",
-      teamSize: "Team of 3"
+      liveLink: "https://p4sbu-parking-app-8897a44819c2.herokuapp.com/"
     }
   ];
 
@@ -73,21 +65,9 @@ const Projects = () => {
                     >
                       {/* Project Column */}
                       <td className="p-6 align-top">
-                        <div className="space-y-3">
-                          <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors text-lg">
-                            {project.title}
-                          </h3>
-                          <div className="space-y-2">
-                            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                              <Calendar className="w-4 h-4" />
-                              <span>{project.timeline}</span>
-                            </div>
-                            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                              <Users className="w-4 h-4" />
-                              <span>{project.teamSize}</span>
-                            </div>
-                          </div>
-                        </div>
+                        <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors text-lg">
+                          {project.title}
+                        </h3>
                       </td>
 
                       {/* Description Column */}
