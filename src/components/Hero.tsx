@@ -1,66 +1,168 @@
 import { TypeAnimation } from 'react-type-animation';
+import { ArrowDown, Download, Github, Linkedin, Mail } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Animated background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-primary/10 to-background animate-gradient">
-        <div className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage: 'linear-gradient(135deg, #000 25%, transparent 25%) -10px 0/ 20px 20px, linear-gradient(225deg, #000 25%, transparent 25%) -10px 0/ 20px 20px, linear-gradient(315deg, #000 25%, transparent 25%) 0px 0/ 20px 20px, linear-gradient(45deg, #000 25%, transparent 25%) 0px 0/ 20px 20px'
-          }}>
+      {/* Enhanced animated background with mesh gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-primary/5 to-accent/10">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(120,119,198,0.1),transparent_50%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(120,119,198,0.1),transparent_50%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_80%,rgba(120,119,198,0.1),transparent_50%)]" />
+        
+        {/* Floating particles */}
+        <div className="absolute inset-0">
+          {[...Array(20)].map((_, i) => (
+            <div
+              key={i}
+              className="absolute w-1 h-1 bg-primary/30 rounded-full animate-float"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                animationDelay: `${Math.random() * 3}s`,
+                animationDuration: `${3 + Math.random() * 2}s`
+              }}
+            />
+          ))}
         </div>
       </div>
 
-      <div className="max-w-3xl mx-auto text-center px-4 relative z-10">
-        <div className="flex flex-col items-center gap-6 mb-8">
-          <div className="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-primary/20 flex-shrink-0 bg-primary/5 transition-all duration-500 hover:scale-105">
-            <img
-              src="/images/profile.jpg"
-              alt="Profile"
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <div>
-            <h1 className="flex items-center justify-center gap-3 text-4xl md:text-6xl font-bold mb-4 text-primary animate-slide-up whitespace-nowrap">
-              Hi, I'm Anten Manuuel
-              <span className="animate-wave inline-block">👋</span>
-            </h1>
-            <div className="text-xl text-muted-foreground h-[32px] animate-fade-in">
-              <TypeAnimation
-                sequence={[
-                  'Aspiring Software Engineer',
-                  1000,
-                  'Former Machine Learning Researcher',
-                  1000,
-                  'Former Walgreens Software Engineer Intern',
-                  1000,
-                  'Computer Science Graduate',
-                  1000,
-                ]}
-                wrapper="span"
-                speed={50}
-                repeat={Infinity}
+      <div className="max-w-6xl mx-auto text-center px-4 relative z-10">
+        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+          {/* Profile Image with enhanced effects */}
+          <div className="relative group">
+            <div className="absolute -inset-4 bg-gradient-to-r from-primary via-accent to-primary rounded-full blur-2xl opacity-30 group-hover:opacity-50 transition-opacity duration-700 animate-pulse" />
+            <div className="relative w-80 h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-4 border-primary/20 bg-gradient-to-br from-primary/10 to-accent/10 backdrop-blur-sm transition-all duration-700 hover:scale-105 hover:border-primary/40">
+              <img
+                src="/images/profile.jpg"
+                alt="Profile"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            </div>
+            
+            {/* Floating badges */}
+            <div className="absolute -top-4 -right-4 bg-primary/90 backdrop-blur-sm text-primary-foreground px-4 py-2 rounded-full text-sm font-medium shadow-lg animate-bounce-slow">
+              Available for hire
+            </div>
+            <div className="absolute -bottom-4 -left-4 bg-accent/90 backdrop-blur-sm text-accent-foreground px-4 py-2 rounded-full text-sm font-medium shadow-lg animate-float">
+              CS Graduate
+            </div>
+          </div>
+
+          {/* Content */}
+          <div className="flex-1 text-left lg:text-left">
+            <div className="space-y-6">
+              <div className="space-y-4">
+                <h1 className="text-5xl lg:text-7xl font-bold bg-gradient-to-r from-foreground via-primary to-accent bg-clip-text text-transparent animate-slide-up">
+                  Hi, I'm{' '}
+                  <span className="block lg:inline text-primary">
+                    Anten Manuuel
+                  </span>
+                  <span className="inline-block animate-wave ml-4">👋</span>
+                </h1>
+                
+                <div className="text-2xl lg:text-3xl text-muted-foreground h-[80px] flex items-center">
+                  <TypeAnimation
+                    sequence={[
+                      'Aspiring Software Engineer',
+                      2000,
+                      'Machine Learning Researcher',
+                      2000,
+                      'Full-Stack Developer',
+                      2000,
+                      'Problem Solver',
+                      2000,
+                    ]}
+                    wrapper="span"
+                    speed={50}
+                    repeat={Infinity}
+                    className="font-medium"
+                  />
+                </div>
+              </div>
+
+              <p className="text-lg lg:text-xl text-muted-foreground max-w-2xl leading-relaxed animate-fade-in">
+                Computer Science graduate from Stony Brook University with expertise in 
+                <span className="text-primary font-medium"> machine learning</span>, 
+                <span className="text-accent font-medium"> full-stack development</span>, and 
+                <span className="text-primary font-medium"> software engineering</span>. 
+                Passionate about creating innovative solutions that make a difference.
+              </p>
+
+              {/* Enhanced CTA buttons */}
+              <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                <Button
+                  asChild
+                  size="lg"
+                  className="group relative overflow-hidden bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-white font-semibold px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
+                >
+                  <a
+                    href="https://drive.google.com/file/d/1hPCqksK4iDhtRClZhwxcocL1b6yCmLsv/view?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Download className="w-5 h-5 mr-2 group-hover:animate-bounce" />
+                    Download Resume
+                    <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 skew-x-12" />
+                  </a>
+                </Button>
+                
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="group border-2 border-primary/30 hover:border-primary bg-background/50 backdrop-blur-sm hover:bg-primary/10 font-semibold px-8 py-4 rounded-full transition-all duration-300"
+                >
+                  <a href="#contact">
+                    <Mail className="w-5 h-5 mr-2 group-hover:animate-pulse" />
+                    Get In Touch
+                  </a>
+                </Button>
+              </div>
+
+              {/* Social links with enhanced styling */}
+              <div className="flex gap-6 pt-6">
+                <a
+                  href="https://github.com/antenmanuuel"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative p-3 rounded-full bg-background/50 backdrop-blur-sm border border-border/50 hover:border-primary/50 transition-all duration-300 hover:scale-110"
+                >
+                  <Github className="w-6 h-6 text-foreground group-hover:text-primary transition-colors" />
+                  <div className="absolute inset-0 rounded-full bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </a>
+                
+                <a
+                  href="https://www.linkedin.com/in/anten-manuuel/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative p-3 rounded-full bg-background/50 backdrop-blur-sm border border-border/50 hover:border-[#0077B5]/50 transition-all duration-300 hover:scale-110"
+                >
+                  <Linkedin className="w-6 h-6 text-foreground group-hover:text-[#0077B5] transition-colors" />
+                  <div className="absolute inset-0 rounded-full bg-[#0077B5]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </a>
+                
+                <a
+                  href="mailto:antenmanuuel01@gmail.com"
+                  className="group relative p-3 rounded-full bg-background/50 backdrop-blur-sm border border-border/50 hover:border-accent/50 transition-all duration-300 hover:scale-110"
+                >
+                  <Mail className="w-6 h-6 text-foreground group-hover:text-accent transition-colors" />
+                  <div className="absolute inset-0 rounded-full bg-accent/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
-        <div className="flex justify-center gap-4 mb-8 animate-slide-up">
-          <a href="https://github.com/antenmanuuel" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-primary transition-colors hover:scale-110 transform duration-300">
-            <svg className="w-8 h-8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" /></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/anten-manuuel/" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-primary transition-colors hover:scale-110 transform duration-300">
-            <svg className="w-8 h-8" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
-          </a>
+
+        {/* Scroll indicator */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+          <div className="flex flex-col items-center gap-2 text-muted-foreground">
+            <span className="text-sm font-medium">Scroll to explore</span>
+            <ArrowDown className="w-5 h-5" />
+          </div>
         </div>
-        <a
-          href="https://drive.google.com/file/d/1hPCqksK4iDhtRClZhwxcocL1b6yCmLsv/view?usp=sharing"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block bg-primary text-primary-foreground px-8 py-3 rounded-full text-lg font-semibold hover:bg-primary/90 transition-colors shadow-lg hover:shadow-xl animate-bounce-slow"
-        >
-          View Resume
-        </a>
       </div>
     </section>
   );
