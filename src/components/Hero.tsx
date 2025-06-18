@@ -26,20 +26,20 @@ const Hero = () => {
             <div className="animate-fade-in-up animate-delay-200">
               <div className="text-2xl md:text-3xl text-muted-foreground h-20 flex items-center justify-center lg:justify-start">
                 <TypeAnimation
-                  sequence={[
-                    'Fresh Computer Science Graduate',
-                    2000,
-                    'Aspiring Software Engineer',
-                    2000,
-                    'Machine Learning Enthusiast',
-                    2000,
-                    'Full-Stack Developer',
-                    2000,
-                  ]}
-                  wrapper="span"
-                  speed={50}
-                  repeat={Infinity}
-                />
+                sequence={[
+                  'Aspiring Software Engineer',
+                  1000,
+                  'Former Machine Learning Researcher',
+                  1000,
+                  'Former Walgreens Software Engineer Intern',
+                  1000,
+                  'Computer Science Graduate',
+                  1000,
+                ]}
+                wrapper="span"
+                speed={50}
+                repeat={Infinity}
+              />
               </div>
             </div>
 
