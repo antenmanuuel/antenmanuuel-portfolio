@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ThemeToggle } from './ThemeToggle';
 import { FileText, Menu } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const Navigation = () => {
@@ -31,41 +32,42 @@ const Navigation = () => {
         <a
           key={item.label}
           href={item.href}
-          className="text-foreground hover:text-primary transition-all hover:scale-105 animate-fade-in font-medium relative group"
+          className="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all hover:scale-105 font-semibold relative group"
           onClick={() => setIsMobileMenuOpen(false)}
         >
           {item.label}
-          <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+          <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
         </a>
       ))}
-      <a
-        href="https://drive.google.com/file/d/1hPCqksK4iDhtRClZhwxcocL1b6yCmLsv/view?usp=sharing"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex items-center gap-2 text-foreground hover:text-primary transition-all hover:scale-105 animate-fade-in font-medium px-4 py-2 rounded-lg border border-border/50 hover:border-primary/50 hover:bg-primary/5"
-        onClick={() => setIsMobileMenuOpen(false)}
-      >
-        <FileText className="w-4 h-4" />
-        Resume
-      </a>
+      <Button asChild variant="outline" className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white font-semibold">
+        <a
+          href="https://drive.google.com/file/d/1hPCqksK4iDhtRClZhwxcocL1b6yCmLsv/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => setIsMobileMenuOpen(false)}
+        >
+          <FileText className="w-4 h-4 mr-2" />
+          Resume
+        </a>
+      </Button>
     </>
   );
 
   return (
     <nav className={`fixed w-full z-50 transition-all duration-300 ${
       isScrolled 
-        ? 'bg-background/95 backdrop-blur-md shadow-lg border-b border-border/50 py-4' 
+        ? 'bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-xl border-b border-slate-200 dark:border-slate-700 py-4' 
         : 'bg-transparent py-6'
     }`}>
-      <div className="container mx-auto flex justify-between items-center px-4">
+      <div className="container mx-auto flex justify-between items-center px-6">
         <a
           href="#"
-          className="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent hover:scale-105 transition-all"
+          className="text-3xl font-black bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent hover:scale-105 transition-all"
         >
           Anten Manuuel
         </a>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-6">
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             <NavLinks />
@@ -76,12 +78,12 @@ const Navigation = () => {
           {/* Mobile Navigation */}
           <Sheet>
             <SheetTrigger asChild className="md:hidden">
-              <button className="p-2 hover:bg-primary/10 rounded-lg text-foreground hover:text-primary transition-colors">
+              <Button variant="outline" size="icon" className="border-slate-300 dark:border-slate-600">
                 <Menu className="h-6 w-6" />
-              </button>
+              </Button>
             </SheetTrigger>
-            <SheetContent>
-              <div className="flex flex-col space-y-4 mt-8">
+            <SheetContent className="bg-white dark:bg-slate-900">
+              <div className="flex flex-col space-y-6 mt-8">
                 <NavLinks />
               </div>
             </SheetContent>

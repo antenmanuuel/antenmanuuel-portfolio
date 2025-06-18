@@ -1,7 +1,6 @@
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { 
   Code2, 
   Database, 
@@ -16,11 +15,11 @@ import {
 } from 'lucide-react';
 
 const Skills = () => {
-  const skillCategories = {
-    languages: {
+  const skillCategories = [
+    {
       title: "Programming Languages",
       icon: Code2,
-      color: "from-blue-500/20 to-cyan-500/20",
+      color: "from-blue-500 to-cyan-500",
       skills: [
         { name: "Python", level: 95, icon: "🐍" },
         { name: "JavaScript", level: 90, icon: "⚡" },
@@ -33,10 +32,10 @@ const Skills = () => {
         { name: "SQL", level: 85, icon: "🗃️" }
       ]
     },
-    frameworks: {
+    {
       title: "Frameworks & Libraries",
       icon: Server,
-      color: "from-green-500/20 to-emerald-500/20",
+      color: "from-green-500 to-emerald-500",
       skills: [
         { name: "React.js", level: 95, icon: "⚛️" },
         { name: "Node.js", level: 90, icon: "🟢" },
@@ -45,35 +44,34 @@ const Skills = () => {
         { name: "Spring Boot", level: 80, icon: "🍃" }
       ]
     },
-    databases: {
+    {
       title: "Databases",
       icon: Database,
-      color: "from-purple-500/20 to-pink-500/20",
+      color: "from-purple-500 to-pink-500",
       skills: [
         { name: "MongoDB", level: 90, icon: "🍃" },
         { name: "Oracle DB", level: 80, icon: "🔴" },
         { name: "PostgreSQL", level: 85, icon: "🐘" }
       ]
     },
-    tools: {
+    {
       title: "Tools & Platforms",
       icon: Wrench,
-      color: "from-orange-500/20 to-red-500/20",
+      color: "from-orange-500 to-red-500",
       skills: [
         { name: "Git", level: 95, icon: "🐙" },
         { name: "Docker", level: 85, icon: "🐳" },
         { name: "Postman", level: 90, icon: "📮" },
         { name: "Heroku", level: 85, icon: "💜" },
-        { name: "Monday.com", level: 80, icon: "📊" },
         { name: "Microsoft Azure", level: 75, icon: "☁️" },
         { name: "Google Cloud Platform", level: 75, icon: "🌤️" },
         { name: "Vercel", level: 90, icon: "▲" }
       ]
     },
-    ml: {
+    {
       title: "Machine Learning",
       icon: Brain,
-      color: "from-indigo-500/20 to-purple-500/20",
+      color: "from-indigo-500 to-purple-500",
       skills: [
         { name: "PyTorch", level: 90, icon: "🔥" },
         { name: "NumPy", level: 92, icon: "🔢" },
@@ -83,10 +81,10 @@ const Skills = () => {
         { name: "Hugging Face", level: 85, icon: "🤗" }
       ]
     },
-    other: {
+    {
       title: "Other Technologies",
       icon: Palette,
-      color: "from-pink-500/20 to-rose-500/20",
+      color: "from-pink-500 to-rose-500",
       skills: [
         { name: "D3.js", level: 85, icon: "📊" },
         { name: "Mapbox API", level: 80, icon: "🗺️" },
@@ -97,97 +95,58 @@ const Skills = () => {
         { name: "Material-UI", level: 85, icon: "📱" }
       ]
     }
-  };
+  ];
 
   return (
-    <section id="skills" className="section-padding bg-gradient-to-b from-background via-muted/30 to-background relative overflow-hidden">
-      {/* Background elements */}
-      <div className="absolute inset-0 bg-grid-white/[0.02] pointer-events-none" />
-      <div className="absolute top-1/3 left-1/3 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/3 right-1/3 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
+    <section id="skills" className="py-20 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-slate-900 dark:to-slate-800 relative overflow-hidden">
+      {/* Background Elements */}
+      <div className="absolute top-20 left-20 w-72 h-72 bg-indigo-400/10 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-20 right-20 w-96 h-96 bg-purple-400/10 rounded-full blur-3xl"></div>
 
-      <div className="container mx-auto relative z-10">
+      <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
-          <Badge variant="outline" className="mb-4 px-4 py-2 text-sm font-medium">
+          <Badge className="mb-4 bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200 px-4 py-2">
             Technical Expertise
           </Badge>
-          <h2 className="text-4xl lg:text-6xl font-bold bg-gradient-to-r from-foreground via-primary to-accent bg-clip-text text-transparent mb-6">
-            Skills & Technologies
+          <h2 className="text-4xl lg:text-6xl font-black mb-6">
+            <span className="text-slate-900 dark:text-white">Skills & </span>
+            <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Technologies</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto">
             A comprehensive toolkit built through academic studies, research, and hands-on experience
           </p>
         </div>
 
-        <Tabs defaultValue="overview" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 mb-12 max-w-md mx-auto">
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="detailed">Detailed</TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="overview" className="space-y-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {Object.entries(skillCategories).map(([key, category]) => (
-                <Card key={key} className="group relative overflow-hidden border-border/50 bg-card/50 backdrop-blur-sm hover:bg-card/80 transition-all duration-300 hover:scale-105">
-                  <CardHeader className="pb-4">
-                    <div className={`absolute inset-0 bg-gradient-to-br ${category.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
-                    <div className="relative z-10 flex items-center gap-3">
-                      <div className="p-2 bg-primary/10 rounded-lg">
-                        <category.icon className="w-6 h-6 text-primary" />
-                      </div>
-                      <CardTitle className="text-lg font-semibold">{category.title}</CardTitle>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="relative z-10">
-                    <div className="flex flex-wrap gap-2">
-                      {category.skills.slice(0, 4).map((skill, index) => (
-                        <Badge key={index} variant="secondary" className="text-xs">
-                          {skill.icon} {skill.name}
-                        </Badge>
-                      ))}
-                      {category.skills.length > 4 && (
-                        <Badge variant="outline" className="text-xs">
-                          +{category.skills.length - 4} more
-                        </Badge>
-                      )}
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </TabsContent>
-
-          <TabsContent value="detailed" className="space-y-12">
-            {Object.entries(skillCategories).map(([key, category]) => (
-              <Card key={key} className="relative overflow-hidden border-border/50 bg-card/50 backdrop-blur-sm">
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="p-3 bg-primary/10 rounded-lg">
-                      <category.icon className="w-6 h-6 text-primary" />
-                    </div>
-                    <CardTitle className="text-2xl font-bold">{category.title}</CardTitle>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {skillCategories.map((category, index) => (
+            <Card key={index} className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+              <CardHeader className="pb-4">
+                <div className="flex items-center gap-3">
+                  <div className={`p-3 bg-gradient-to-r ${category.color} rounded-xl`}>
+                    <category.icon className="w-6 h-6 text-white" />
                   </div>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {category.skills.map((skill, index) => (
-                      <div key={index} className="space-y-2">
-                        <div className="flex items-center justify-between">
-                          <span className="text-sm font-medium flex items-center gap-2">
-                            <span>{skill.icon}</span>
-                            {skill.name}
-                          </span>
-                          <span className="text-sm text-muted-foreground">{skill.level}%</span>
-                        </div>
-                        <Progress value={skill.level} className="h-2" />
+                  <CardTitle className="text-xl font-bold text-slate-900 dark:text-white">{category.title}</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {category.skills.map((skill, skillIndex) => (
+                    <div key={skillIndex} className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-semibold flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                          <span>{skill.icon}</span>
+                          {skill.name}
+                        </span>
+                        <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">{skill.level}%</span>
                       </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </TabsContent>
-        </Tabs>
+                      <Progress value={skill.level} className="h-2" />
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
       </div>
     </section>
   );

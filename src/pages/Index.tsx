@@ -1,8 +1,9 @@
 import { Routes, Route } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { ChevronUp, GraduationCap, Calendar, MapPin, Award, BookOpen } from "lucide-react";
+import { ChevronUp, GraduationCap, Calendar, MapPin, Award, BookOpen, Briefcase, Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import Navigation from "../components/Navigation";
 import Hero from "../components/Hero";
 import About from "../components/About";
@@ -37,18 +38,19 @@ const HomePage = () => {
       <Hero />
       <About />
 
-      {/* Education Section - Clean and Readable */}
-      <section id="education" className="section-padding bg-gradient-to-b from-muted/10 to-background">
-        <div className="container mx-auto max-w-4xl">
-          <div className="text-center mb-12">
-            <Badge variant="outline" className="mb-4 px-4 py-2 text-sm font-medium">
+      {/* Education Section - Modern Design */}
+      <section id="education" className="py-20 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-800 dark:to-slate-900">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <div className="text-center mb-16">
+            <Badge className="mb-4 bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 px-4 py-2">
               Academic Foundation
             </Badge>
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
-              Education
+            <h2 className="text-4xl lg:text-6xl font-black mb-6">
+              <span className="text-slate-900 dark:text-white">My </span>
+              <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Education</span>
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Building expertise through rigorous academic training
+            <p className="text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+              Building expertise through rigorous academic training and hands-on learning
             </p>
           </div>
 
@@ -56,64 +58,63 @@ const HomePage = () => {
             {education.map((edu, index) => (
               <Card
                 key={index}
-                className="relative group bg-card/80 backdrop-blur-sm border border-border/50 shadow-lg hover:shadow-xl transition-all duration-300 animate-fade-in"
-                style={{ animationDelay: `${index * 200}ms` }}
+                className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
               >
-                <CardContent className="p-8">
+                <CardContent className="p-10">
                   {/* Header */}
-                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 mb-6">
+                  <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 mb-8">
                     <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className="p-2 bg-primary/10 rounded-lg">
-                          <GraduationCap className="w-6 h-6 text-primary" />
+                      <div className="flex items-center gap-4 mb-4">
+                        <div className="p-3 bg-blue-100 dark:bg-blue-900 rounded-xl">
+                          <GraduationCap className="w-8 h-8 text-blue-600 dark:text-blue-400" />
                         </div>
-                        <Badge variant="outline" className="px-3 py-1 text-sm">
+                        <Badge className="bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200 px-4 py-2 text-sm font-medium">
                           {edu.specialization}
                         </Badge>
                       </div>
                       
-                      <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-3">
+                      <h3 className="text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white mb-4">
                         {edu.degree}
                       </h3>
                       
-                      <div className="flex flex-col sm:flex-row sm:items-center gap-3 text-muted-foreground">
+                      <div className="flex flex-col sm:flex-row sm:items-center gap-4 text-slate-600 dark:text-slate-400">
                         <div className="flex items-center gap-2">
-                          <MapPin className="w-4 h-4 text-primary" />
-                          <span className="font-medium">{edu.institution}</span>
+                          <MapPin className="w-5 h-5 text-blue-600" />
+                          <span className="font-semibold text-lg">{edu.institution}</span>
                         </div>
                         <div className="flex items-center gap-2">
-                          <Calendar className="w-4 h-4 text-accent" />
-                          <span className="font-medium">{edu.period}</span>
+                          <Calendar className="w-5 h-5 text-indigo-600" />
+                          <span className="font-semibold text-lg">{edu.period}</span>
                         </div>
                       </div>
                     </div>
 
                     <div className="flex-shrink-0">
-                      <div className="p-4 bg-gradient-to-br from-primary/10 to-accent/10 rounded-xl border border-primary/20">
+                      <div className="p-6 bg-gradient-to-br from-blue-100 to-indigo-100 dark:from-blue-900 dark:to-indigo-900 rounded-2xl border-2 border-blue-200 dark:border-blue-700">
                         <div className="text-center">
-                          <Award className="w-6 h-6 text-primary mx-auto mb-1" />
-                          <div className="text-lg font-bold text-foreground">CS</div>
-                          <div className="text-xs text-muted-foreground">Graduate</div>
+                          <Award className="w-8 h-8 text-blue-600 dark:text-blue-400 mx-auto mb-2" />
+                          <div className="text-2xl font-bold text-slate-900 dark:text-white">CS</div>
+                          <div className="text-sm text-slate-600 dark:text-slate-400 font-medium">Graduate</div>
                         </div>
                       </div>
                     </div>
                   </div>
 
                   {/* Coursework */}
-                  <div className="border-t border-border/30 pt-6">
-                    <div className="flex items-center gap-2 mb-4">
-                      <BookOpen className="w-5 h-5 text-accent" />
-                      <h4 className="text-lg font-semibold text-foreground">Key Coursework</h4>
+                  <div className="border-t border-slate-200 dark:border-slate-700 pt-8">
+                    <div className="flex items-center gap-3 mb-6">
+                      <BookOpen className="w-6 h-6 text-indigo-600" />
+                      <h4 className="text-2xl font-bold text-slate-900 dark:text-white">Key Coursework</h4>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                       {edu.coursework.map((course, i) => (
                         <div
                           key={i}
-                          className="flex items-center gap-2 p-3 bg-background/50 rounded-lg border border-border/30 hover:border-primary/50 transition-all duration-300"
+                          className="flex items-center gap-3 p-4 bg-slate-50 dark:bg-slate-700 rounded-xl border border-slate-200 dark:border-slate-600 hover:border-blue-300 dark:hover:border-blue-600 transition-all duration-300 hover:shadow-md"
                         >
-                          <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-                          <span className="text-sm text-muted-foreground">{course}</span>
+                          <div className="w-2 h-2 rounded-full bg-blue-600" />
+                          <span className="text-slate-700 dark:text-slate-300 font-medium">{course}</span>
                         </div>
                       ))}
                     </div>
@@ -125,17 +126,18 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Work Experience Section - Simplified */}
-      <section id="work-experience" className="section-padding bg-gradient-to-b from-background to-muted/10">
-        <div className="container mx-auto max-w-4xl">
-          <div className="text-center mb-12">
-            <Badge variant="outline" className="mb-4 px-4 py-2 text-sm font-medium">
+      {/* Work Experience Section - Clean & Modern */}
+      <section id="work-experience" className="py-20 bg-white dark:bg-slate-900">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <div className="text-center mb-16">
+            <Badge className="mb-4 bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 px-4 py-2">
               Professional Experience
             </Badge>
-            <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent mb-4">
-              Work Experience
+            <h2 className="text-4xl lg:text-6xl font-black mb-6">
+              <span className="text-slate-900 dark:text-white">Work </span>
+              <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Experience</span>
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
               Hands-on experience in machine learning research and enterprise software development
             </p>
           </div>
@@ -144,25 +146,34 @@ const HomePage = () => {
             {workExperience.map((job, index) => (
               <Card
                 key={index}
-                className="group relative bg-card/80 backdrop-blur-sm border border-border/50 shadow-lg hover:shadow-xl transition-all duration-300 animate-fade-in"
-                style={{ animationDelay: `${index * 200}ms` }}
+                className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
               >
-                <CardContent className="p-8">
-                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
-                    <div>
-                      <h4 className="text-xl md:text-2xl font-bold text-foreground mb-2">
+                <CardContent className="p-10">
+                  <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 mb-8">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-4 mb-4">
+                        <div className="p-3 bg-purple-100 dark:bg-purple-900 rounded-xl">
+                          <Briefcase className="w-8 h-8 text-purple-600 dark:text-purple-400" />
+                        </div>
+                      </div>
+                      
+                      <h4 className="text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white mb-3">
                         {job.title}
                       </h4>
-                      <p className="text-lg font-medium text-primary mb-1">{job.company}</p>
-                      <p className="text-sm text-muted-foreground font-medium">{job.period}</p>
+                      <p className="text-2xl font-semibold text-purple-600 dark:text-purple-400 mb-2">{job.company}</p>
+                      
+                      <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                        <Clock className="w-5 h-5 text-pink-600" />
+                        <span className="font-semibold text-lg">{job.period}</span>
+                      </div>
                     </div>
                   </div>
                   
-                  <div className="space-y-3">
+                  <div className="space-y-4">
                     {job.achievements.map((achievement, i) => (
-                      <div key={i} className="flex items-start gap-3">
-                        <span className="min-w-[6px] h-[6px] rounded-full bg-primary mt-2 flex-shrink-0" />
-                        <span className="text-muted-foreground leading-relaxed">{achievement}</span>
+                      <div key={i} className="flex items-start gap-4 p-4 bg-slate-50 dark:bg-slate-700 rounded-xl">
+                        <span className="min-w-[8px] h-[8px] rounded-full bg-purple-600 mt-3 flex-shrink-0" />
+                        <span className="text-slate-700 dark:text-slate-300 leading-relaxed text-lg">{achievement}</span>
                       </div>
                     ))}
                   </div>
@@ -178,13 +189,14 @@ const HomePage = () => {
       <Contact />
 
       {/* Scroll to top button */}
-      <button
+      <Button
         onClick={scrollToTop}
-        className={`fixed right-6 bottom-6 p-3 rounded-full bg-primary/90 backdrop-blur-sm text-primary-foreground shadow-lg transition-all duration-300 z-50 hover:scale-110
-          ${showScrollTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'}`}
+        className={`fixed right-6 bottom-6 p-4 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white shadow-2xl transition-all duration-300 z-50 hover:scale-110 ${
+          showScrollTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'
+        }`}
       >
         <ChevronUp className="w-6 h-6" />
-      </button>
+      </Button>
     </>
   );
 };
