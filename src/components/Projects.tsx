@@ -9,7 +9,9 @@ const Projects = () => {
       link: "https://github.com/antenmanuuel/p4sbu-sbu11",
       liveLink: "https://p4sbu-parking-app-8897a44819c2.herokuapp.com/",
       icon: "🚗",
-      color: "from-blue-500/10 to-blue-600/10"
+      color: "from-blue-500/10 to-blue-600/10",
+      image: "/images/p4sbu-screenshot.png", // Optional project image
+      imageAlt: "P4SBU Parking System Interface"
     },
     {
       title: "BERT Attention Visualizer",
@@ -18,7 +20,9 @@ const Projects = () => {
       link: "https://github.com/Team-Lasso/bert-attention-visualizer",
       liveLink: "https://bert-attention-visualizer.vercel.app/",
       icon: "🧠",
-      color: "from-purple-500/10 to-purple-600/10"
+      color: "from-purple-500/10 to-purple-600/10",
+      image: "/images/bert-visualizer-screenshot.png", // Optional project image
+      imageAlt: "BERT Attention Visualizer Dashboard"
     },
     {
       title: "Medical360",
@@ -27,7 +31,9 @@ const Projects = () => {
       link: "https://github.com/antenmanuuel/Medical360",
       liveLink: "https://medical360-d65d823d7d75.herokuapp.com/",
       icon: "🏥",
-      color: "from-green-500/10 to-green-600/10"
+      color: "from-green-500/10 to-green-600/10",
+      image: "/images/medical360-screenshot.png", // Optional project image
+      imageAlt: "Medical360 Dashboard Interface"
     },
     {
       title: "Dev Collab Net",
@@ -35,7 +41,9 @@ const Projects = () => {
       technologies: ["React.js", "Express.js", "MongoDB", "Node.js", "Tailwind CSS"],
       link: "https://github.com/antenmanuuel/DevCollabNet",
       icon: "💬",
-      color: "from-orange-500/10 to-orange-600/10"
+      color: "from-orange-500/10 to-orange-600/10",
+      image: "/images/devcollab-screenshot.png", // Optional project image
+      imageAlt: "Dev Collab Net Platform"
     }
   ];
 
@@ -59,62 +67,88 @@ const Projects = () => {
               key={index}
               className={`group animate-fade-in-up animate-delay-${(index + 1) * 100}`}
             >
-              <div className="h-full p-8 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle flex flex-col">
-                {/* Project Header */}
-                <div className="flex items-center gap-4 mb-6">
-                  <div className={`w-16 h-16 rounded-3xl bg-gradient-to-br ${project.color} flex items-center justify-center text-2xl border border-border`}>
-                    {project.icon}
+              <div className="h-full rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle flex flex-col overflow-hidden">
+                {/* Project Image - Only show if image exists */}
+                {project.image && (
+                  <div className="relative overflow-hidden">
+                    <div className="aspect-video bg-gradient-to-br from-muted/30 to-muted/50">
+                      <img
+                        src={project.image}
+                        alt={project.imageAlt || `${project.title} screenshot`}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        onError={(e) => {
+                          // Hide the image container if image fails to load
+                          const target = e.target as HTMLImageElement;
+                          const container = target.closest('.relative');
+                          if (container) {
+                            container.style.display = 'none';
+                          }
+                        }}
+                      />
+                    </div>
+                    {/* Overlay gradient */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   </div>
-                  <div className="flex-1">
-                    <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors leading-tight">
-                      {project.title}
-                    </h3>
+                )}
+
+                {/* Project Content */}
+                <div className="p-8 flex flex-col flex-grow">
+                  {/* Project Header */}
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className={`w-16 h-16 rounded-3xl bg-gradient-to-br ${project.color} flex items-center justify-center text-2xl border border-border flex-shrink-0`}>
+                      {project.icon}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors leading-tight">
+                        {project.title}
+                      </h3>
+                    </div>
                   </div>
-                </div>
 
-                {/* Description */}
-                <p className="text-muted-foreground leading-relaxed mb-6 flex-grow">
-                  {project.description}
-                </p>
+                  {/* Description */}
+                  <p className="text-muted-foreground leading-relaxed mb-6 flex-grow">
+                    {project.description}
+                  </p>
 
-                {/* Technologies */}
-                <div className="mb-6">
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech, techIndex) => (
-                      <span
-                        key={techIndex}
-                        className="px-3 py-1.5 text-sm bg-muted/50 text-muted-foreground rounded-lg border border-border/50 hover:bg-muted/70 transition-colors"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                  {/* Technologies */}
+                  <div className="mb-6">
+                    <div className="flex flex-wrap gap-2">
+                      {project.technologies.map((tech, techIndex) => (
+                        <span
+                          key={techIndex}
+                          className="px-3 py-1.5 text-sm bg-muted/50 text-muted-foreground rounded-lg border border-border/50 hover:bg-muted/70 transition-colors"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
 
-                {/* Links */}
-                <div className="flex items-center gap-4 pt-4 border-t border-border/30">
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl border border-border hover:border-primary hover:bg-primary/5 transition-all duration-300 group/link"
-                    title="View Code"
-                  >
-                    <Github className="w-5 h-5 text-muted-foreground group-hover/link:text-primary transition-colors" />
-                    <span className="font-medium text-muted-foreground group-hover/link:text-primary transition-colors">View Code</span>
-                  </a>
-                  {project.liveLink && (
+                  {/* Links */}
+                  <div className="flex items-center gap-4 pt-4 border-t border-border/30">
                     <a
-                      href={project.liveLink}
+                      href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20 hover:from-primary/20 hover:to-accent/20 transition-all duration-300 group/link"
-                      title="Live Demo"
+                      className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl border border-border hover:border-primary hover:bg-primary/5 transition-all duration-300 group/link"
+                      title="View Code"
                     >
-                      <ExternalLink className="w-5 h-5 text-primary group-hover/link:scale-110 transition-transform" />
-                      <span className="font-medium text-primary">Live Demo</span>
+                      <Github className="w-5 h-5 text-muted-foreground group-hover/link:text-primary transition-colors" />
+                      <span className="font-medium text-muted-foreground group-hover/link:text-primary transition-colors">View Code</span>
                     </a>
-                  )}
+                    {project.liveLink && (
+                      <a
+                        href={project.liveLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20 hover:from-primary/20 hover:to-accent/20 transition-all duration-300 group/link"
+                        title="Live Demo"
+                      >
+                        <ExternalLink className="w-5 h-5 text-primary group-hover/link:scale-110 transition-transform" />
+                        <span className="font-medium text-primary">Live Demo</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
