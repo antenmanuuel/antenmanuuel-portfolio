@@ -1,3 +1,5 @@
+import { Badge } from '@/components/ui/badge';
+
 const Projects = () => {
   const projects = [
     {
