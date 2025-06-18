@@ -85,11 +85,11 @@ const Hero = () => {
                 </div>
               </div>
 
-              <p className="text-lg lg:text-xl text-foreground/80 max-w-2xl leading-relaxed animate-fade-in">
+              <p className="text-lg lg:text-xl text-foreground leading-relaxed animate-fade-in">
                 Computer Science graduate passionate about creating innovative solutions. 
-                Seeking opportunities in <span className="text-primary font-semibold">full-stack development</span>, 
-                <span className="text-accent font-semibold"> frontend/backend roles</span>, or 
-                <span className="text-primary font-semibold"> AI-based positions</span> where I can build 
+                Seeking opportunities in <span className="text-primary font-bold">full-stack development</span>, 
+                <span className="text-foreground font-bold"> frontend/backend roles</span>, or 
+                <span className="text-primary font-bold"> AI-based positions</span> where I can build 
                 impactful applications and grow as a developer.
               </p>
 
