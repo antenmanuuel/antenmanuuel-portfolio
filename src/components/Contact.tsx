@@ -1,4 +1,4 @@
-import { Mail, Phone, Linkedin, MapPin, Clock, Send } from "lucide-react";
+import { Mail, Phone, Linkedin, MapPin, Clock, Send, Users, Globe, Building } from "lucide-react";
 
 const Contact = () => {
   return (
@@ -92,6 +92,40 @@ const Contact = () => {
                     <span className="text-muted-foreground">Response Time</span>
                   </div>
                   <span className="font-medium text-foreground">Within 24 hours</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Work Preferences Card */}
+            <div className="p-8 rounded-3xl bg-card border border-border">
+              <h4 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-3">
+                <Users className="w-6 h-6 text-primary" />
+                Work Preferences
+              </h4>
+              
+              <div className="space-y-4">
+                <div className="flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-green-500/10 to-green-600/10 border border-green-500/20">
+                  <Building className="w-6 h-6 text-green-600" />
+                  <div>
+                    <h5 className="font-semibold text-green-700 dark:text-green-400">In-Person</h5>
+                    <p className="text-sm text-muted-foreground">Open to office-based roles</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-blue-500/10 to-blue-600/10 border border-blue-500/20">
+                  <Users className="w-6 h-6 text-blue-600" />
+                  <div>
+                    <h5 className="font-semibold text-blue-700 dark:text-blue-400">Hybrid</h5>
+                    <p className="text-sm text-muted-foreground">Flexible office & remote mix</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-purple-500/10 to-purple-600/10 border border-purple-500/20">
+                  <Globe className="w-6 h-6 text-purple-600" />
+                  <div>
+                    <h5 className="font-semibold text-purple-700 dark:text-purple-400">Fully Remote</h5>
+                    <p className="text-sm text-muted-foreground">Remote-first opportunities</p>
+                  </div>
                 </div>
               </div>
             </div>
