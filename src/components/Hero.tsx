@@ -14,10 +14,6 @@ const Hero = () => {
           {/* Content */}
           <div className="text-center lg:text-left space-y-8">
             <div className="animate-fade-in-up">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
-                <span className="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
-                Recent CS Graduate • Available for Hire
-              </div>
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground mb-6 leading-tight">
                 Hi, I'm<br />
                 <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
