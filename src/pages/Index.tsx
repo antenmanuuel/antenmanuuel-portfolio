@@ -47,59 +47,74 @@ const HomePage = () => {
             </p>
           </div>
 
-          <div className="max-w-5xl mx-auto">
+          <div className="max-w-6xl mx-auto">
             {education.map((edu, index) => (
               <div
                 key={index}
                 className={`group animate-fade-in-up animate-delay-${(index + 1) * 100}`}
               >
                 <div className="p-10 lg:p-12 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle">
-                  <div className="grid lg:grid-cols-3 gap-8">
-                    {/* Main Info */}
-                    <div className="lg:col-span-2">
-                      <div className="flex items-start gap-6 mb-8">
-                        <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center text-3xl border border-border">
-                          🎓
-                        </div>
-                        <div>
-                          <h3 className="text-3xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
-                            {edu.degree}
-                          </h3>
-                          <p className="text-xl text-muted-foreground font-semibold mb-3">{edu.institution}</p>
-                          <div className="flex items-center gap-3">
-                            <span className="px-4 py-2 text-sm bg-primary/10 text-primary rounded-full font-medium border border-primary/20">
-                              {edu.period}
-                            </span>
-                            <span className="px-4 py-2 text-sm bg-accent/10 text-accent rounded-full font-medium border border-accent/20">
-                              Recent Graduate
-                            </span>
-                          </div>
-                        </div>
+                  {/* Header Section */}
+                  <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 mb-10">
+                    <div className="flex items-start gap-6">
+                      <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center text-3xl border border-border flex-shrink-0">
+                        🎓
                       </div>
-
-                      <div className="mb-8">
-                        <h4 className="text-lg font-semibold text-foreground mb-4">Specialization</h4>
-                        <p className="text-muted-foreground leading-relaxed text-lg">{edu.specialization}</p>
+                      <div>
+                        <h3 className="text-3xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
+                          {edu.degree}
+                        </h3>
+                        <p className="text-xl text-muted-foreground font-semibold mb-4">{edu.institution}</p>
+                        <div className="mb-4">
+                          <p className="text-lg text-muted-foreground leading-relaxed">{edu.specialization}</p>
+                        </div>
                       </div>
                     </div>
 
-                    {/* Coursework */}
-                    <div className="lg:col-span-1">
-                      <h4 className="text-lg font-semibold text-foreground mb-6">Key Coursework</h4>
-                      <div className="space-y-3">
-                        {edu.coursework.slice(0, 8).map((course, i) => (
-                          <div key={i} className="flex items-center gap-3 p-4 rounded-2xl bg-muted/30 hover:bg-muted/50 transition-colors duration-300 border border-border/50">
-                            <div className="w-2 h-2 rounded-full bg-primary" />
-                            <span className="text-sm text-muted-foreground font-medium">{course}</span>
-                          </div>
-                        ))}
-                        {edu.coursework.length > 8 && (
-                          <div className="text-center py-3">
-                            <span className="text-sm text-muted-foreground bg-muted/50 px-4 py-2 rounded-full border border-border">
-                              +{edu.coursework.length - 8} more courses
-                            </span>
-                          </div>
-                        )}
+                    <div className="flex flex-col gap-3 lg:items-end">
+                      <span className="px-6 py-3 text-sm bg-primary/10 text-primary rounded-2xl font-semibold border border-primary/20 whitespace-nowrap">
+                        {edu.period}
+                      </span>
+                      <span className="px-6 py-3 text-sm bg-accent/10 text-accent rounded-2xl font-semibold border border-accent/20 whitespace-nowrap">
+                        Recent Graduate
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Coursework Section */}
+                  <div>
+                    <h4 className="text-2xl font-bold text-foreground mb-8 flex items-center gap-3">
+                      <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500/10 to-blue-600/10 flex items-center justify-center text-lg border border-border">
+                        📚
+                      </span>
+                      Key Coursework
+                    </h4>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                      {edu.coursework.map((course, i) => (
+                        <div 
+                          key={i} 
+                          className={`flex items-center gap-4 p-5 rounded-2xl bg-muted/30 hover:bg-muted/50 transition-all duration-300 border border-border/50 hover:border-primary/30 group/course animate-fade-in-up animate-delay-${(i + 1) * 50}`}
+                        >
+                          <div className="w-3 h-3 rounded-full bg-gradient-to-r from-primary to-accent flex-shrink-0 group-hover/course:scale-125 transition-transform" />
+                          <span className="text-sm text-muted-foreground font-medium group-hover/course:text-foreground transition-colors">
+                            {course}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Course Summary */}
+                    <div className="mt-8 p-6 rounded-2xl bg-gradient-to-r from-primary/5 to-accent/5 border border-primary/20">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <span className="text-2xl">🏆</span>
+                          <span className="text-lg font-semibold text-foreground">Academic Achievement</span>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-2xl font-bold text-primary">{edu.coursework.length}</div>
+                          <div className="text-sm text-muted-foreground">Courses Completed</div>
+                        </div>
                       </div>
                     </div>
                   </div>
