@@ -33,108 +33,116 @@ const HomePage = () => {
     <>
       <Navigation />
       <Hero />
-
-
-
       <About />
 
+      {/* Education Section */}
+      <section id="education" className="section-padding relative">
+        <div className="absolute inset-0 grid-pattern opacity-20" />
+        
+        <div className="relative z-10 max-w-5xl mx-auto">
+          <div className="text-center mb-20 fade-in-up">
+            <h2 className="text-4xl md:text-6xl font-bold gradient-text mb-6">
+              Education
+            </h2>
+            <div className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full" />
+          </div>
 
-
-      <section id="education" className="section-padding bg-gradient-to-b from-muted/30 to-background">
-        <div className="container mx-auto max-w-4xl">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent animate-fade-in">
-            Education
-          </h2>
           <div className="space-y-8">
             {education.map((edu, index) => (
               <div
                 key={index}
-                className="relative group bg-card/50 backdrop-blur-sm p-8 rounded-xl border border-border/50 shadow-lg hover:shadow-xl transition-all duration-300 animate-fade-in overflow-hidden"
-                style={{ animationDelay: `${index * 200}ms` }}
+                className={`card p-8 lg:p-12 spotlight card-hover fade-in-up stagger-${index + 1}`}
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 relative z-10">
+                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-8">
                   <div>
-                    <h4 className="text-2xl font-bold text-primary mb-2 group-hover:text-primary/80 transition-colors">{edu.degree}</h4>
+                    <h3 className="text-3xl font-bold text-primary mb-3">{edu.degree}</h3>
                     <p className="text-xl text-foreground/80 font-medium">{edu.institution}</p>
                   </div>
-                  <div className="mt-4 md:mt-0 flex flex-col md:items-end">
-                    <p className="text-muted-foreground">{edu.period}</p>
+                  <div className="mt-4 lg:mt-0">
+                    <span className="px-4 py-2 rounded-xl bg-primary/10 border border-primary/20 text-primary font-medium">
+                      {edu.period}
+                    </span>
                   </div>
                 </div>
 
-                <div className="space-y-6 mt-6 relative z-10">
-                  <div className="p-4 bg-background/50 rounded-lg border border-border/30">
-                    <h5 className="text-lg font-semibold text-primary mb-2">Specialization</h5>
-                    <p className="text-muted-foreground">{edu.specialization}</p>
+                <div className="grid md:grid-cols-2 gap-8">
+                  <div className="card p-6 bg-background/30">
+                    <h4 className="text-lg font-bold text-primary mb-3">Specialization</h4>
+                    <p className="text-foreground/80">{edu.specialization}</p>
                   </div>
 
-                  <div className="p-4 bg-background/50 rounded-lg border border-border/30">
-                    <h5 className="text-lg font-semibold text-primary mb-3">Key Coursework</h5>
-                    <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      {edu.coursework.map((course, i) => (
-                        <li key={i} className="flex items-center gap-2 text-muted-foreground group-hover:text-foreground transition-colors">
-                          <span className="w-1.5 h-1.5 rounded-full bg-primary/70 group-hover:bg-primary transition-colors" />
-                          <span>{course}</span>
-                        </li>
+                  <div className="card p-6 bg-background/30">
+                    <h4 className="text-lg font-bold text-primary mb-4">Key Coursework</h4>
+                    <div className="grid grid-cols-1 gap-2">
+                      {edu.coursework.slice(0, 6).map((course, i) => (
+                        <div key={i} className="flex items-center gap-3">
+                          <div className="w-2 h-2 rounded-full bg-primary/70" />
+                          <span className="text-foreground/80 text-sm">{course}</span>
+                        </div>
                       ))}
-                    </ul>
+                      {edu.coursework.length > 6 && (
+                        <div className="text-foreground/50 text-sm mt-2">
+                          +{edu.coursework.length - 6} more courses
+                        </div>
+                      )}
+                    </div>
                   </div>
-
-
                 </div>
-
-                <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-primary/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
             ))}
           </div>
         </div>
       </section>
 
+      {/* Work Experience Section */}
+      <section id="work-experience" className="section-padding relative">
+        <div className="absolute inset-0 grid-pattern opacity-20" />
+        
+        <div className="relative z-10 max-w-5xl mx-auto">
+          <div className="text-center mb-20 fade-in-up">
+            <h2 className="text-4xl md:text-6xl font-bold gradient-text mb-6">
+              Work Experience
+            </h2>
+            <div className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full" />
+          </div>
 
-
-      <section id="work-experience" className="section-padding bg-gradient-to-b from-background to-muted/30">
-        <div className="container mx-auto max-w-4xl">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent animate-fade-in">
-            Work Experience
-          </h2>
           <div className="relative">
-            {/* Timeline line with gradient effect */}
-            <div className="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 h-full w-1 bg-gradient-to-b from-primary/10 via-primary/40 to-primary/10 rounded-full" />
+            {/* Timeline line */}
+            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary/20 via-primary/60 to-primary/20" />
 
             <div className="space-y-16">
               {workExperience.map((job, index) => (
                 <div
                   key={index}
-                  className={`relative flex flex-col ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
-                    } gap-8 animate-fade-in`}
-                  style={{ animationDelay: `${index * 200}ms` }}
+                  className={`relative fade-in-up stagger-${index + 1}`}
                 >
-                  {/* Timeline dot with pulse effect */}
-                  <div className="absolute left-0 md:left-1/2 transform -translate-x-1/2 w-5 h-5 bg-primary rounded-full shadow-lg shadow-primary/50 z-10">
-                    <div className="absolute inset-0 rounded-full bg-primary animate-ping opacity-30"></div>
+                  {/* Timeline dot */}
+                  <div className="absolute left-6 w-5 h-5 bg-primary rounded-full border-4 border-background shadow-lg shadow-primary/50 z-10">
+                    <div className="absolute inset-0 rounded-full bg-primary animate-ping opacity-30" />
                   </div>
 
-                  <div className={`md:w-1/2 ${index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'}`}>
-                    <div className="group relative bg-card/50 backdrop-blur-sm p-6 rounded-xl border border-border/50 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] overflow-hidden">
-                      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                      <div className="relative z-10">
-                        <h4 className="text-xl font-bold text-foreground mb-2 group-hover:text-foreground/80 transition-colors">{job.title}</h4>
-                        <p className="text-lg font-medium text-foreground/90 mb-2">{job.company}</p>
-                        <p className="text-sm text-muted-foreground mb-4">{job.period}</p>
-                        <ul className="space-y-4">
-                          {job.achievements.map((achievement, i) => (
-                            <li key={i} className="flex items-start gap-3 text-muted-foreground group-hover:text-foreground transition-colors duration-300">
-                              <span className="min-w-[6px] h-[6px] rounded-full bg-primary/70 group-hover:bg-primary transition-colors mt-2" />
-                              <span className="text-sm md:text-base">{achievement}</span>
-                            </li>
-                          ))}
-                        </ul>
+                  <div className="ml-20">
+                    <div className="card p-8 lg:p-12 spotlight card-hover">
+                      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
+                        <div>
+                          <h3 className="text-2xl font-bold text-primary mb-2">{job.title}</h3>
+                          <p className="text-xl text-foreground/80 font-medium">{job.company}</p>
+                        </div>
+                        <span className="mt-3 lg:mt-0 px-4 py-2 rounded-xl bg-primary/10 border border-primary/20 text-primary font-medium">
+                          {job.period}
+                        </span>
                       </div>
 
-                      <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-primary/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                      <div className="space-y-4">
+                        {job.achievements.map((achievement, i) => (
+                          <div key={i} className="flex items-start gap-4 p-4 rounded-xl bg-background/30 hover:bg-background/50 transition-all duration-300 group">
+                            <div className="w-2 h-2 rounded-full bg-primary/70 group-hover:bg-primary transition-colors mt-2 flex-shrink-0" />
+                            <p className="text-foreground/80 group-hover:text-foreground transition-colors leading-relaxed">
+                              {achievement}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -144,23 +152,16 @@ const HomePage = () => {
         </div>
       </section>
 
-
-
       <Skills />
-
-
-
       <Projects />
-
-
-
       <Contact />
 
       {/* Scroll to top button */}
       <button
         onClick={scrollToTop}
-        className={`fixed right-6 bottom-6 p-3 rounded-full bg-primary/90 backdrop-blur-sm text-primary-foreground shadow-lg transition-all duration-300 z-50 
-          ${showScrollTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'}`}
+        className={`fixed right-8 bottom-8 p-4 rounded-2xl bg-primary/90 backdrop-blur-xl text-primary-foreground shadow-2xl shadow-primary/25 transition-all duration-500 z-50 hover:scale-110 hover:shadow-3xl hover:shadow-primary/40 ${
+          showScrollTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'
+        }`}
       >
         <ChevronUp className="w-6 h-6" />
       </button>

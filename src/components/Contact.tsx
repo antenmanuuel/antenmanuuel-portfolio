@@ -1,83 +1,75 @@
-import { Linkedin } from "lucide-react";
-import { Phone } from "lucide-react";
-import { Mail } from "lucide-react";
+import { Mail, Phone, Linkedin, Send } from "lucide-react";
 
 const Contact = () => {
   return (
-    <section id="contact" className="py-16 bg-background relative overflow-hidden">
-      {/* Background decorations */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/5 pointer-events-none" />
-      <div className="absolute inset-0 bg-grid-white/[0.02] pointer-events-none" />
+    <section id="contact" className="section-padding relative">
+      <div className="absolute inset-0 grid-pattern opacity-20" />
       
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent animate-fade-in">
+      <div className="relative z-10 max-w-4xl mx-auto">
+        <div className="text-center mb-20 fade-in-up">
+          <h2 className="text-4xl md:text-6xl font-bold gradient-text mb-6">
             Get in Touch
           </h2>
-          <p className="mt-4 text-muted-foreground max-w-2xl mx-auto animate-fade-in">
-            I'm always open to new opportunities and collaborations. Feel free to reach out through any of these channels.
+          <div className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full mb-6" />
+          <p className="text-xl text-foreground/60 max-w-2xl mx-auto leading-relaxed">
+            I'm always open to new opportunities and collaborations. Let's create something amazing together.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-8 mb-16">
           {/* Email Card */}
-          <div className="group relative transform transition-all duration-300 hover:-translate-y-2">
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-70 transition-all duration-500" />
-            <a
-              href="mailto:antenmanuuel01@gmail.com"
-              className="block relative p-6 bg-card/50 backdrop-blur-sm rounded-2xl border border-border/50 shadow-lg transition-all duration-300 group-hover:shadow-2xl group-hover:border-primary/50"
-            >
-              <div className="flex flex-col items-center text-center space-y-4">
-                <div className="p-3 bg-primary/10 rounded-full transform transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary/20">
-                  <Mail className="w-6 h-6 text-primary transition-colors group-hover:text-primary/80" />
-                </div>
-                <h3 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">Email</h3>
-                <p className="text-sm text-muted-foreground group-hover:text-foreground/80 transition-colors">antenmanuuel01@gmail.com</p>
-              </div>
-            </a>
-          </div>
+          <a
+            href="mailto:antenmanuuel01@gmail.com"
+            className="card p-8 text-center spotlight card-hover group fade-in-up stagger-1"
+          >
+            <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-all duration-300">
+              <Mail className="w-8 h-8 text-primary" />
+            </div>
+            <h3 className="text-xl font-bold mb-3 text-primary">Email</h3>
+            <p className="text-foreground/60 group-hover:text-foreground/80 transition-colors">
+              antenmanuuel01@gmail.com
+            </p>
+          </a>
 
           {/* LinkedIn Card */}
-          <div className="group relative transform transition-all duration-300 hover:-translate-y-2">
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0077B5]/20 to-[#0077B5]/30 rounded-2xl blur-xl opacity-0 group-hover:opacity-70 transition-all duration-500" />
-            <a
-              href="https://www.linkedin.com/in/anten-manuuel"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block relative p-6 bg-card/50 backdrop-blur-sm rounded-2xl border border-border/50 shadow-lg transition-all duration-300 group-hover:shadow-2xl group-hover:border-[#0077B5]/50"
-            >
-              <div className="flex flex-col items-center text-center space-y-4">
-                <div className="p-3 bg-[#0077B5]/10 rounded-full transform transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#0077B5]/20">
-                  <Linkedin className="w-6 h-6 text-[#0077B5] transition-colors group-hover:text-[#0077B5]/80" />
-                </div>
-                <h3 className="text-xl font-semibold text-foreground group-hover:text-[#0077B5] transition-colors">LinkedIn</h3>
-                <p className="text-sm text-muted-foreground group-hover:text-foreground/80 transition-colors">Connect with me professionally</p>
-              </div>
-            </a>
-          </div>
+          <a
+            href="https://www.linkedin.com/in/anten-manuuel"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="card p-8 text-center spotlight card-hover group fade-in-up stagger-2"
+          >
+            <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-all duration-300">
+              <Linkedin className="w-8 h-8 text-primary" />
+            </div>
+            <h3 className="text-xl font-bold mb-3 text-primary">LinkedIn</h3>
+            <p className="text-foreground/60 group-hover:text-foreground/80 transition-colors">
+              Connect professionally
+            </p>
+          </a>
 
           {/* Phone Card */}
-          <div className="group relative transform transition-all duration-300 hover:-translate-y-2">
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-70 transition-all duration-500" />
-            <a
-              href="tel:+16312027772"
-              className="block relative p-6 bg-card/50 backdrop-blur-sm rounded-2xl border border-border/50 shadow-lg transition-all duration-300 group-hover:shadow-2xl group-hover:border-primary/50"
-            >
-              <div className="flex flex-col items-center text-center space-y-4">
-                <div className="p-3 bg-primary/10 rounded-full transform transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary/20">
-                  <Phone className="w-6 h-6 text-primary transition-colors group-hover:text-primary/80" />
-                </div>
-                <h3 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">Phone</h3>
-                <p className="text-sm text-muted-foreground group-hover:text-foreground/80 transition-colors">+1 (631) 202-7772</p>
-              </div>
-            </a>
-          </div>
+          <a
+            href="tel:+16312027772"
+            className="card p-8 text-center spotlight card-hover group fade-in-up stagger-3"
+          >
+            <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-all duration-300">
+              <Phone className="w-8 h-8 text-primary" />
+            </div>
+            <h3 className="text-xl font-bold mb-3 text-primary">Phone</h3>
+            <p className="text-foreground/60 group-hover:text-foreground/80 transition-colors">
+              +1 (631) 202-7772
+            </p>
+          </a>
         </div>
 
         {/* Response Time Note */}
-        <div className="mt-12 text-center">
-          <div className="inline-block p-4 bg-card/50 backdrop-blur-sm rounded-xl border border-border/50 max-w-xl mx-auto hover:border-primary/50 transition-all duration-300">
-            <p className="text-sm text-muted-foreground">
+        <div className="text-center fade-in-up stagger-4">
+          <div className="card p-8 max-w-2xl mx-auto">
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <Send className="w-6 h-6 text-primary" />
+              <h3 className="text-xl font-bold text-primary">Quick Response</h3>
+            </div>
+            <p className="text-foreground/70 leading-relaxed">
               I typically respond within 24 hours during business days. For urgent matters,
               please feel free to call directly.
             </p>

@@ -1,49 +1,75 @@
 const Skills = () => {
   const skills = [
-    { category: "Programming Languages", items: ["C", "C++", "Python", "Java", "HTML", "CSS3", "JavaScript", "TypeScript", "SQL"] },
-    { category: "Frameworks/Libraries", items: ["React.js", "Node.js", "Express.js", "Spring Boot", "FastAPI"] },
-    { category: "Tools", items: ["Git", "Docker", "Postman", "Heroku", "Monday.com", "Microsoft Azure", "Google Cloud Platform", "Vercel"] },
-    { category: "Database", items: ["MongoDB", "Oracle DB", "PostgreSQL"] },
-    { category: "Machine Learning", items: ["Pytorch", "Numpy", "Pandas", "Scikit-learn", "Transformers", "Hugging Face"] },
-    { category: "Other", items: ["D3.js", "Mapbox API", "Stripe API", "Socket.io", "GitHub Actions", "Tailwind CSS", "Material-UI"] }
+    { 
+      category: "Programming Languages", 
+      items: ["C", "C++", "Python", "Java", "HTML", "CSS3", "JavaScript", "TypeScript", "SQL"],
+      icon: "💻"
+    },
+    { 
+      category: "Frameworks/Libraries", 
+      items: ["React.js", "Node.js", "Express.js", "Spring Boot", "FastAPI"],
+      icon: "⚛️"
+    },
+    { 
+      category: "Tools", 
+      items: ["Git", "Docker", "Postman", "Heroku", "Monday.com", "Microsoft Azure", "Google Cloud Platform", "Vercel"],
+      icon: "🛠️"
+    },
+    { 
+      category: "Database", 
+      items: ["MongoDB", "Oracle DB", "PostgreSQL"],
+      icon: "🗄️"
+    },
+    { 
+      category: "Machine Learning", 
+      items: ["Pytorch", "Numpy", "Pandas", "Scikit-learn", "Transformers", "Hugging Face"],
+      icon: "🤖"
+    },
+    { 
+      category: "Other", 
+      items: ["D3.js", "Mapbox API", "Stripe API", "Socket.io", "GitHub Actions", "Tailwind CSS", "Material-UI"],
+      icon: "🚀"
+    }
   ];
 
   return (
-    <section id="skills" className="section-padding bg-gradient-to-b from-background to-muted/30">
-      <div className="container mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent animate-fade-in">
-          Technical Skills
-        </h2>
+    <section id="skills" className="section-padding relative">
+      <div className="absolute inset-0 grid-pattern opacity-20" />
+      
+      <div className="relative z-10 max-w-6xl mx-auto">
+        <div className="text-center mb-20 fade-in-up">
+          <h2 className="text-4xl md:text-6xl font-bold gradient-text mb-6">
+            Technical Skills
+          </h2>
+          <div className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full" />
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {skills.map((skillGroup, index) => (
             <div
               key={index}
-              className="group relative bg-card/50 backdrop-blur-sm p-6 rounded-xl border border-border/50 shadow-lg hover:shadow-xl transition-all duration-300 animate-fade-in overflow-hidden"
-              style={{ animationDelay: `${index * 200}ms` }}
+              className={`card p-8 spotlight card-hover fade-in-up stagger-${index + 1}`}
             >
-              {/* Background decoration */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="text-center mb-6">
+                <div className="text-4xl mb-4">{skillGroup.icon}</div>
+                <h3 className="text-xl font-bold text-primary mb-6">
+                  {skillGroup.category}
+                </h3>
+              </div>
 
-              <h3 className="text-xl font-semibold mb-4 text-foreground relative z-10">
-                {skillGroup.category}
-              </h3>
-
-              <ul className="space-y-3 relative z-10">
+              <div className="space-y-3">
                 {skillGroup.items.map((skill, skillIndex) => (
-                  <li
+                  <div
                     key={skillIndex}
-                    className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-300"
-                    style={{ animationDelay: `${(index * 200) + (skillIndex * 100)}ms` }}
+                    className="flex items-center gap-3 p-3 rounded-xl bg-background/30 hover:bg-background/50 transition-all duration-300 group"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary/70 group-hover:bg-primary transition-colors duration-300" />
-                    <span className="text-sm md:text-base">{skill}</span>
-                  </li>
+                    <div className="w-2 h-2 rounded-full bg-primary/70 group-hover:bg-primary transition-colors" />
+                    <span className="text-foreground/80 group-hover:text-foreground transition-colors">
+                      {skill}
+                    </span>
+                  </div>
                 ))}
-              </ul>
-
-              {/* Hover effect decoration */}
-              <div className="absolute -bottom-2 -right-2 w-24 h-24 bg-primary/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              </div>
             </div>
           ))}
         </div>
