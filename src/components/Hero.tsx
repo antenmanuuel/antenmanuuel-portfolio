@@ -1,5 +1,5 @@
 import { TypeAnimation } from 'react-type-animation';
-import { Github, Linkedin, Download, ArrowRight } from 'lucide-react';
+import { Github, Linkedin, Download, ArrowRight, Mail, Phone } from 'lucide-react';
 
 const Hero = () => {
   return (
@@ -26,20 +26,20 @@ const Hero = () => {
             <div className="animate-fade-in-up animate-delay-200">
               <div className="text-2xl md:text-3xl text-muted-foreground h-20 flex items-center justify-center lg:justify-start">
                 <TypeAnimation
-                sequence={[
-                  'Aspiring Software Engineer',
-                  1000,
-                  'Former Machine Learning Researcher',
-                  1000,
-                  'Former Walgreens Software Engineer Intern',
-                  1000,
-                  'Computer Science Graduate',
-                  1000,
-                ]}
-                wrapper="span"
-                speed={50}
-                repeat={Infinity}
-              />
+                  sequence={[
+                    'Aspiring Software Engineer',
+                    1000,
+                    'Former Machine Learning Researcher',
+                    1000,
+                    'Former Walgreens Software Engineer Intern',
+                    1000,
+                    'Computer Science Graduate',
+                    1000,
+                  ]}
+                  wrapper="span"
+                  speed={50}
+                  repeat={Infinity}
+                />
               </div>
             </div>
 
@@ -69,6 +69,18 @@ const Hero = () => {
                   className="p-4 rounded-2xl bg-card border border-border hover:border-primary transition-all duration-300 hover-lift-gentle group"
                 >
                   <Linkedin className="w-6 h-6 group-hover:text-primary transition-colors" />
+                </a>
+                <a 
+                  href="mailto:antenmanuuel01@gmail.com" 
+                  className="p-4 rounded-2xl bg-card border border-border hover:border-primary transition-all duration-300 hover-lift-gentle group"
+                >
+                  <Mail className="w-6 h-6 group-hover:text-primary transition-colors" />
+                </a>
+                <a 
+                  href="tel:+16312027772" 
+                  className="p-4 rounded-2xl bg-card border border-border hover:border-primary transition-all duration-300 hover-lift-gentle group"
+                >
+                  <Phone className="w-6 h-6 group-hover:text-primary transition-colors" />
                 </a>
               </div>
             </div>
