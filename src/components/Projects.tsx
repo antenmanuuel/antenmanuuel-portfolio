@@ -1,42 +1,40 @@
-import { ExternalLink, Github, Star, Calendar, Users } from 'lucide-react';
+import { ExternalLink, Github, Star, Calendar, Users, Code, Globe } from 'lucide-react';
 
 const Projects = () => {
   const projects = [
     {
       title: "Medical360",
-      description: "A hospital management tool for real-time resource tracking and staff coordination. Features instant updates with Socket.IO, deployed on Heroku using CI/CD pipelines for seamless updates and high reliability.",
-      technologies: ["React.js", "Express.js", "MongoDB", "Node.js", "Socket.io", "Heroku", "Github CI/CD", "Tailwind CSS", "JavaScript", "Material-UI"],
+      description: "Hospital management tool for real-time resource tracking and staff coordination with Socket.IO and CI/CD pipelines.",
+      technologies: ["React.js", "Express.js", "MongoDB", "Node.js", "Socket.io", "Heroku", "Tailwind CSS"],
       link: "https://github.com/antenmanuuel/Medical360",
       liveLink: "https://medical360-d65d823d7d75.herokuapp.com/",
-      featured: true,
-      category: "Full-Stack Application",
+      category: "Full-Stack",
       timeline: "Academic Project",
       teamSize: "Individual"
     },
     {
-      title: "Bert Attention Visualizer",
-      description: "A web-based tool designed to visualize attention patterns in BERT and RoBERTa models, helping users explore how these models process and interpret text.",
-      technologies: ["React.js", "FastAPI", "D3.js", "Tailwind CSS", "Python", "JavaScript", "Vercel", "Hugging Face", "Pytorch", "Numpy", "Pandas", "Scikit-learn", "Docker", "Transformers"],
+      title: "BERT Attention Visualizer",
+      description: "Web-based tool to visualize attention patterns in BERT and RoBERTa models for ML research.",
+      technologies: ["React.js", "FastAPI", "D3.js", "Python", "PyTorch", "Hugging Face", "Docker"],
       link: "https://github.com/Team-Lasso/bert-attention-visualizer",
       liveLink: "https://bert-attention-visualizer.vercel.app/",
-      featured: true,
-      category: "Machine Learning Research",
+      category: "ML Research",
       timeline: "Research Project",
       teamSize: "Team of 4"
     },
     {
       title: "Dev Collab Net",
-      description: "A StackOverflow-inspired platform with reputation scoring, user profiles, tagging, and comments to foster community engagement. Features a scalable RESTful API for fast interactions and secure user authentication with bcrypt and custom middleware.",
-      technologies: ["React.js", "Express.js", "MongoDB", "Node.js", "JavaScript", "Tailwind CSS", "Material-UI"],
+      description: "StackOverflow-inspired platform with reputation scoring, user profiles, and community engagement features.",
+      technologies: ["React.js", "Express.js", "MongoDB", "Node.js", "Tailwind CSS", "Material-UI"],
       link: "https://github.com/antenmanuuel/DevCollabNet",
       category: "Web Platform",
       timeline: "Course Project",
       teamSize: "Individual"
     },
     {
-      title: "P4SBU",
-      description: "A full-stack parking management system for Stony Brook University, optimizing space allocation using Dijkstra's algorithm to reduce search time by 37%. Features real-time navigation with Google Maps API and secure payments via Stripe API.",
-      technologies: ["React.js", "Express.js", "MongoDB", "JavaScript", "Mapbox API", "Heroku", "GitHub Actions", "Stripe API"],
+      title: "P4SBU Parking System",
+      description: "University parking management system with Dijkstra's algorithm optimization and real-time navigation.",
+      technologies: ["React.js", "Express.js", "MongoDB", "Mapbox API", "Stripe API", "GitHub Actions"],
       link: "https://github.com/antenmanuuel/p4sbu-sbu11",
       liveLink: "https://p4sbu-parking-app-8897a44819c2.herokuapp.com/",
       category: "University System",
@@ -45,21 +43,11 @@ const Projects = () => {
     }
   ];
 
-  const getCategoryIcon = (category: string) => {
-    switch (category) {
-      case "Full-Stack Application": return "🏥";
-      case "Machine Learning Research": return "🧠";
-      case "Web Platform": return "💬";
-      case "University System": return "🅿️";
-      default: return "💻";
-    }
-  };
-
   return (
     <section id="projects" className="section-padding">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="text-center mb-20 animate-fade-in-up">
+        <div className="text-center mb-16 animate-fade-in-up">
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
             Projects
           </h2>
@@ -68,114 +56,139 @@ const Projects = () => {
           </p>
         </div>
 
-        {/* Projects Grid */}
-        <div className="space-y-12">
-          {projects.map((project, index) => (
-            <div
-              key={index}
-              className={`group animate-fade-in-up animate-delay-${(index + 1) * 100}`}
-            >
-              <div className={`relative overflow-hidden rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle ${
-                project.featured ? 'lg:p-12 p-8' : 'p-8'
-              }`}>
-                {/* Featured Badge */}
-                {project.featured && (
-                  <div className="absolute top-6 right-6">
-                    <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-primary to-accent text-primary-foreground border border-primary/20">
-                      <Star className="w-4 h-4" />
-                      <span className="text-xs font-semibold">Featured Project</span>
-                    </div>
-                  </div>
-                )}
+        {/* Projects Table */}
+        <div className="animate-fade-in-up animate-delay-200">
+          <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-lg">
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead>
+                  <tr className="border-b border-border bg-muted/30">
+                    <th className="text-left p-6 font-semibold text-foreground">Project</th>
+                    <th className="text-left p-6 font-semibold text-foreground hidden lg:table-cell">Description</th>
+                    <th className="text-left p-6 font-semibold text-foreground">Technologies</th>
+                    <th className="text-left p-6 font-semibold text-foreground">Details</th>
+                    <th className="text-center p-6 font-semibold text-foreground">Links</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {projects.map((project, index) => (
+                    <tr 
+                      key={index} 
+                      className={`border-b border-border/50 hover:bg-muted/20 transition-colors duration-300 group animate-fade-in-up animate-delay-${(index + 3) * 100}`}
+                    >
+                      {/* Project Name & Category */}
+                      <td className="p-6 min-w-[200px]">
+                        <div className="space-y-2">
+                          <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors text-lg">
+                            {project.title}
+                          </h3>
+                          <div className="flex items-center gap-2">
+                            <span className="px-3 py-1 text-xs font-medium bg-primary/10 text-primary rounded-full border border-primary/20">
+                              {project.category}
+                            </span>
+                          </div>
+                          {/* Mobile Description */}
+                          <p className="text-sm text-muted-foreground lg:hidden leading-relaxed">
+                            {project.description}
+                          </p>
+                        </div>
+                      </td>
 
-                <div className={`grid ${project.featured ? 'lg:grid-cols-3' : 'lg:grid-cols-5'} gap-8 items-start`}>
-                  {/* Project Info */}
-                  <div className={project.featured ? 'lg:col-span-2' : 'lg:col-span-3'}>
-                    {/* Category & Title */}
-                    <div className="flex items-center gap-4 mb-6">
-                      <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center text-2xl border border-border">
-                        {getCategoryIcon(project.category)}
-                      </div>
-                      <div>
-                        <div className="text-sm text-muted-foreground mb-1">{project.category}</div>
-                        <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
-                          {project.title}
-                        </h3>
-                      </div>
-                    </div>
+                      {/* Description - Hidden on mobile */}
+                      <td className="p-6 hidden lg:table-cell max-w-[300px]">
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          {project.description}
+                        </p>
+                      </td>
 
-                    {/* Project Details */}
-                    <div className="flex flex-wrap gap-4 mb-6">
-                      <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-muted/50 border border-border">
-                        <Calendar className="w-4 h-4 text-muted-foreground" />
-                        <span className="text-sm text-muted-foreground">{project.timeline}</span>
-                      </div>
-                      <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-muted/50 border border-border">
-                        <Users className="w-4 h-4 text-muted-foreground" />
-                        <span className="text-sm text-muted-foreground">{project.teamSize}</span>
-                      </div>
-                    </div>
+                      {/* Technologies */}
+                      <td className="p-6 min-w-[250px]">
+                        <div className="flex flex-wrap gap-2">
+                          {project.technologies.slice(0, 4).map((tech, techIndex) => (
+                            <span
+                              key={techIndex}
+                              className="px-2 py-1 text-xs bg-muted/50 text-muted-foreground rounded-lg border border-border/50 hover:bg-muted/70 transition-colors"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                          {project.technologies.length > 4 && (
+                            <span className="px-2 py-1 text-xs bg-accent/10 text-accent rounded-lg border border-accent/20">
+                              +{project.technologies.length - 4} more
+                            </span>
+                          )}
+                        </div>
+                      </td>
 
-                    {/* Description */}
-                    <p className="text-muted-foreground leading-relaxed mb-8">
-                      {project.description}
-                    </p>
+                      {/* Project Details */}
+                      <td className="p-6 min-w-[150px]">
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                            <Calendar className="w-4 h-4" />
+                            <span>{project.timeline}</span>
+                          </div>
+                          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                            <Users className="w-4 h-4" />
+                            <span>{project.teamSize}</span>
+                          </div>
+                        </div>
+                      </td>
 
-                    {/* Links */}
-                    <div className="flex flex-wrap gap-4">
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl border border-border hover:border-primary transition-all duration-300 hover-lift-gentle group/link"
-                      >
-                        <Github className="w-5 h-5 group-hover/link:scale-110 transition-transform" />
-                        <span className="font-medium">View Code</span>
-                      </a>
-                      {project.liveLink && (
-                        <a
-                          href={project.liveLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-primary to-accent text-primary-foreground hover:shadow-lg transition-all duration-300 hover-lift-gentle group/link"
-                        >
-                          <ExternalLink className="w-5 h-5 group-hover/link:scale-110 transition-transform" />
-                          <span className="font-medium">Live Demo</span>
-                        </a>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Technologies */}
-                  <div className={project.featured ? 'lg:col-span-1' : 'lg:col-span-2'}>
-                    <div className="space-y-4">
-                      <h4 className="text-lg font-semibold text-foreground mb-4">Technologies Used</h4>
-                      <div className="space-y-3">
-                        {project.technologies.slice(0, project.featured ? 8 : 6).map((tech, techIndex) => (
-                          <div
-                            key={techIndex}
-                            className="flex items-center gap-3 p-3 rounded-2xl bg-muted/30 hover:bg-muted/50 transition-colors duration-300 border border-border/50"
+                      {/* Links */}
+                      <td className="p-6 min-w-[120px]">
+                        <div className="flex items-center justify-center gap-3">
+                          <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="p-2 rounded-xl border border-border hover:border-primary hover:bg-primary/5 transition-all duration-300 group/link"
+                            title="View Code"
                           >
-                            <div className="w-2 h-2 rounded-full bg-primary" />
-                            <span className="text-sm text-muted-foreground font-medium">{tech}</span>
-                          </div>
-                        ))}
-                        {project.technologies.length > (project.featured ? 8 : 6) && (
-                          <div className="text-xs text-muted-foreground text-center py-2 bg-muted/30 rounded-2xl border border-border/50">
-                            +{project.technologies.length - (project.featured ? 8 : 6)} more technologies
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                            <Github className="w-5 h-5 text-muted-foreground group-hover/link:text-primary transition-colors" />
+                          </a>
+                          {project.liveLink && (
+                            <a
+                              href={project.liveLink}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-2 rounded-xl bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20 hover:from-primary/20 hover:to-accent/20 transition-all duration-300 group/link"
+                              title="Live Demo"
+                            >
+                              <Globe className="w-5 h-5 text-primary group-hover/link:scale-110 transition-transform" />
+                            </a>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-          ))}
+          </div>
+        </div>
+
+        {/* Table Legend */}
+        <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm text-muted-foreground animate-fade-in-up animate-delay-600">
+          <div className="flex items-center gap-2">
+            <Github className="w-4 h-4" />
+            <span>Source Code</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Globe className="w-4 h-4" />
+            <span>Live Demo</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Calendar className="w-4 h-4" />
+            <span>Project Timeline</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Users className="w-4 h-4" />
+            <span>Team Size</span>
+          </div>
         </div>
 
         {/* Call to Action */}
-        <div className="mt-20 text-center animate-fade-in-up animate-delay-500">
+        <div className="mt-16 text-center animate-fade-in-up animate-delay-700">
           <div className="max-w-4xl mx-auto p-8 rounded-3xl bg-gradient-to-r from-primary/5 to-accent/5 border border-primary/20">
             <div className="flex items-center justify-center gap-4 mb-6">
               <span className="text-3xl">🚀</span>
