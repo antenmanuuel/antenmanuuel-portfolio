@@ -3,11 +3,11 @@ import { ExternalLink, Github } from 'lucide-react';
 const Projects = () => {
   const projects = [
     {
-      title: "Medical360",
-      description: "Hospital management tool for real-time resource tracking and staff coordination with Socket.IO and CI/CD pipelines.",
-      technologies: ["React.js", "Express.js", "MongoDB", "Node.js", "Socket.io", "Heroku"],
-      link: "https://github.com/antenmanuuel/Medical360",
-      liveLink: "https://medical360-d65d823d7d75.herokuapp.com/"
+      title: "P4SBU Parking System",
+      description: "University parking management system with Dijkstra's algorithm optimization and real-time navigation.",
+      technologies: ["React.js", "Express.js", "MongoDB", "Mapbox API", "Stripe API"],
+      link: "https://github.com/antenmanuuel/p4sbu-sbu11",
+      liveLink: "https://p4sbu-parking-app-8897a44819c2.herokuapp.com/"
     },
     {
       title: "BERT Attention Visualizer",
@@ -17,17 +17,17 @@ const Projects = () => {
       liveLink: "https://bert-attention-visualizer.vercel.app/"
     },
     {
+      title: "Medical360",
+      description: "Hospital management tool for real-time resource tracking and staff coordination with Socket.IO and CI/CD pipelines.",
+      technologies: ["React.js", "Express.js", "MongoDB", "Node.js", "Socket.io", "Heroku"],
+      link: "https://github.com/antenmanuuel/Medical360",
+      liveLink: "https://medical360-d65d823d7d75.herokuapp.com/"
+    },
+    {
       title: "Dev Collab Net",
       description: "StackOverflow-inspired platform with reputation scoring, user profiles, and community engagement features.",
       technologies: ["React.js", "Express.js", "MongoDB", "Node.js", "Tailwind CSS"],
       link: "https://github.com/antenmanuuel/DevCollabNet"
-    },
-    {
-      title: "P4SBU Parking System",
-      description: "University parking management system with Dijkstra's algorithm optimization and real-time navigation.",
-      technologies: ["React.js", "Express.js", "MongoDB", "Mapbox API", "Stripe API"],
-      link: "https://github.com/antenmanuuel/p4sbu-sbu11",
-      liveLink: "https://p4sbu-parking-app-8897a44819c2.herokuapp.com/"
     }
   ];
 
