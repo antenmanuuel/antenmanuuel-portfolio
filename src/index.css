@@ -6,7 +6,7 @@
 
 @layer base {
   :root {
-    --background: 210 20% 98%;
+    --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
     --card: 0 0% 100%;
     --card-foreground: 222.2 84% 4.9%;
@@ -14,16 +14,16 @@
     --popover-foreground: 222.2 84% 4.9%;
     --primary: 221.2 83.2% 53.3%;
     --primary-foreground: 210 40% 98%;
-    --secondary: 215 25% 85%;
+    --secondary: 210 40% 96%;
     --secondary-foreground: 222.2 84% 4.9%;
-    --muted: 210 40% 93%;
-    --muted-foreground: 215.4 25% 30%;
-    --accent: 262 83% 58%;
-    --accent-foreground: 210 40% 98%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 94%;
+    --accent-foreground: 222.2 84% 4.9%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 80%;
-    --input: 214.3 31.8% 80%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
     --ring: 221.2 83.2% 53.3%;
     --radius: 0.5rem;
   }
@@ -80,6 +80,33 @@
     0%, 100% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
   }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes bounce-slow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
 }
 
 .section-padding {
@@ -116,9 +143,34 @@
   @apply opacity-100 translate-y-0;
 }
 
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.8s ease-out forwards;
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-wave {
+  animation: wave 1.5s ease-in-out infinite;
+}
+
 /* Grid background pattern */
 .bg-grid-white\/\[0\.02\] {
   background-image: radial-gradient(circle, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .bg-grid-white\/\[0\.02\] {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
@@ -128,7 +180,7 @@
 }
 
 .dark .glass {
-  @apply bg-black/10 backdrop-blur-md border border-white/10;
+  @apply bg-white/5 backdrop-blur-md border border-white/10;
 }
 
 /* Gradient text utilities */
@@ -166,6 +218,11 @@
   @apply opacity-100;
 }
 
+/* Dark mode specific improvements */
+.dark .card-hover::before {
+  @apply from-primary/10 to-accent/10;
+}
+
 /* Scroll animations */
 @keyframes slideInFromBottom {
   from {
@@ -187,6 +244,10 @@
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
+}
+
+.dark .loading-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
 }
 
 @keyframes shimmer {
@@ -224,4 +285,38 @@ html {
 
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-primary/70;
+}
+
+/* Dark mode scrollbar */
+.dark ::-webkit-scrollbar-track {
+  @apply bg-muted/20;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-primary/40;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary/60;
+}
+
+/* Better contrast for dark mode */
+.dark {
+  color-scheme: dark;
+}
+
+.dark .text-muted-foreground {
+  @apply text-slate-400;
+}
+
+.dark .border-border\/50 {
+  @apply border-slate-700/50;
+}
+
+.dark .bg-card\/50 {
+  @apply bg-slate-800/50;
+}
+
+.dark .bg-background\/50 {
+  @apply bg-slate-900/50;
 }
