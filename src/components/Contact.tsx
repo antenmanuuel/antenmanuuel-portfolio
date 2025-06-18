@@ -1,4 +1,4 @@
-import { Mail, Phone, Linkedin, MapPin, Clock, Send } from "lucide-react";
+import { Mail, Phone, Linkedin, MapPin, Clock, Send, Briefcase, GraduationCap } from "lucide-react";
 
 const Contact = () => {
   const contactMethods = [
@@ -7,7 +7,7 @@ const Contact = () => {
       title: "Email",
       value: "antenmanuuel01@gmail.com",
       href: "mailto:antenmanuuel01@gmail.com",
-      description: "Best for detailed inquiries",
+      description: "Best for detailed discussions",
       color: "from-blue-500/10 to-blue-600/10"
     },
     {
@@ -29,16 +29,16 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="py-24 px-6 bg-muted/30">
-      <div className="max-w-6xl mx-auto">
+    <section id="contact" className="section-padding bg-gradient-to-b from-muted/30 to-background">
+      <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="text-center mb-20 animate-fade-in">
+        <div className="text-center mb-20 animate-fade-in-up">
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
             Let's Connect
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Ready to discuss opportunities, collaborations, or just have a chat about technology? 
-            I'd love to hear from you.
+            I'm excited to start my career and would love to discuss opportunities, 
+            learn about your company, or simply chat about technology and innovation.
           </p>
         </div>
 
@@ -52,13 +52,13 @@ const Contact = () => {
                   href={method.href}
                   target={method.href.startsWith('http') ? '_blank' : undefined}
                   rel={method.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className={`group p-8 rounded-3xl bg-gradient-to-br from-background to-background/50 border border-border/50 hover:border-border transition-all duration-500 hover:shadow-lg hover:-translate-y-1 animate-fade-in animate-delay-${(index + 1) * 100}`}
+                  className={`group p-8 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle animate-fade-in-up animate-delay-${(index + 1) * 100}`}
                 >
-                  <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${method.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                  <div className={`w-16 h-16 rounded-3xl bg-gradient-to-br ${method.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 border border-border`}>
                     <method.icon className="w-8 h-8 text-foreground" />
                   </div>
                   
-                  <h3 className="text-xl font-semibold mb-2 text-foreground group-hover:text-foreground/80 transition-colors">
+                  <h3 className="text-xl font-semibold mb-2 text-foreground group-hover:text-primary transition-colors">
                     {method.title}
                   </h3>
                   
@@ -66,11 +66,11 @@ const Contact = () => {
                     {method.value}
                   </p>
                   
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-muted-foreground mb-4">
                     {method.description}
                   </p>
 
-                  <div className="mt-4 flex items-center gap-2 text-sm text-foreground/60 group-hover:text-foreground/80 transition-colors">
+                  <div className="flex items-center gap-2 text-sm text-primary group-hover:text-primary/80 transition-colors">
                     <Send className="w-4 h-4" />
                     <span>Click to {method.title.toLowerCase()}</span>
                   </div>
@@ -79,10 +79,10 @@ const Contact = () => {
             </div>
 
             {/* Quick Info Cards */}
-            <div className="grid md:grid-cols-2 gap-6 animate-fade-in animate-delay-400">
-              <div className="p-6 rounded-3xl bg-gradient-to-br from-background to-background/50 border border-border/50">
+            <div className="grid md:grid-cols-2 gap-6 animate-fade-in-up animate-delay-400">
+              <div className="p-6 rounded-3xl bg-card border border-border">
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-500/10 to-purple-600/10 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-500/10 to-purple-600/10 flex items-center justify-center border border-border">
                     <MapPin className="w-6 h-6 text-foreground" />
                   </div>
                   <div>
@@ -91,13 +91,13 @@ const Contact = () => {
                   </div>
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  Open to remote opportunities worldwide
+                  Open to remote, hybrid, and on-site opportunities
                 </p>
               </div>
 
-              <div className="p-6 rounded-3xl bg-gradient-to-br from-background to-background/50 border border-border/50">
+              <div className="p-6 rounded-3xl bg-card border border-border">
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-500/10 to-orange-600/10 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-500/10 to-orange-600/10 flex items-center justify-center border border-border">
                     <Clock className="w-6 h-6 text-foreground" />
                   </div>
                   <div>
@@ -106,7 +106,7 @@ const Contact = () => {
                   </div>
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  For urgent matters, please call directly
+                  Quick to respond and eager to discuss opportunities
                 </p>
               </div>
             </div>
@@ -116,54 +116,65 @@ const Contact = () => {
           <div className="lg:col-span-1">
             <div className="sticky top-32 space-y-6">
               {/* Availability Status */}
-              <div className="p-8 rounded-3xl bg-gradient-to-br from-green-500/5 to-green-600/5 border border-green-500/20 animate-fade-in animate-delay-500">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse"></div>
-                  <span className="text-sm font-semibold text-green-700 dark:text-green-400">Available for opportunities</span>
+              <div className="p-8 rounded-3xl bg-gradient-to-br from-green-500/5 to-green-600/5 border border-green-500/20 animate-fade-in-up animate-delay-500">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-4 h-4 rounded-full bg-green-500 animate-pulse"></div>
+                  <span className="text-sm font-semibold text-green-700 dark:text-green-400">Available for Full-Time Opportunities</span>
                 </div>
-                <h3 className="text-xl font-bold text-foreground mb-3">
-                  Ready to Start
-                </h3>
+                <div className="flex items-center gap-3 mb-4">
+                  <GraduationCap className="w-6 h-6 text-primary" />
+                  <h3 className="text-xl font-bold text-foreground">
+                    Recent Graduate
+                  </h3>
+                </div>
                 <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                  I'm actively seeking full-time software engineering positions and exciting project collaborations. Let's discuss how I can contribute to your team's success.
+                  I'm actively seeking entry-level software engineering positions where I can apply my 
+                  academic knowledge, contribute to meaningful projects, and grow alongside experienced professionals.
                 </p>
                 <div className="space-y-3">
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <div className="w-1.5 h-1.5 rounded-full bg-foreground/60"></div>
-                    <span>Full-time positions</span>
+                    <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
+                    <span>Entry-level software engineer roles</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <div className="w-1.5 h-1.5 rounded-full bg-foreground/60"></div>
-                    <span>Contract work</span>
+                    <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
+                    <span>Junior developer positions</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <div className="w-1.5 h-1.5 rounded-full bg-foreground/60"></div>
-                    <span>Consulting projects</span>
+                    <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
+                    <span>Internship opportunities</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
+                    <span>Graduate training programs</span>
                   </div>
                 </div>
               </div>
 
               {/* Quick Action */}
-              <div className="p-6 rounded-3xl bg-gradient-to-br from-foreground/5 to-foreground/10 border border-border/50 animate-fade-in animate-delay-600">
-                <h4 className="font-semibold text-foreground mb-3">Quick Start</h4>
+              <div className="p-6 rounded-3xl bg-gradient-to-br from-primary/5 to-accent/5 border border-primary/20 animate-fade-in-up animate-delay-600">
+                <div className="flex items-center gap-3 mb-3">
+                  <Briefcase className="w-5 h-5 text-primary" />
+                  <h4 className="font-semibold text-foreground">Ready to Start</h4>
+                </div>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Have a specific project in mind? Let's jump on a call to discuss the details.
+                  I'm excited to begin my professional journey and contribute to your team's success.
                 </p>
                 <a
-                  href="mailto:antenmanuuel01@gmail.com?subject=Project Discussion&body=Hi Anten, I'd like to discuss a potential project opportunity..."
-                  className="inline-flex items-center gap-2 w-full justify-center px-6 py-3 bg-foreground text-background rounded-xl hover:bg-foreground/90 transition-all duration-300 hover:shadow-md font-medium"
+                  href="mailto:antenmanuuel01@gmail.com?subject=Entry-Level Opportunity&body=Hi Anten, I'd like to discuss a potential opportunity for a recent CS graduate..."
+                  className="inline-flex items-center gap-2 w-full justify-center px-6 py-3 bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-2xl hover:shadow-lg transition-all duration-300 hover-lift-gentle font-semibold"
                 >
                   <Mail className="w-4 h-4" />
-                  Start Conversation
+                  Discuss Opportunities
                 </a>
               </div>
 
-              {/* Social Proof */}
-              <div className="text-center animate-fade-in animate-delay-700">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-background/50 border border-border/50">
-                  <span className="text-sm text-muted-foreground">Trusted by</span>
-                  <span className="text-sm font-semibold text-foreground">500+ researchers</span>
-                  <span className="text-lg">🔬</span>
+              {/* Graduate Status */}
+              <div className="text-center animate-fade-in-up animate-delay-700">
+                <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-card border border-border">
+                  <GraduationCap className="w-5 h-5 text-primary" />
+                  <span className="text-sm font-semibold text-foreground">Class of 2025</span>
+                  <span className="text-lg">🎓</span>
                 </div>
               </div>
             </div>

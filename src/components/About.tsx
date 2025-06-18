@@ -1,47 +1,51 @@
 const About = () => {
   const highlights = [
     {
-      title: "Academic Journey",
-      description: "I am a Computer Science graduate from Stony Brook University, having completed my degree in May 2025. My academic journey has equipped me with strong foundations in software engineering, algorithms, and machine learning.",
-      icon: "🎓"
+      title: "Fresh Graduate Journey",
+      description: "Recently graduated from Stony Brook University with a Computer Science degree in May 2025. My academic journey provided me with strong foundations in software engineering, algorithms, and machine learning, preparing me for real-world challenges.",
+      icon: "🎓",
+      color: "from-blue-500/10 to-blue-600/10"
     },
     {
-      title: "Research Interests", 
-      description: "Beyond full-stack development, I have a strong interest in machine learning research, particularly in natural language processing. I have worked on projects involving deep learning models, enhancing their efficiency and interpretability.",
-      icon: "🔬"
+      title: "Learning & Growth", 
+      description: "Passionate about continuous learning in full-stack development and machine learning research, particularly in natural language processing. I've worked on projects involving deep learning models and optimization techniques.",
+      icon: "📚",
+      color: "from-green-500/10 to-green-600/10"
     },
     {
-      title: "Highlight Project",
-      description: "One of my recent projects, a BERT Attention Visualizer, enables researchers to analyze token interactions in Transformer-based models. By optimizing inference latency and API response handling, I improved processing efficiency by 20 percent.",
-      icon: "⚡"
+      title: "Hands-on Experience",
+      description: "Built practical projects like a BERT Attention Visualizer that helps researchers analyze transformer models. Through internships and personal projects, I've gained experience in optimizing performance and building user-friendly interfaces.",
+      icon: "💻",
+      color: "from-purple-500/10 to-purple-600/10"
     },
     {
-      title: "Career Goals",
-      description: "I'm actively looking for opportunities where I can apply my skills in software engineering and machine learning, contributing to impactful projects that push the boundaries of technology.",
-      icon: "🚀"
+      title: "Ready to Contribute",
+      description: "Eager to start my professional journey and contribute to meaningful projects. I'm looking for opportunities where I can apply my skills, learn from experienced teams, and make a positive impact in the tech industry.",
+      icon: "🚀",
+      color: "from-orange-500/10 to-orange-600/10"
     }
   ];
 
   return (
-    <section id="about" className="py-24 px-6">
-      <div className="max-w-6xl mx-auto">
+    <section id="about" className="section-padding bg-gradient-to-b from-background to-muted/30">
+      <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="text-center mb-20 animate-fade-in">
+        <div className="text-center mb-20 animate-fade-in-up">
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
             About Me
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Passionate computer scientist with a focus on machine learning and full-stack development
+            A passionate recent graduate ready to make an impact in the tech world
           </p>
         </div>
 
         {/* Main Content Grid */}
         <div className="grid lg:grid-cols-5 gap-16 items-start mb-20">
           {/* Profile Section */}
-          <div className="lg:col-span-2 animate-slide-in">
+          <div className="lg:col-span-2 animate-slide-in-left">
             <div className="sticky top-32">
               <div className="relative">
-                <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-foreground/5 to-foreground/10">
+                <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-primary/5 to-accent/5 border border-border">
                   <img
                     src="/images/me.jpeg"
                     alt="About Me"
@@ -55,13 +59,21 @@ const About = () => {
                 
                 {/* Floating Stats */}
                 <div className="absolute -bottom-6 -right-6 grid grid-cols-2 gap-3">
-                  <div className="bg-background/90 backdrop-blur-sm border border-border rounded-2xl p-4 text-center shadow-lg">
-                    <div className="text-2xl font-bold text-foreground">3+</div>
-                    <div className="text-xs text-muted-foreground">Years</div>
+                  <div className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-4 text-center shadow-lg">
+                    <div className="text-2xl font-bold text-primary">3+</div>
+                    <div className="text-xs text-muted-foreground">Years Learning</div>
                   </div>
-                  <div className="bg-background/90 backdrop-blur-sm border border-border rounded-2xl p-4 text-center shadow-lg">
-                    <div className="text-2xl font-bold text-foreground">5+</div>
-                    <div className="text-xs text-muted-foreground">Projects</div>
+                  <div className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-4 text-center shadow-lg">
+                    <div className="text-2xl font-bold text-accent">5+</div>
+                    <div className="text-xs text-muted-foreground">Projects Built</div>
+                  </div>
+                </div>
+
+                {/* Graduate Badge */}
+                <div className="absolute -top-4 -left-4 bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-2xl p-3 shadow-lg">
+                  <div className="text-center">
+                    <div className="text-sm font-bold">Class of</div>
+                    <div className="text-lg font-bold">2025</div>
                   </div>
                 </div>
               </div>
@@ -73,16 +85,16 @@ const About = () => {
             {highlights.map((item, index) => (
               <div
                 key={index}
-                className={`group animate-fade-in animate-delay-${(index + 1) * 100}`}
+                className={`group animate-fade-in-up animate-delay-${(index + 1) * 100}`}
               >
-                <div className="flex gap-6 p-8 rounded-3xl bg-gradient-to-br from-background to-muted/30 border border-border/50 hover:border-border transition-all duration-500 hover:shadow-lg">
+                <div className="flex gap-6 p-8 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle">
                   <div className="flex-shrink-0">
-                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-foreground/10 to-foreground/5 flex items-center justify-center text-2xl">
+                    <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center text-2xl border border-border`}>
                       {item.icon}
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-xl font-semibold mb-3 text-foreground group-hover:text-foreground/80 transition-colors">
+                    <h3 className="text-xl font-semibold mb-3 text-foreground group-hover:text-primary transition-colors">
                       {item.title}
                     </h3>
                     <p className="text-muted-foreground leading-relaxed">
@@ -96,12 +108,12 @@ const About = () => {
         </div>
 
         {/* Photo Gallery */}
-        <div className="animate-fade-in animate-delay-500">
+        <div className="animate-fade-in-up animate-delay-500">
           <div className="text-center mb-12">
             <h3 className="text-3xl font-bold text-foreground mb-4">
-              Life in Snapshots
+              My Journey in Pictures
             </h3>
-            <p className="text-muted-foreground">Moments that define my journey</p>
+            <p className="text-muted-foreground">Capturing moments from my academic and professional growth</p>
           </div>
           
           <div className="grid md:grid-cols-3 gap-8">
@@ -110,23 +122,23 @@ const About = () => {
                 src: "/images/walgreens-placeholder.jpg", 
                 alt: "Walgreens Internship", 
                 fallback: "https://images.unsplash.com/photo-1587019158091-1a103c5dd17f?q=80&w=400",
-                description: "Professional growth during my internship"
+                description: "Gaining real-world experience during my internship"
               },
               { 
                 src: "/images/travel.jpg", 
-                alt: "Traveling", 
+                alt: "Exploring", 
                 fallback: "https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?q=80&w=400",
-                description: "Exploring new places and cultures"
+                description: "Discovering new perspectives and cultures"
               },
               { 
                 src: "/images/stony-brook-campus-aerial.jpg", 
-                alt: "Campus in Autumn", 
+                alt: "Campus Life", 
                 fallback: "https://live.staticflickr.com/65535/48016318812_2b5f2d9e22_b.jpg",
-                description: "Beautiful campus during fall semester"
+                description: "Beautiful memories from my university years"
               }
             ].map((photo, index) => (
               <div key={index} className="group">
-                <div className="relative overflow-hidden rounded-3xl shadow-lg hover:shadow-xl transition-all duration-500">
+                <div className="relative overflow-hidden rounded-3xl shadow-lg hover:shadow-xl transition-all duration-500 border border-border">
                   <div className="aspect-[4/5]">
                     <img
                       src={photo.src}
@@ -150,44 +162,44 @@ const About = () => {
         </div>
 
         {/* Club Involvement */}
-        <div className="mt-24 animate-fade-in animate-delay-600">
+        <div className="mt-24 animate-fade-in-up animate-delay-600">
           <div className="text-center mb-12">
             <h3 className="text-3xl font-bold text-foreground mb-4">
-              Club Involvement
+              Campus Involvement
             </h3>
-            <p className="text-muted-foreground">Building connections and growing together</p>
+            <p className="text-muted-foreground">Building connections and learning through community</p>
           </div>
           
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="group p-8 rounded-3xl bg-gradient-to-br from-background to-muted/30 border border-border/50 hover:border-border transition-all duration-500 hover:shadow-lg">
+            <div className="group p-8 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle">
               <div className="flex items-start gap-4 mb-4">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-foreground/10 to-foreground/5 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500/10 to-blue-600/10 flex items-center justify-center border border-border">
                   💻
                 </div>
                 <div>
-                  <h4 className="text-xl font-semibold text-foreground group-hover:text-foreground/80 transition-colors">
+                  <h4 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
                     Stony Brook Computing Society
                   </h4>
                 </div>
               </div>
               <p className="text-muted-foreground leading-relaxed">
-                As a former member of the Stony Brook Computing Society during my computer science studies, I collaborated with fellow CS enthusiasts on coding challenges and hackathon projects. The society provided a supportive community where we shared knowledge and discussed emerging technologies.
+                During my time at university, I was an active member of the Computing Society, collaborating with fellow CS students on coding challenges and hackathon projects. This experience helped me develop teamwork skills and stay current with emerging technologies.
               </p>
             </div>
 
-            <div className="group p-8 rounded-3xl bg-gradient-to-br from-background to-muted/30 border border-border/50 hover:border-border transition-all duration-500 hover:shadow-lg">
+            <div className="group p-8 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle">
               <div className="flex items-start gap-4 mb-4">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-foreground/10 to-foreground/5 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-500/10 to-purple-600/10 flex items-center justify-center border border-border">
                   🤖
                 </div>
                 <div>
-                  <h4 className="text-xl font-semibold text-foreground group-hover:text-foreground/80 transition-colors">
+                  <h4 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
                     Artificial Intelligence Club
                   </h4>
                 </div>
               </div>
               <p className="text-muted-foreground leading-relaxed">
-                As a former member of the AI Club, I explored cutting-edge developments in machine learning and artificial intelligence. We worked on projects ranging from computer vision applications to natural language processing models, hosting guest speakers from industry and academia.
+                As a member of the AI Club, I explored cutting-edge developments in machine learning and artificial intelligence. We worked on various projects and attended talks by industry professionals, which sparked my interest in NLP and deep learning research.
               </p>
             </div>
           </div>

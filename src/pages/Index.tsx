@@ -36,63 +36,66 @@ const HomePage = () => {
       <About />
 
       {/* Education Section */}
-      <section id="education" className="py-24 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-20 animate-fade-in">
+      <section id="education" className="section-padding">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-20 animate-fade-in-up">
             <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
               Education
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Academic foundation in computer science and artificial intelligence
+              Building a strong foundation in computer science and technology
             </p>
           </div>
 
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             {education.map((edu, index) => (
               <div
                 key={index}
-                className={`group animate-fade-in animate-delay-${(index + 1) * 100}`}
+                className={`group animate-fade-in-up animate-delay-${(index + 1) * 100}`}
               >
-                <div className="p-8 lg:p-12 rounded-3xl bg-gradient-to-br from-background to-muted/30 border border-border/50 hover:border-border transition-all duration-500 hover:shadow-lg">
+                <div className="p-10 lg:p-12 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle">
                   <div className="grid lg:grid-cols-3 gap-8">
                     {/* Main Info */}
                     <div className="lg:col-span-2">
-                      <div className="flex items-start gap-4 mb-6">
-                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500/10 to-blue-600/10 flex items-center justify-center text-2xl">
+                      <div className="flex items-start gap-6 mb-8">
+                        <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center text-3xl border border-border">
                           🎓
                         </div>
                         <div>
-                          <h3 className="text-2xl font-bold text-foreground mb-2 group-hover:text-foreground/80 transition-colors">
+                          <h3 className="text-3xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
                             {edu.degree}
                           </h3>
-                          <p className="text-lg text-muted-foreground font-medium">{edu.institution}</p>
-                          <div className="flex items-center gap-2 mt-2">
-                            <span className="px-3 py-1 text-sm bg-muted text-muted-foreground rounded-full">
+                          <p className="text-xl text-muted-foreground font-semibold mb-3">{edu.institution}</p>
+                          <div className="flex items-center gap-3">
+                            <span className="px-4 py-2 text-sm bg-primary/10 text-primary rounded-full font-medium border border-primary/20">
                               {edu.period}
+                            </span>
+                            <span className="px-4 py-2 text-sm bg-accent/10 text-accent rounded-full font-medium border border-accent/20">
+                              Recent Graduate
                             </span>
                           </div>
                         </div>
                       </div>
 
-                      <div className="mb-6">
-                        <h4 className="text-lg font-semibold text-foreground mb-3">Specialization</h4>
-                        <p className="text-muted-foreground leading-relaxed">{edu.specialization}</p>
+                      <div className="mb-8">
+                        <h4 className="text-lg font-semibold text-foreground mb-4">Specialization</h4>
+                        <p className="text-muted-foreground leading-relaxed text-lg">{edu.specialization}</p>
                       </div>
                     </div>
 
                     {/* Coursework */}
                     <div className="lg:col-span-1">
-                      <h4 className="text-lg font-semibold text-foreground mb-4">Key Coursework</h4>
-                      <div className="space-y-2">
+                      <h4 className="text-lg font-semibold text-foreground mb-6">Key Coursework</h4>
+                      <div className="space-y-3">
                         {edu.coursework.slice(0, 8).map((course, i) => (
-                          <div key={i} className="flex items-center gap-3 p-3 rounded-xl bg-muted/30 hover:bg-muted/50 transition-colors duration-300">
-                            <div className="w-2 h-2 rounded-full bg-foreground/60" />
-                            <span className="text-sm text-muted-foreground">{course}</span>
+                          <div key={i} className="flex items-center gap-3 p-4 rounded-2xl bg-muted/30 hover:bg-muted/50 transition-colors duration-300 border border-border/50">
+                            <div className="w-2 h-2 rounded-full bg-primary" />
+                            <span className="text-sm text-muted-foreground font-medium">{course}</span>
                           </div>
                         ))}
                         {edu.coursework.length > 8 && (
-                          <div className="text-center py-2">
-                            <span className="text-xs text-muted-foreground">
+                          <div className="text-center py-3">
+                            <span className="text-sm text-muted-foreground bg-muted/50 px-4 py-2 rounded-full border border-border">
                               +{edu.coursework.length - 8} more courses
                             </span>
                           </div>
@@ -108,51 +111,53 @@ const HomePage = () => {
       </section>
 
       {/* Work Experience Section */}
-      <section id="work-experience" className="py-24 px-6 bg-muted/30">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-20 animate-fade-in">
+      <section id="work-experience" className="section-padding bg-gradient-to-b from-muted/30 to-background">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-20 animate-fade-in-up">
             <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-              Work Experience
+              Experience
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Professional journey in software engineering and machine learning
+              Early career experiences that shaped my professional growth
             </p>
           </div>
 
-          <div className="relative max-w-4xl mx-auto">
+          <div className="relative max-w-5xl mx-auto">
             {/* Timeline line */}
-            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-foreground/20 via-foreground/40 to-foreground/20" />
+            <div className="absolute left-10 top-0 bottom-0 w-1 bg-gradient-to-b from-primary/20 via-primary/50 to-primary/20 rounded-full" />
 
-            <div className="space-y-12">
+            <div className="space-y-16">
               {workExperience.map((job, index) => (
                 <div
                   key={index}
-                  className={`relative animate-fade-in animate-delay-${(index + 1) * 100}`}
+                  className={`relative animate-fade-in-up animate-delay-${(index + 1) * 100}`}
                 >
                   {/* Timeline dot */}
-                  <div className="absolute left-6 w-5 h-5 bg-foreground rounded-full border-4 border-background shadow-lg z-10" />
+                  <div className="absolute left-7 w-7 h-7 bg-primary rounded-full border-4 border-background shadow-lg z-10">
+                    <div className="absolute inset-0 rounded-full bg-primary animate-ping opacity-30"></div>
+                  </div>
 
-                  <div className="ml-20">
-                    <div className="group p-8 lg:p-10 rounded-3xl bg-gradient-to-br from-background to-background/50 border border-border/50 hover:border-border transition-all duration-500 hover:shadow-lg">
-                      <div className="grid lg:grid-cols-4 gap-6">
+                  <div className="ml-24">
+                    <div className="group p-10 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle">
+                      <div className="grid lg:grid-cols-4 gap-8">
                         {/* Job Info */}
                         <div className="lg:col-span-3">
-                          <div className="flex items-start gap-4 mb-6">
-                            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500/10 to-green-600/10 flex items-center justify-center text-xl">
+                          <div className="flex items-start gap-6 mb-8">
+                            <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-green-500/10 to-green-600/10 flex items-center justify-center text-2xl border border-border">
                               💼
                             </div>
                             <div>
-                              <h3 className="text-xl font-bold text-foreground mb-1 group-hover:text-foreground/80 transition-colors">
+                              <h3 className="text-2xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
                                 {job.title}
                               </h3>
-                              <p className="text-lg text-muted-foreground font-medium">{job.company}</p>
+                              <p className="text-xl text-muted-foreground font-semibold">{job.company}</p>
                             </div>
                           </div>
 
-                          <div className="space-y-4">
+                          <div className="space-y-5">
                             {job.achievements.map((achievement, i) => (
-                              <div key={i} className="flex items-start gap-4 p-4 rounded-xl bg-muted/20 hover:bg-muted/30 transition-colors duration-300">
-                                <div className="w-2 h-2 rounded-full bg-foreground/60 mt-2 flex-shrink-0" />
+                              <div key={i} className="flex items-start gap-4 p-5 rounded-2xl bg-muted/20 hover:bg-muted/30 transition-colors duration-300 border border-border/50">
+                                <div className="w-2 h-2 rounded-full bg-primary mt-3 flex-shrink-0" />
                                 <p className="text-muted-foreground leading-relaxed">
                                   {achievement}
                                 </p>
@@ -164,8 +169,8 @@ const HomePage = () => {
                         {/* Duration */}
                         <div className="lg:col-span-1">
                           <div className="lg:text-right">
-                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted/50 border border-border/30">
-                              <span className="text-sm font-medium text-muted-foreground">{job.period}</span>
+                            <div className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-primary/10 border border-primary/20">
+                              <span className="text-sm font-semibold text-primary">{job.period}</span>
                             </div>
                           </div>
                         </div>
@@ -186,11 +191,11 @@ const HomePage = () => {
       {/* Scroll to top button */}
       <button
         onClick={scrollToTop}
-        className={`fixed right-6 bottom-6 p-4 rounded-2xl bg-foreground/90 backdrop-blur-sm text-background shadow-lg transition-all duration-300 z-50 hover:scale-110 ${
+        className={`fixed right-6 bottom-6 p-4 rounded-2xl bg-primary text-primary-foreground shadow-lg transition-all duration-300 z-50 hover-lift-gentle ${
           showScrollTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'
         }`}
       >
-        <ChevronUp className="w-5 h-5" />
+        <ChevronUp className="w-6 h-6" />
       </button>
     </>
   );
