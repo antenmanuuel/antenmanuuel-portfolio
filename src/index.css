@@ -151,28 +151,45 @@
   }
 
   @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
-    50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.5); }
+    0%, 100% { 
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+      transform: scale(1);
+    }
+    50% { 
+      box-shadow: 0 0 40px rgba(59, 130, 246, 0.5);
+      transform: scale(1.02);
+    }
+  }
+
+  @keyframes smooth-bounce {
+    0%, 100% { 
+      transform: translateY(0px);
+      animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    }
+    50% { 
+      transform: translateY(-8px);
+      animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
   }
 
   .animate-fade-in-up {
-    animation: fade-in-up 0.8s ease-out forwards;
+    animation: fade-in-up 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
   }
 
   .animate-fade-in {
-    animation: fade-in 0.6s ease-out forwards;
+    animation: fade-in 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
   }
 
   .animate-scale-in {
-    animation: scale-in 0.6s ease-out forwards;
+    animation: scale-in 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
   }
 
   .animate-slide-in-left {
-    animation: slide-in-left 0.8s ease-out forwards;
+    animation: slide-in-left 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
   }
 
   .animate-slide-in-right {
-    animation: slide-in-right 0.8s ease-out forwards;
+    animation: slide-in-right 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
   }
 
   .animate-float {
@@ -180,7 +197,11 @@
   }
 
   .animate-pulse-glow {
-    animation: pulse-glow 3s ease-in-out infinite;
+    animation: pulse-glow 4s ease-in-out infinite;
+  }
+
+  .animate-smooth-bounce {
+    animation: smooth-bounce 2s ease-in-out infinite;
   }
 
   /* Glass morphism */
@@ -192,22 +213,9 @@
     @apply bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl border border-white/30 dark:border-slate-700/30;
   }
 
-  /* Gradient backgrounds */
-  .gradient-primary {
-    background: linear-gradient(135deg, rgb(59, 130, 246) 0%, rgb(147, 51, 234) 100%);
-  }
-
-  .gradient-secondary {
-    background: linear-gradient(135deg, rgb(16, 185, 129) 0%, rgb(59, 130, 246) 100%);
-  }
-
-  .gradient-accent {
-    background: linear-gradient(135deg, rgb(245, 101, 101) 0%, rgb(59, 130, 246) 100%);
-  }
-
   /* Hover effects */
   .hover-lift {
-    @apply transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-2xl;
+    @apply transition-all duration-500 ease-out hover:-translate-y-2 hover:shadow-2xl;
   }
 
   .hover-scale {
@@ -278,30 +286,37 @@
   }
 
   .card-interactive {
-    @apply card-elevated hover-lift hover:border-primary/20 dark:hover:border-primary/30 transition-all duration-300;
+    @apply card-elevated hover-lift hover:border-primary/20 dark:hover:border-primary/30 transition-all duration-500;
   }
 
   /* Button styles */
   .btn-primary {
-    @apply bg-primary text-primary-foreground hover:bg-primary/90 focus-ring rounded-xl px-6 py-3 font-medium transition-all duration-200;
+    @apply bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-700 hover:to-purple-700 focus-ring rounded-xl px-6 py-3 font-medium transition-all duration-300 hover:scale-105;
   }
 
   .btn-secondary {
-    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 focus-ring rounded-xl px-6 py-3 font-medium transition-all duration-200;
+    @apply bg-transparent border-2 border-blue-600 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600 dark:hover:text-white focus-ring rounded-xl px-6 py-3 font-medium transition-all duration-300;
   }
 
   .btn-ghost {
     @apply bg-transparent hover:bg-accent text-foreground focus-ring rounded-xl px-6 py-3 font-medium transition-all duration-200;
   }
 
-  /* Status indicators */
-  .status-available {
-    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 text-sm font-medium;
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
   }
 
-  .status-available::before {
-    content: '';
-    @apply w-2 h-2 rounded-full bg-emerald-500 animate-pulse;
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 dark:bg-slate-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400 dark:bg-slate-500;
   }
 
   /* Grid patterns */

@@ -17,11 +17,6 @@ const Hero = () => {
         <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
           {/* Content Section */}
           <div className="lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left space-y-8">
-            {/* Status Badge */}
-            <div className="status-available animate-fade-in">
-              Available for hire
-            </div>
-
             {/* Main Heading */}
             <div className="space-y-4 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
               <h1 className="text-display text-high-contrast leading-none">
