@@ -31,17 +31,18 @@ const Navigation = () => {
         <a
           key={item.label}
           href={item.href}
-          className="text-foreground hover:text-primary transition-all hover:scale-105 animate-fade-in font-medium"
+          className="text-foreground hover:text-primary transition-all hover:scale-105 animate-fade-in font-medium relative group"
           onClick={() => setIsMobileMenuOpen(false)}
         >
           {item.label}
+          <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
         </a>
       ))}
       <a
         href="https://drive.google.com/file/d/1hPCqksK4iDhtRClZhwxcocL1b6yCmLsv/view?usp=sharing"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-2 text-foreground hover:text-primary transition-all hover:scale-105 animate-fade-in font-medium"
+        className="flex items-center gap-2 text-foreground hover:text-primary transition-all hover:scale-105 animate-fade-in font-medium px-4 py-2 rounded-lg border border-border/50 hover:border-primary/50 hover:bg-primary/5"
         onClick={() => setIsMobileMenuOpen(false)}
       >
         <FileText className="w-4 h-4" />
@@ -59,7 +60,7 @@ const Navigation = () => {
       <div className="container mx-auto flex justify-between items-center px-4">
         <a
           href="#"
-          className="text-xl font-bold text-foreground hover:text-primary hover:scale-105 transition-all"
+          className="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent hover:scale-105 transition-all"
         >
           Anten Manuuel
         </a>
