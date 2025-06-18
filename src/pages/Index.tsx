@@ -112,7 +112,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Work Experience Section - Improved Layout */}
+      {/* Work Experience Section - Enhanced with Logo Support */}
       <section id="work-experience" className="section-padding bg-gradient-to-b from-muted/30 to-background">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-20 animate-fade-in-up">
@@ -141,15 +141,33 @@ const HomePage = () => {
 
                   <div className="ml-24">
                     <div className="group p-8 lg:p-10 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle">
-                      {/* Improved Job Header Layout */}
+                      {/* Enhanced Job Header with Logo Support */}
                       <div className="mb-8">
                         <div className="flex flex-col xl:flex-row xl:items-start xl:justify-between gap-6">
-                          {/* Job Info - Better structured */}
+                          {/* Job Info with Logo */}
                           <div className="flex-1 min-w-0">
                             <div className="flex items-start gap-5 mb-4">
-                              <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-green-500/10 to-green-600/10 flex items-center justify-center text-2xl border border-border flex-shrink-0">
-                                💼
+                              {/* Company Logo with Fallback */}
+                              <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-green-500/10 to-green-600/10 flex items-center justify-center border border-border flex-shrink-0 overflow-hidden">
+                                {job.logo ? (
+                                  <img
+                                    src={job.logo}
+                                    alt={`${job.company} logo`}
+                                    className="w-full h-full object-contain p-2"
+                                    onError={(e) => {
+                                      // Fallback to emoji if logo fails to load
+                                      const target = e.target as HTMLImageElement;
+                                      const parent = target.parentElement;
+                                      if (parent) {
+                                        parent.innerHTML = `<span class="text-2xl">${job.logoFallback}</span>`;
+                                      }
+                                    }}
+                                  />
+                                ) : (
+                                  <span className="text-2xl">{job.logoFallback}</span>
+                                )}
                               </div>
+                              
                               <div className="min-w-0 flex-1">
                                 {/* Job Title - Ensure single line with proper wrapping */}
                                 <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors leading-tight">

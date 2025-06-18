@@ -25,6 +25,8 @@ const Experience = () => {
       title: "Machine Learning Researcher",
       company: "Stony Brook University",
       period: "January 2025 - May 2025",
+      logo: "/images/stony-brook-logo.png", // Add logo path
+      logoFallback: "🎓", // Fallback emoji if logo fails to load
       achievements: [
         "Built a full-stack attention visualizer using React (Vite), D3.js, Tailwind CSS, and FastAPI, empowering 500+ researchers to interpret transformer behavior across BERT, RoBERTa, DistilBERT, and TinyBERT.",
         "Implemented raw, rollout, and flow-based attention visualizations with token masking and word replacement analysis, reducing model debugging time by 40%.",
@@ -35,6 +37,8 @@ const Experience = () => {
       title: "Software Engineer",
       company: "Walgreens",
       period: "June 2024 - August 2024",
+      logo: "/images/walgreens-logo.png", // Add logo path
+      logoFallback: "💊", // Fallback emoji if logo fails to load
       achievements: [
         "Developed a reconciliation reporting tool using React.js, Tailwind CSS, and Spring Boot, replacing Tableau and cutting $30K in licensing costs while streamlining Pharma reporting.",
         "Created a unified data view by consolidating IC+ and Promote Oracle databases, integrating 10M+ prescriptions and 200M+ drug transactions annually, enabling seamless access and improving reporting clarity.",
@@ -45,6 +49,8 @@ const Experience = () => {
       title: "Information Technology Support Specialist",
       company: "Stony Brook University",
       period: "November 2022 - May 2024",
+      logo: "/images/stony-brook-logo.png", // Add logo path
+      logoFallback: "🖥️", // Fallback emoji if logo fails to load
       achievements: [
         "Managed 150+ computers, printers, and servers across 7 buildings, sustaining 99% system uptime",
         "Resolved 20+ hardware/software issues for faculty, minimizing downtime and boosting productivity.",
