@@ -46,8 +46,8 @@ const Hero = () => {
             <div className="animate-fade-in-up animate-delay-300">
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0 leading-relaxed">
                 Recent Computer Science graduate from Stony Brook University with hands-on experience 
-                in software engineering and machine learning. Eager to contribute to innovative projects 
-                and grow with a dynamic team.
+                in software engineering and machine learning. Seeking entry-level opportunities to contribute 
+                to innovative projects and grow with a dynamic team.
               </p>
             </div>
 

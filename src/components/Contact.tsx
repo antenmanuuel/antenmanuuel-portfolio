@@ -37,7 +37,7 @@ const Contact = () => {
             Let's Connect
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            I'm excited to start my career and would love to discuss opportunities, 
+            I'm excited to start my career and would love to discuss entry-level opportunities, 
             learn about your company, or simply chat about technology and innovation.
           </p>
         </div>
@@ -142,7 +142,7 @@ const Contact = () => {
                   </div>
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
-                    <span>Internship opportunities</span>
+                    <span>New graduate programs</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>

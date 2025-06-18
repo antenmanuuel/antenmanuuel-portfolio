@@ -14,13 +14,13 @@ const About = () => {
     },
     {
       title: "Hands-on Experience",
-      description: "Built practical projects like a BERT Attention Visualizer that helps researchers analyze transformer models. Through internships and personal projects, I've gained experience in optimizing performance and building user-friendly interfaces.",
+      description: "Built practical projects like a BERT Attention Visualizer that helps researchers analyze transformer models. Through work experience and personal projects, I've gained skills in optimizing performance and building user-friendly interfaces.",
       icon: "💻",
       color: "from-purple-500/10 to-purple-600/10"
     },
     {
       title: "Ready to Contribute",
-      description: "Eager to start my professional journey and contribute to meaningful projects. I'm looking for opportunities where I can apply my skills, learn from experienced teams, and make a positive impact in the tech industry.",
+      description: "Eager to start my professional journey and contribute to meaningful projects. I'm seeking entry-level opportunities where I can apply my skills, learn from experienced teams, and make a positive impact in the tech industry.",
       icon: "🚀",
       color: "from-orange-500/10 to-orange-600/10"
     }
@@ -120,9 +120,9 @@ const About = () => {
             {[
               { 
                 src: "/images/walgreens-placeholder.jpg", 
-                alt: "Walgreens Internship", 
+                alt: "Professional Experience", 
                 fallback: "https://images.unsplash.com/photo-1587019158091-1a103c5dd17f?q=80&w=400",
-                description: "Gaining real-world experience during my internship"
+                description: "Gaining real-world experience in software development"
               },
               { 
                 src: "/images/travel.jpg", 

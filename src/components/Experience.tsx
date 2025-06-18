@@ -32,7 +32,7 @@ const Experience = () => {
       ]
     },
     {
-      title: "Software Engineer Intern",
+      title: "Software Engineer",
       company: "Walgreens",
       period: "June 2024 - August 2024",
       achievements: [
