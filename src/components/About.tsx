@@ -30,7 +30,7 @@ const About = () => {
     <section id="about" className="section-padding bg-gradient-to-b from-background to-muted/30">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="text-center mb-20 animate-fade-in-up">
+        <div className="text-center mb-16 animate-fade-in-up">
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
             About Me
           </h2>
@@ -40,7 +40,7 @@ const About = () => {
         </div>
 
         {/* Main Content Grid */}
-        <div className="grid lg:grid-cols-5 gap-16 items-start mb-20">
+        <div className="grid lg:grid-cols-5 gap-12 items-start mb-16">
           {/* Profile Section */}
           <div className="lg:col-span-2 animate-slide-in-left">
             <div className="sticky top-32">
@@ -58,19 +58,19 @@ const About = () => {
                 </div>
                 
                 {/* Floating Stats */}
-                <div className="absolute -bottom-6 -right-6 grid grid-cols-2 gap-3">
-                  <div className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-4 text-center shadow-lg">
-                    <div className="text-2xl font-bold text-primary">3+</div>
+                <div className="absolute -bottom-4 -right-4 grid grid-cols-2 gap-2">
+                  <div className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-3 text-center shadow-lg">
+                    <div className="text-xl font-bold text-primary">3+</div>
                     <div className="text-xs text-muted-foreground">Years Learning</div>
                   </div>
-                  <div className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-4 text-center shadow-lg">
-                    <div className="text-2xl font-bold text-accent">5+</div>
+                  <div className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-3 text-center shadow-lg">
+                    <div className="text-xl font-bold text-accent">5+</div>
                     <div className="text-xs text-muted-foreground">Projects Built</div>
                   </div>
                 </div>
 
                 {/* Graduate Badge */}
-                <div className="absolute -top-4 -left-4 bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-2xl p-3 shadow-lg">
+                <div className="absolute -top-3 -left-3 bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-2xl p-3 shadow-lg">
                   <div className="text-center">
                     <div className="text-sm font-bold">Class of</div>
                     <div className="text-lg font-bold">2025</div>
@@ -81,23 +81,23 @@ const About = () => {
           </div>
 
           {/* Content Section */}
-          <div className="lg:col-span-3 space-y-8">
+          <div className="lg:col-span-3 space-y-6">
             {highlights.map((item, index) => (
               <div
                 key={index}
                 className={`group animate-fade-in-up animate-delay-${(index + 1) * 100}`}
               >
-                <div className="flex gap-6 p-8 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle">
+                <div className="flex gap-5 p-6 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle">
                   <div className="flex-shrink-0">
-                    <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center text-2xl border border-border`}>
+                    <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center text-2xl border border-border`}>
                       {item.icon}
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-xl font-semibold mb-3 text-foreground group-hover:text-primary transition-colors">
+                    <h3 className="text-lg font-semibold mb-2 text-foreground group-hover:text-primary transition-colors">
                       {item.title}
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed">
+                    <p className="text-muted-foreground leading-relaxed text-sm">
                       {item.description}
                     </p>
                   </div>
@@ -108,15 +108,15 @@ const About = () => {
         </div>
 
         {/* Photo Gallery */}
-        <div className="animate-fade-in-up animate-delay-500">
-          <div className="text-center mb-12">
-            <h3 className="text-3xl font-bold text-foreground mb-4">
+        <div className="animate-fade-in-up animate-delay-500 mb-16">
+          <div className="text-center mb-10">
+            <h3 className="text-2xl font-bold text-foreground mb-3">
               My Journey in Pictures
             </h3>
             <p className="text-muted-foreground">Capturing moments from my academic and professional growth</p>
           </div>
           
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-6">
             {[
               { 
                 src: "/images/walgreens-placeholder.jpg", 
@@ -151,9 +151,9 @@ const About = () => {
                     />
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="absolute bottom-0 left-0 right-0 p-6 text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
-                    <h4 className="font-semibold mb-1">{photo.alt}</h4>
-                    <p className="text-sm text-white/80">{photo.description}</p>
+                  <div className="absolute bottom-0 left-0 right-0 p-4 text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                    <h4 className="font-semibold mb-1 text-sm">{photo.alt}</h4>
+                    <p className="text-xs text-white/80">{photo.description}</p>
                   </div>
                 </div>
               </div>
@@ -162,43 +162,43 @@ const About = () => {
         </div>
 
         {/* Club Involvement */}
-        <div className="mt-24 animate-fade-in-up animate-delay-600">
-          <div className="text-center mb-12">
-            <h3 className="text-3xl font-bold text-foreground mb-4">
+        <div className="animate-fade-in-up animate-delay-600">
+          <div className="text-center mb-10">
+            <h3 className="text-2xl font-bold text-foreground mb-3">
               Campus Involvement
             </h3>
             <p className="text-muted-foreground">Building connections and learning through community</p>
           </div>
           
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="group p-8 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle">
-              <div className="flex items-start gap-4 mb-4">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500/10 to-blue-600/10 flex items-center justify-center border border-border">
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="group p-6 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle">
+              <div className="flex items-start gap-4 mb-3">
+                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-500/10 to-blue-600/10 flex items-center justify-center border border-border">
                   💻
                 </div>
                 <div>
-                  <h4 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
+                  <h4 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
                     Stony Brook Computing Society
                   </h4>
                 </div>
               </div>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed text-sm">
                 During my time at university, I was an active member of the Computing Society, collaborating with fellow CS students on coding challenges and hackathon projects. This experience helped me develop teamwork skills and stay current with emerging technologies.
               </p>
             </div>
 
-            <div className="group p-8 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle">
-              <div className="flex items-start gap-4 mb-4">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-500/10 to-purple-600/10 flex items-center justify-center border border-border">
+            <div className="group p-6 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle">
+              <div className="flex items-start gap-4 mb-3">
+                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-purple-500/10 to-purple-600/10 flex items-center justify-center border border-border">
                   🤖
                 </div>
                 <div>
-                  <h4 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
+                  <h4 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
                     Artificial Intelligence Club
                   </h4>
                 </div>
               </div>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed text-sm">
                 As a member of the AI Club, I explored cutting-edge developments in machine learning and artificial intelligence. We worked on various projects and attended talks by industry professionals, which sparked my interest in NLP and deep learning research.
               </p>
             </div>
