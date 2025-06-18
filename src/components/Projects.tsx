@@ -44,7 +44,7 @@ const Projects = () => {
       link: "https://github.com/antenmanuuel/DevCollabNet",
       impact: "Community-driven developer platform",
       category: "Social Platform",
-      color: "from-orange-500 to-red-500"
+      color: "from-indigo-500 to-purple-500"
     }
   ];
 
@@ -53,7 +53,7 @@ const Projects = () => {
       {/* Featured badge */}
       {featured && (
         <div className="absolute top-6 right-6 z-20">
-          <Badge className="bg-gradient-to-r from-yellow-400 to-orange-500 text-white flex items-center gap-1 px-3 py-1">
+          <Badge className="bg-gradient-to-r from-blue-500 to-purple-500 text-white flex items-center gap-1 px-3 py-1">
             <Star className="w-3 h-3" />
             Featured
           </Badge>

@@ -109,13 +109,13 @@ const Contact = () => {
           <Card className="card-interactive animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
             <CardContent className="p-8 text-center">
               <div className="flex items-center justify-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-500 rounded-2xl flex items-center justify-center">
+                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-500 rounded-2xl flex items-center justify-center">
                   <Clock className="w-6 h-6 text-white" />
                 </div>
                 <h4 className="text-xl font-bold text-high-contrast">Response Time</h4>
               </div>
               <p className="text-medium-contrast leading-relaxed">
-                I typically respond within <span className="font-bold text-amber-600 dark:text-amber-400">24 hours</span> during business days. 
+                I typically respond within <span className="font-bold text-blue-600 dark:text-blue-400">24 hours</span> during business days. 
                 For urgent matters, please feel free to call directly.
               </p>
             </CardContent>
