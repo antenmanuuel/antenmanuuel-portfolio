@@ -112,7 +112,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Work Experience Section */}
+      {/* Work Experience Section - Improved Layout */}
       <section id="work-experience" className="section-padding bg-gradient-to-b from-muted/30 to-background">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-20 animate-fade-in-up">
@@ -124,7 +124,7 @@ const HomePage = () => {
             </p>
           </div>
 
-          <div className="relative max-w-5xl mx-auto">
+          <div className="relative max-w-6xl mx-auto">
             {/* Timeline line */}
             <div className="absolute left-10 top-0 bottom-0 w-1 bg-gradient-to-b from-primary/20 via-primary/50 to-primary/20 rounded-full" />
 
@@ -140,38 +140,50 @@ const HomePage = () => {
                   </div>
 
                   <div className="ml-24">
-                    <div className="group p-10 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle">
-                      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 mb-8">
-                        {/* Job Info */}
-                        <div className="flex-1">
-                          <div className="flex items-start gap-6 mb-6">
-                            <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-green-500/10 to-green-600/10 flex items-center justify-center text-2xl border border-border">
-                              💼
-                            </div>
-                            <div>
-                              <h3 className="text-2xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-                                {job.title}
-                              </h3>
-                              <p className="text-xl text-muted-foreground font-semibold">{job.company}</p>
+                    <div className="group p-8 lg:p-10 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle">
+                      {/* Improved Job Header Layout */}
+                      <div className="mb-8">
+                        <div className="flex flex-col xl:flex-row xl:items-start xl:justify-between gap-6">
+                          {/* Job Info - Better structured */}
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-start gap-5 mb-4">
+                              <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-green-500/10 to-green-600/10 flex items-center justify-center text-2xl border border-border flex-shrink-0">
+                                💼
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                {/* Job Title - Ensure single line with proper wrapping */}
+                                <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors leading-tight">
+                                  {job.title}
+                                </h3>
+                                <p className="text-lg lg:text-xl text-muted-foreground font-semibold">
+                                  {job.company}
+                                </p>
+                              </div>
                             </div>
                           </div>
-                        </div>
 
-                        {/* Duration - Better positioned and styled */}
-                        <div className="flex-shrink-0">
-                          <div className="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20">
-                            <div className="w-2 h-2 rounded-full bg-primary"></div>
-                            <span className="text-sm font-semibold text-primary whitespace-nowrap">{job.period}</span>
+                          {/* Duration - Better positioned */}
+                          <div className="flex-shrink-0 xl:ml-6">
+                            <div className="inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20">
+                              <div className="w-2 h-2 rounded-full bg-primary flex-shrink-0"></div>
+                              <span className="text-sm font-semibold text-primary whitespace-nowrap">
+                                {job.period}
+                              </span>
+                            </div>
                           </div>
                         </div>
                       </div>
 
-                      {/* Achievements */}
-                      <div className="space-y-5">
+                      {/* Achievements - Improved spacing */}
+                      <div className="space-y-4">
+                        <h4 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
+                          <span className="w-2 h-2 rounded-full bg-primary"></span>
+                          Key Achievements
+                        </h4>
                         {job.achievements.map((achievement, i) => (
                           <div key={i} className="flex items-start gap-4 p-5 rounded-2xl bg-muted/20 hover:bg-muted/30 transition-colors duration-300 border border-border/50">
                             <div className="w-2 h-2 rounded-full bg-primary mt-3 flex-shrink-0" />
-                            <p className="text-muted-foreground leading-relaxed">
+                            <p className="text-muted-foreground leading-relaxed text-sm lg:text-base">
                               {achievement}
                             </p>
                           </div>
