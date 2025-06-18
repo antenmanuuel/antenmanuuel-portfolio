@@ -139,10 +139,10 @@ const HomePage = () => {
 
                   <div className="ml-24">
                     <div className="group p-10 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle">
-                      <div className="grid lg:grid-cols-4 gap-8">
+                      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 mb-8">
                         {/* Job Info */}
-                        <div className="lg:col-span-3">
-                          <div className="flex items-start gap-6 mb-8">
+                        <div className="flex-1">
+                          <div className="flex items-start gap-6 mb-6">
                             <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-green-500/10 to-green-600/10 flex items-center justify-center text-2xl border border-border">
                               💼
                             </div>
@@ -153,27 +153,27 @@ const HomePage = () => {
                               <p className="text-xl text-muted-foreground font-semibold">{job.company}</p>
                             </div>
                           </div>
-
-                          <div className="space-y-5">
-                            {job.achievements.map((achievement, i) => (
-                              <div key={i} className="flex items-start gap-4 p-5 rounded-2xl bg-muted/20 hover:bg-muted/30 transition-colors duration-300 border border-border/50">
-                                <div className="w-2 h-2 rounded-full bg-primary mt-3 flex-shrink-0" />
-                                <p className="text-muted-foreground leading-relaxed">
-                                  {achievement}
-                                </p>
-                              </div>
-                            ))}
-                          </div>
                         </div>
 
-                        {/* Duration */}
-                        <div className="lg:col-span-1">
-                          <div className="lg:text-right">
-                            <div className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-primary/10 border border-primary/20">
-                              <span className="text-sm font-semibold text-primary">{job.period}</span>
-                            </div>
+                        {/* Duration - Better positioned and styled */}
+                        <div className="flex-shrink-0">
+                          <div className="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20">
+                            <div className="w-2 h-2 rounded-full bg-primary"></div>
+                            <span className="text-sm font-semibold text-primary whitespace-nowrap">{job.period}</span>
                           </div>
                         </div>
+                      </div>
+
+                      {/* Achievements */}
+                      <div className="space-y-5">
+                        {job.achievements.map((achievement, i) => (
+                          <div key={i} className="flex items-start gap-4 p-5 rounded-2xl bg-muted/20 hover:bg-muted/30 transition-colors duration-300 border border-border/50">
+                            <div className="w-2 h-2 rounded-full bg-primary mt-3 flex-shrink-0" />
+                            <p className="text-muted-foreground leading-relaxed">
+                              {achievement}
+                            </p>
+                          </div>
+                        ))}
                       </div>
                     </div>
                   </div>
