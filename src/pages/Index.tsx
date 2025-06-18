@@ -38,49 +38,46 @@ const HomePage = () => {
       {/* Education Section */}
       <section id="education" className="section-padding">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-16 animate-fade-in-up">
+          <div className="text-center mb-16 animate-fade-in">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
               Education
             </h2>
-            <div className="w-16 h-1 bg-primary mx-auto rounded-full" />
+            <div className="w-16 h-1 bg-foreground mx-auto"></div>
           </div>
 
-          <div className="space-y-8">
+          <div className="space-y-6">
             {education.map((edu, index) => (
               <div
                 key={index}
-                className={`bg-card border border-border rounded-lg p-6 lg:p-8 hover-lift animate-fade-in-up`}
-                style={{ animationDelay: `${index * 100}ms` }}
+                className={`p-6 bg-card rounded-lg border border-border hover-lift animate-fade-in animate-delay-${(index + 1) * 100}`}
               >
-                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
+                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-4">
                   <div>
-                    <h3 className="text-2xl font-bold text-foreground mb-2">{edu.degree}</h3>
-                    <p className="text-lg text-muted-foreground font-medium">{edu.institution}</p>
+                    <h3 className="text-xl font-semibold text-foreground mb-1">{edu.degree}</h3>
+                    <p className="text-muted-foreground">{edu.institution}</p>
                   </div>
-                  <div className="mt-4 lg:mt-0">
-                    <span className="px-3 py-1 text-sm font-medium bg-secondary text-secondary-foreground rounded-full">
-                      {edu.period}
-                    </span>
-                  </div>
+                  <span className="mt-2 lg:mt-0 px-3 py-1 text-sm bg-muted text-muted-foreground rounded">
+                    {edu.period}
+                  </span>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6">
-                  <div className="bg-secondary/50 rounded-lg p-4">
-                    <h4 className="text-lg font-semibold text-foreground mb-2">Specialization</h4>
-                    <p className="text-muted-foreground">{edu.specialization}</p>
+                  <div>
+                    <h4 className="font-medium text-foreground mb-2">Specialization</h4>
+                    <p className="text-sm text-muted-foreground">{edu.specialization}</p>
                   </div>
 
-                  <div className="bg-secondary/50 rounded-lg p-4">
-                    <h4 className="text-lg font-semibold text-foreground mb-3">Key Coursework</h4>
-                    <div className="grid grid-cols-1 gap-2">
+                  <div>
+                    <h4 className="font-medium text-foreground mb-2">Key Coursework</h4>
+                    <div className="space-y-1">
                       {edu.coursework.slice(0, 6).map((course, i) => (
                         <div key={i} className="flex items-center gap-2">
-                          <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+                          <div className="w-1 h-1 rounded-full bg-foreground" />
                           <span className="text-sm text-muted-foreground">{course}</span>
                         </div>
                       ))}
                       {edu.coursework.length > 6 && (
-                        <div className="text-muted-foreground text-sm mt-2">
+                        <div className="text-muted-foreground text-sm">
                           +{edu.coursework.length - 6} more courses
                         </div>
                       )}
@@ -94,46 +91,45 @@ const HomePage = () => {
       </section>
 
       {/* Work Experience Section */}
-      <section id="work-experience" className="section-padding bg-secondary/30">
+      <section id="work-experience" className="section-padding bg-muted/30">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-16 animate-fade-in-up">
+          <div className="text-center mb-16 animate-fade-in">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
               Work Experience
             </h2>
-            <div className="w-16 h-1 bg-primary mx-auto rounded-full" />
+            <div className="w-16 h-1 bg-foreground mx-auto"></div>
           </div>
 
           <div className="relative">
             {/* Timeline line */}
             <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-border" />
 
-            <div className="space-y-12">
+            <div className="space-y-8">
               {workExperience.map((job, index) => (
                 <div
                   key={index}
-                  className={`relative animate-fade-in-up`}
-                  style={{ animationDelay: `${index * 100}ms` }}
+                  className={`relative animate-fade-in animate-delay-${(index + 1) * 100}`}
                 >
                   {/* Timeline dot */}
-                  <div className="absolute left-4 w-5 h-5 bg-primary rounded-full border-4 border-background z-10" />
+                  <div className="absolute left-4 w-5 h-5 bg-foreground rounded-full border-4 border-background z-10" />
 
                   <div className="ml-16">
-                    <div className="bg-card border border-border rounded-lg p-6 hover-lift">
+                    <div className="p-6 bg-card rounded-lg border border-border hover-lift">
                       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-4">
                         <div>
-                          <h3 className="text-xl font-bold text-foreground mb-1">{job.title}</h3>
-                          <p className="text-lg text-muted-foreground font-medium">{job.company}</p>
+                          <h3 className="text-xl font-semibold text-foreground mb-1">{job.title}</h3>
+                          <p className="text-muted-foreground">{job.company}</p>
                         </div>
-                        <span className="mt-2 lg:mt-0 px-3 py-1 text-sm font-medium bg-secondary text-secondary-foreground rounded-full">
+                        <span className="mt-2 lg:mt-0 px-3 py-1 text-sm bg-muted text-muted-foreground rounded">
                           {job.period}
                         </span>
                       </div>
 
-                      <div className="space-y-3">
+                      <div className="space-y-2">
                         {job.achievements.map((achievement, i) => (
                           <div key={i} className="flex items-start gap-3">
-                            <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
-                            <p className="text-muted-foreground leading-relaxed text-sm">
+                            <div className="w-1.5 h-1.5 rounded-full bg-foreground mt-2 flex-shrink-0" />
+                            <p className="text-muted-foreground text-sm leading-relaxed">
                               {achievement}
                             </p>
                           </div>
@@ -155,7 +151,7 @@ const HomePage = () => {
       {/* Scroll to top button */}
       <button
         onClick={scrollToTop}
-        className={`fixed right-6 bottom-6 p-3 rounded-full bg-primary text-primary-foreground shadow-lg transition-all duration-300 z-50 hover:scale-110 ${
+        className={`fixed right-6 bottom-6 p-3 rounded-full bg-foreground text-background shadow-lg transition-all duration-300 z-50 hover-scale ${
           showScrollTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'
         }`}
       >

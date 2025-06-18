@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { FileText, Menu, X } from 'lucide-react';
+import { ThemeToggle } from './ThemeToggle';
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -25,64 +26,63 @@ const Navigation = () => {
 
   return (
     <>
-      <nav className={`fixed w-full z-50 transition-all duration-500 ${
+      <nav className={`fixed w-full z-50 transition-all duration-300 ${
         isScrolled 
-          ? 'glass border-b border-border/50 py-3' 
+          ? 'bg-background/80 backdrop-blur-md border-b border-border py-3' 
           : 'bg-transparent py-6'
       }`}>
-        <div className="max-w-6xl mx-auto flex justify-between items-center px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto flex justify-between items-center px-6">
           <a
             href="#"
-            className="text-xl font-bold text-foreground hover:text-primary transition-all duration-300 hover-scale"
+            className="text-xl font-bold text-foreground hover:text-muted-foreground transition-colors"
           >
-            Anten <span className="text-gradient">Manuuel</span>
+            Anten Manuuel
           </a>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            {navItems.map((item, index) => (
+            {navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
-                className={`text-sm font-medium text-muted-foreground hover:text-foreground transition-all duration-300 relative group animate-fade-in-up`}
-                style={{ animationDelay: `${index * 100}ms` }}
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
               >
                 {item.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
               </a>
             ))}
+            <ThemeToggle />
             <a
               href="https://drive.google.com/file/d/1hPCqksK4iDhtRClZhwxcocL1b6yCmLsv/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-primary-foreground bg-primary hover:bg-primary/90 rounded-xl transition-all duration-300 hover-lift magnetic shadow-lg animate-fade-in-up animate-delay-600"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm bg-foreground text-background rounded-lg hover:bg-foreground/90 transition-colors"
             >
-              <FileText className="w-4 h-4 group-hover:animate-bounce" />
+              <FileText className="w-4 h-4" />
               Resume
             </a>
           </div>
 
           {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-3 text-muted-foreground hover:text-foreground transition-all duration-300 hover-scale rounded-xl hover:bg-secondary/50"
-          >
-            {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          <div className="md:hidden flex items-center gap-4">
+            <ThemeToggle />
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="p-2 text-muted-foreground hover:text-foreground transition-colors"
+            >
+              {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Menu */}
-        <div className={`md:hidden transition-all duration-500 overflow-hidden ${
-          isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-        }`}>
-          <div className="glass border-t border-border/50 backdrop-blur-xl">
-            <div className="px-4 py-6 space-y-4">
-              {navItems.map((item, index) => (
+        {isMobileMenuOpen && (
+          <div className="md:hidden bg-background/95 backdrop-blur-md border-t border-border">
+            <div className="px-6 py-4 space-y-4">
+              {navItems.map((item) => (
                 <a
                   key={item.label}
                   href={item.href}
-                  className={`block text-sm font-medium text-muted-foreground hover:text-foreground transition-all duration-300 py-2 animate-fade-in-up`}
-                  style={{ animationDelay: `${index * 100}ms` }}
+                  className="block text-sm text-muted-foreground hover:text-foreground transition-colors py-2"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {item.label}
@@ -92,7 +92,7 @@ const Navigation = () => {
                 href="https://drive.google.com/file/d/1hPCqksK4iDhtRClZhwxcocL1b6yCmLsv/view?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-primary-foreground bg-primary hover:bg-primary/90 rounded-xl transition-all duration-300 hover-lift shadow-lg animate-fade-in-up animate-delay-600"
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm bg-foreground text-background rounded-lg hover:bg-foreground/90 transition-colors"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 <FileText className="w-4 h-4" />
@@ -100,7 +100,7 @@ const Navigation = () => {
               </a>
             </div>
           </div>
-        </div>
+        )}
       </nav>
     </>
   );
