@@ -53,31 +53,29 @@ const Contact = () => {
             </a>
 
             {/* Phone */}
-            <div className="group p-6 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-300 hover-lift-gentle">
-              <a
-                href="tel:+16312027772"
-                className="flex items-center gap-6 mb-6"
-              >
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-500/10 to-green-600/10 flex items-center justify-center border border-green-500/20 group-hover:scale-110 transition-transform">
-                  <Phone className="w-8 h-8 text-green-600" />
-                </div>
-                <div>
-                  <h4 className="text-xl font-semibold text-foreground group-hover:text-green-600 transition-colors">Phone</h4>
-                  <p className="text-muted-foreground">+1 (631) 202-7772</p>
-                  <p className="text-sm text-green-600 mt-1">Available for calls</p>
-                </div>
-              </a>
+            <a
+              href="tel:+16312027772"
+              className="group flex items-center gap-6 p-6 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-300 hover-lift-gentle"
+            >
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-500/10 to-green-600/10 flex items-center justify-center border border-green-500/20 group-hover:scale-110 transition-transform">
+                <Phone className="w-8 h-8 text-green-600" />
+              </div>
+              <div>
+                <h4 className="text-xl font-semibold text-foreground group-hover:text-green-600 transition-colors">Phone</h4>
+                <p className="text-muted-foreground">+1 (631) 202-7772</p>
+                <p className="text-sm text-green-600 mt-1">Available for calls</p>
+              </div>
+            </a>
 
-              {/* Looking For section moved here */}
-              <div className="pt-4 border-t border-border/30">
-                <h4 className="font-semibold text-foreground mb-3">Looking For:</h4>
-                <div className="flex flex-wrap gap-2">
-                  {['Entry-level SWE', 'Junior Developer', 'New Grad Programs', 'Full-Stack Roles'].map((item, index) => (
-                    <span key={index} className="px-3 py-1.5 text-sm bg-primary/10 text-primary rounded-xl border border-primary/20">
-                      {item}
-                    </span>
-                  ))}
-                </div>
+            {/* Looking For section - separate card */}
+            <div className="p-6 rounded-3xl bg-card border border-border">
+              <h4 className="font-semibold text-foreground mb-4">Looking For:</h4>
+              <div className="flex flex-wrap gap-3">
+                {['Entry-level SWE', 'Junior Developer', 'New Grad Programs', 'Full-Stack Roles'].map((item, index) => (
+                  <span key={index} className="px-4 py-2 text-sm bg-primary/10 text-primary rounded-xl border border-primary/20">
+                    {item}
+                  </span>
+                ))}
               </div>
             </div>
           </div>
