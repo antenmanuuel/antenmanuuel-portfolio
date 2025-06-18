@@ -7,7 +7,7 @@ const Navigation = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 20);
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -23,85 +23,80 @@ const Navigation = () => {
     { label: 'Contact', href: '#contact' },
   ];
 
-  const NavLinks = ({ mobile = false }) => (
-    <>
-      {navItems.map((item, index) => (
-        <a
-          key={item.label}
-          href={item.href}
-          className={`${
-            mobile 
-              ? 'block py-4 text-lg border-b border-border/20 last:border-b-0' 
-              : 'relative py-2 px-4 rounded-xl'
-          } text-foreground/80 hover:text-foreground transition-all duration-300 hover:scale-105 group`}
-          onClick={() => setIsMobileMenuOpen(false)}
-        >
-          {item.label}
-          {!mobile && (
-            <span className="absolute inset-0 rounded-xl bg-white/5 scale-0 group-hover:scale-100 transition-transform duration-300 -z-10" />
-          )}
-        </a>
-      ))}
-      <a
-        href="https://drive.google.com/file/d/1hPCqksK4iDhtRClZhwxcocL1b6yCmLsv/view?usp=sharing"
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`${
-          mobile 
-            ? 'block py-4 text-lg' 
-            : 'btn-secondary flex items-center gap-2'
-        }`}
-        onClick={() => setIsMobileMenuOpen(false)}
-      >
-        <FileText className="w-4 h-4" />
-        Resume
-      </a>
-    </>
-  );
-
   return (
     <>
-      <nav className={`fixed w-full z-50 transition-all duration-500 ${
+      <nav className={`fixed w-full z-50 transition-all duration-300 ${
         isScrolled 
-          ? 'bg-background/80 backdrop-blur-2xl border-b border-border/30 py-4' 
+          ? 'bg-background/95 backdrop-blur-sm border-b border-border py-3' 
           : 'bg-transparent py-6'
       }`}>
-        <div className="max-w-7xl mx-auto flex justify-between items-center px-6 sm:px-8 lg:px-12">
+        <div className="max-w-6xl mx-auto flex justify-between items-center px-4 sm:px-6 lg:px-8">
           <a
             href="#"
-            className="text-2xl font-bold gradient-text hover:scale-105 transition-transform duration-300"
+            className="text-xl font-semibold text-foreground hover:text-primary transition-colors"
           >
             Anten Manuuel
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-2">
-            <NavLinks />
+          <div className="hidden md:flex items-center space-x-8">
+            {navItems.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+            <a
+              href="https://drive.google.com/file/d/1hPCqksK4iDhtRClZhwxcocL1b6yCmLsv/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary bg-secondary hover:bg-secondary/80 rounded-md transition-colors"
+            >
+              <FileText className="w-4 h-4" />
+              Resume
+            </a>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-3 rounded-xl bg-card/30 backdrop-blur-xl border border-border/30 hover:bg-card/50 transition-all duration-300"
+            className="md:hidden p-2 text-muted-foreground hover:text-foreground transition-colors"
           >
             {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
-      </nav>
 
-      {/* Mobile Menu Overlay */}
-      <div className={`fixed inset-0 z-40 lg:hidden transition-all duration-500 ${
-        isMobileMenuOpen 
-          ? 'opacity-100 pointer-events-auto' 
-          : 'opacity-0 pointer-events-none'
-      }`}>
-        <div className="absolute inset-0 bg-background/95 backdrop-blur-2xl" />
-        <div className="relative h-full flex flex-col justify-center items-center px-8">
-          <div className="w-full max-w-sm">
-            <NavLinks mobile />
+        {/* Mobile Menu */}
+        {isMobileMenuOpen && (
+          <div className="md:hidden border-t border-border bg-background/95 backdrop-blur-sm">
+            <div className="px-4 py-4 space-y-3">
+              {navItems.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="block text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  {item.label}
+                </a>
+              ))}
+              <a
+                href="https://drive.google.com/file/d/1hPCqksK4iDhtRClZhwxcocL1b6yCmLsv/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary bg-secondary hover:bg-secondary/80 rounded-md transition-colors"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <FileText className="w-4 h-4" />
+                Resume
+              </a>
+            </div>
           </div>
-        </div>
-      </div>
+        )}
+      </nav>
     </>
   );
 };
