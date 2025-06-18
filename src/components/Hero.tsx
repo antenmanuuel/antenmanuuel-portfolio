@@ -15,29 +15,10 @@ const Hero = () => {
           <div className="text-center lg:text-left space-y-8">
             <div className="animate-fade-in-up">
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground mb-6 leading-tight">
-                <TypeAnimation
-                  sequence={[
-                    'Hi, I\'m',
-                    1000,
-                    'Hi, I\'m\nAnten Manuuel',
-                    3000,
-                    'Hi, I\'m',
-                    1000,
-                    'Hi, I\'m\nAnten Manuuel',
-                    3000,
-                  ]}
-                  wrapper="span"
-                  speed={50}
-                  style={{ 
-                    whiteSpace: 'pre-line',
-                    background: 'linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    backgroundClip: 'text'
-                  }}
-                  repeat={Infinity}
-                  cursor={false}
-                />
+                Hi, I'm<br />
+                <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                  Anten Manuuel
+                </span>
                 <span className="ml-3 animate-bounce-gentle">👋</span>
               </h1>
             </div>
@@ -46,7 +27,6 @@ const Hero = () => {
               <div className="text-2xl md:text-3xl text-muted-foreground h-20 flex items-center justify-center lg:justify-start">
                 <TypeAnimation
                   sequence={[
-                    5000, // Wait for name animation to complete first cycle
                     'Fresh Computer Science Graduate',
                     2000,
                     'Aspiring Software Engineer',
@@ -142,21 +122,6 @@ const Hero = () => {
               {/* Floating elements */}
               <div className="absolute -top-6 -right-6 w-32 h-32 bg-primary/20 rounded-full blur-2xl animate-pulse"></div>
               <div className="absolute -bottom-6 -left-6 w-40 h-40 bg-accent/20 rounded-full blur-2xl animate-pulse" style={{animationDelay: '1s'}}></div>
-              
-              {/* Achievement badges */}
-              <div className="absolute -bottom-4 -right-4 bg-card border border-border rounded-2xl p-4 shadow-lg">
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-primary">2025</div>
-                  <div className="text-xs text-muted-foreground">Graduate</div>
-                </div>
-              </div>
-              
-              <div className="absolute -top-4 -left-4 bg-card border border-border rounded-2xl p-4 shadow-lg">
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-accent">CS</div>
-                  <div className="text-xs text-muted-foreground">Degree</div>
-                </div>
-              </div>
             </div>
           </div>
         </div>
