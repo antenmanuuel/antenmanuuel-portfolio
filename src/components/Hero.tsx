@@ -15,13 +15,11 @@ const Hero = () => {
           <div className="text-center lg:text-left space-y-8">
             <div className="animate-fade-in-up">
               <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-foreground mb-6 leading-tight">
-                <span className="whitespace-nowrap">
-                  Hi, I'm{' '}
-                  <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                    Anten Manuuel
-                  </span>
-                  <span className="ml-3 animate-bounce-gentle">👋</span>
+                Hi, I'm<br />
+                <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                  Anten Manuuel
                 </span>
+                <span className="ml-3 animate-bounce-gentle">👋</span>
               </h1>
             </div>
 
