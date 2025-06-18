@@ -15,11 +15,26 @@ const Hero = () => {
           <div className="text-center lg:text-left space-y-8">
             <div className="animate-fade-in-up">
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground mb-6 leading-tight">
-                Hi, I'm<br />
-                <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                  Anten Manuuel
+                <TypeAnimation
+                  sequence={[
+                    'Hi, I\'m',
+                    1000,
+                    'Hi, I\'m\nAnten Manuuel',
+                    2000,
+                  ]}
+                  wrapper="span"
+                  speed={50}
+                  style={{ whiteSpace: 'pre-line' }}
+                  repeat={0}
+                  cursor={false}
+                />
+                {/* Static name with gradient after animation */}
+                <span className="block">
+                  <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                    Anten Manuuel
+                  </span>
+                  <span className="ml-3 animate-bounce-gentle">👋</span>
                 </span>
-                <span className="ml-3 animate-bounce-gentle">👋</span>
               </h1>
             </div>
 
@@ -27,6 +42,7 @@ const Hero = () => {
               <div className="text-2xl md:text-3xl text-muted-foreground h-20 flex items-center justify-center lg:justify-start">
                 <TypeAnimation
                   sequence={[
+                    3000, // Wait for name animation to complete
                     'Aspiring Software Engineer',
                     1000,
                     'Former Machine Learning Researcher',
