@@ -19,7 +19,7 @@ const Skills = () => {
     {
       title: "Programming Languages",
       icon: Code2,
-      color: "from-blue-500 to-blue-600",
+      color: "from-black to-gray-800",
       skills: [
         { name: "Python", level: 95, icon: "🐍" },
         { name: "JavaScript", level: 90, icon: "⚡" },
@@ -35,7 +35,7 @@ const Skills = () => {
     {
       title: "Frameworks & Libraries",
       icon: Server,
-      color: "from-blue-600 to-blue-700",
+      color: "from-gray-800 to-gray-900",
       skills: [
         { name: "React.js", level: 95, icon: "⚛️" },
         { name: "Node.js", level: 90, icon: "🟢" },
@@ -47,7 +47,7 @@ const Skills = () => {
     {
       title: "Databases",
       icon: Database,
-      color: "from-blue-700 to-blue-800",
+      color: "from-gray-700 to-black",
       skills: [
         { name: "MongoDB", level: 90, icon: "🍃" },
         { name: "Oracle DB", level: 80, icon: "🔴" },
@@ -57,7 +57,7 @@ const Skills = () => {
     {
       title: "Tools & Platforms",
       icon: Wrench,
-      color: "from-blue-800 to-blue-900",
+      color: "from-gray-900 to-black",
       skills: [
         { name: "Git", level: 95, icon: "🐙" },
         { name: "Docker", level: 85, icon: "🐳" },
@@ -71,7 +71,7 @@ const Skills = () => {
     {
       title: "Machine Learning",
       icon: Brain,
-      color: "from-indigo-500 to-blue-600",
+      color: "from-gray-600 to-gray-800",
       skills: [
         { name: "PyTorch", level: 90, icon: "🔥" },
         { name: "NumPy", level: 92, icon: "🔢" },
@@ -84,7 +84,7 @@ const Skills = () => {
     {
       title: "Other Technologies",
       icon: Palette,
-      color: "from-slate-600 to-blue-700",
+      color: "from-gray-800 to-gray-700",
       skills: [
         { name: "D3.js", level: 85, icon: "📊" },
         { name: "Mapbox API", level: 80, icon: "🗺️" },
@@ -98,15 +98,15 @@ const Skills = () => {
   ];
 
   return (
-    <section id="skills" className="section-padding bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-900 noise-texture">
+    <section id="skills" className="section-padding bg-gradient-to-br from-white to-slate-50 dark:from-black dark:to-gray-900 noise-texture">
       <div className="container-padding">
         <div className="text-center mb-20 animate-fade-in-up">
-          <Badge className="mb-6 bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 px-6 py-2 text-sm font-medium">
+          <Badge className="mb-6 bg-gray-50 text-black dark:bg-gray-900/30 dark:text-gray-300 px-6 py-2 text-sm font-medium">
             Technical Expertise
           </Badge>
           <h2 className="text-heading-1 text-high-contrast mb-6">
             Skills &{' '}
-            <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-black to-gray-800 bg-clip-text text-transparent">
               Technologies
             </span>
           </h2>

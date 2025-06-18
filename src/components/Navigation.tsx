@@ -30,14 +30,14 @@ const Navigation = () => {
         <a
           key={item.label}
           href={item.href}
-          className={`text-medium-contrast hover:text-primary transition-all duration-200 font-medium relative group ${
+          className={`text-medium-contrast hover:text-black dark:hover:text-white transition-all duration-200 font-medium relative group ${
             mobile ? 'block py-3 px-4 rounded-xl hover:bg-accent' : ''
           }`}
           onClick={() => setIsMobileMenuOpen(false)}
         >
           {item.label}
           {!mobile && (
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
+            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-black dark:bg-white transition-all duration-300 group-hover:w-full" />
           )}
         </a>
       ))}
@@ -67,7 +67,7 @@ const Navigation = () => {
             {/* Logo */}
             <a
               href="#"
-              className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent hover-scale focus-ring rounded-lg"
+              className="text-2xl font-bold bg-gradient-to-r from-black to-gray-800 bg-clip-text text-transparent hover-scale focus-ring rounded-lg"
             >
               Anten Manuuel
             </a>
