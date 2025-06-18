@@ -52,8 +52,8 @@ const Projects = () => {
           </p>
         </div>
 
-        {/* Projects Grid - 4 Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+        {/* Projects Grid - 2x2 Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
           {projects.map((project, index) => (
             <div
               key={index}
@@ -66,14 +66,14 @@ const Projects = () => {
                     {project.icon}
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors leading-tight">
+                    <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors leading-tight">
                       {project.title}
                     </h3>
                   </div>
                 </div>
 
                 {/* Description */}
-                <p className="text-sm text-muted-foreground leading-relaxed mb-6 flex-grow">
+                <p className="text-muted-foreground leading-relaxed mb-6 flex-grow">
                   {project.description}
                 </p>
 
@@ -83,7 +83,7 @@ const Projects = () => {
                     {project.technologies.map((tech, techIndex) => (
                       <span
                         key={techIndex}
-                        className="px-3 py-1 text-xs bg-muted/50 text-muted-foreground rounded-lg border border-border/50 hover:bg-muted/70 transition-colors"
+                        className="px-3 py-1.5 text-sm bg-muted/50 text-muted-foreground rounded-lg border border-border/50 hover:bg-muted/70 transition-colors"
                       >
                         {tech}
                       </span>
@@ -92,7 +92,7 @@ const Projects = () => {
                 </div>
 
                 {/* Links */}
-                <div className="flex items-center gap-3 pt-4 border-t border-border/30">
+                <div className="flex items-center gap-4 pt-4 border-t border-border/30">
                   <a
                     href={project.link}
                     target="_blank"
@@ -100,8 +100,8 @@ const Projects = () => {
                     className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl border border-border hover:border-primary hover:bg-primary/5 transition-all duration-300 group/link"
                     title="View Code"
                   >
-                    <Github className="w-4 h-4 text-muted-foreground group-hover/link:text-primary transition-colors" />
-                    <span className="text-sm font-medium text-muted-foreground group-hover/link:text-primary transition-colors">Code</span>
+                    <Github className="w-5 h-5 text-muted-foreground group-hover/link:text-primary transition-colors" />
+                    <span className="font-medium text-muted-foreground group-hover/link:text-primary transition-colors">View Code</span>
                   </a>
                   {project.liveLink && (
                     <a
@@ -111,8 +111,8 @@ const Projects = () => {
                       className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20 hover:from-primary/20 hover:to-accent/20 transition-all duration-300 group/link"
                       title="Live Demo"
                     >
-                      <ExternalLink className="w-4 h-4 text-primary group-hover/link:scale-110 transition-transform" />
-                      <span className="text-sm font-medium text-primary">Live</span>
+                      <ExternalLink className="w-5 h-5 text-primary group-hover/link:scale-110 transition-transform" />
+                      <span className="font-medium text-primary">Live Demo</span>
                     </a>
                   )}
                 </div>
