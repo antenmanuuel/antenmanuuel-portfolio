@@ -1,43 +1,39 @@
-import { ExternalLink, Github, Star, Calendar, Users, Code, Globe } from 'lucide-react';
+import { ExternalLink, Github, Calendar, Users } from 'lucide-react';
 
 const Projects = () => {
   const projects = [
     {
       title: "Medical360",
       description: "Hospital management tool for real-time resource tracking and staff coordination with Socket.IO and CI/CD pipelines.",
-      technologies: ["React.js", "Express.js", "MongoDB", "Node.js", "Socket.io", "Heroku", "Tailwind CSS"],
+      technologies: ["React.js", "Express.js", "MongoDB", "Node.js", "Socket.io", "Heroku"],
       link: "https://github.com/antenmanuuel/Medical360",
       liveLink: "https://medical360-d65d823d7d75.herokuapp.com/",
-      category: "Full-Stack",
       timeline: "Academic Project",
       teamSize: "Individual"
     },
     {
       title: "BERT Attention Visualizer",
       description: "Web-based tool to visualize attention patterns in BERT and RoBERTa models for ML research.",
-      technologies: ["React.js", "FastAPI", "D3.js", "Python", "PyTorch", "Hugging Face", "Docker"],
+      technologies: ["React.js", "FastAPI", "D3.js", "Python", "PyTorch", "Hugging Face"],
       link: "https://github.com/Team-Lasso/bert-attention-visualizer",
       liveLink: "https://bert-attention-visualizer.vercel.app/",
-      category: "ML Research",
       timeline: "Research Project",
       teamSize: "Team of 4"
     },
     {
       title: "Dev Collab Net",
       description: "StackOverflow-inspired platform with reputation scoring, user profiles, and community engagement features.",
-      technologies: ["React.js", "Express.js", "MongoDB", "Node.js", "Tailwind CSS", "Material-UI"],
+      technologies: ["React.js", "Express.js", "MongoDB", "Node.js", "Tailwind CSS"],
       link: "https://github.com/antenmanuuel/DevCollabNet",
-      category: "Web Platform",
       timeline: "Course Project",
       teamSize: "Individual"
     },
     {
       title: "P4SBU Parking System",
       description: "University parking management system with Dijkstra's algorithm optimization and real-time navigation.",
-      technologies: ["React.js", "Express.js", "MongoDB", "Mapbox API", "Stripe API", "GitHub Actions"],
+      technologies: ["React.js", "Express.js", "MongoDB", "Mapbox API", "Stripe API"],
       link: "https://github.com/antenmanuuel/p4sbu-sbu11",
       liveLink: "https://p4sbu-parking-app-8897a44819c2.herokuapp.com/",
-      category: "University System",
       timeline: "Capstone Project",
       teamSize: "Team of 3"
     }
@@ -63,11 +59,10 @@ const Projects = () => {
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-border bg-muted/30">
-                    <th className="text-left p-6 font-semibold text-foreground">Project</th>
-                    <th className="text-left p-6 font-semibold text-foreground hidden lg:table-cell">Description</th>
-                    <th className="text-left p-6 font-semibold text-foreground">Technologies</th>
-                    <th className="text-left p-6 font-semibold text-foreground">Details</th>
-                    <th className="text-center p-6 font-semibold text-foreground">Links</th>
+                    <th className="text-left p-6 font-semibold text-foreground w-1/4">Project</th>
+                    <th className="text-left p-6 font-semibold text-foreground w-2/5">Description</th>
+                    <th className="text-left p-6 font-semibold text-foreground w-1/4">Technologies</th>
+                    <th className="text-center p-6 font-semibold text-foreground w-1/6">Links</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -76,72 +71,54 @@ const Projects = () => {
                       key={index} 
                       className={`border-b border-border/50 hover:bg-muted/20 transition-colors duration-300 group animate-fade-in-up animate-delay-${(index + 3) * 100}`}
                     >
-                      {/* Project Name & Category */}
-                      <td className="p-6 min-w-[200px]">
-                        <div className="space-y-2">
+                      {/* Project Column */}
+                      <td className="p-6 align-top">
+                        <div className="space-y-3">
                           <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors text-lg">
                             {project.title}
                           </h3>
-                          <div className="flex items-center gap-2">
-                            <span className="px-3 py-1 text-xs font-medium bg-primary/10 text-primary rounded-full border border-primary/20">
-                              {project.category}
-                            </span>
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                              <Calendar className="w-4 h-4" />
+                              <span>{project.timeline}</span>
+                            </div>
+                            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                              <Users className="w-4 h-4" />
+                              <span>{project.teamSize}</span>
+                            </div>
                           </div>
-                          {/* Mobile Description */}
-                          <p className="text-sm text-muted-foreground lg:hidden leading-relaxed">
-                            {project.description}
-                          </p>
                         </div>
                       </td>
 
-                      {/* Description - Hidden on mobile */}
-                      <td className="p-6 hidden lg:table-cell max-w-[300px]">
+                      {/* Description Column */}
+                      <td className="p-6 align-top">
                         <p className="text-sm text-muted-foreground leading-relaxed">
                           {project.description}
                         </p>
                       </td>
 
-                      {/* Technologies */}
-                      <td className="p-6 min-w-[250px]">
+                      {/* Technologies Column */}
+                      <td className="p-6 align-top">
                         <div className="flex flex-wrap gap-2">
-                          {project.technologies.slice(0, 4).map((tech, techIndex) => (
+                          {project.technologies.map((tech, techIndex) => (
                             <span
                               key={techIndex}
-                              className="px-2 py-1 text-xs bg-muted/50 text-muted-foreground rounded-lg border border-border/50 hover:bg-muted/70 transition-colors"
+                              className="px-3 py-1 text-xs bg-muted/50 text-muted-foreground rounded-lg border border-border/50 hover:bg-muted/70 transition-colors"
                             >
                               {tech}
                             </span>
                           ))}
-                          {project.technologies.length > 4 && (
-                            <span className="px-2 py-1 text-xs bg-accent/10 text-accent rounded-lg border border-accent/20">
-                              +{project.technologies.length - 4} more
-                            </span>
-                          )}
                         </div>
                       </td>
 
-                      {/* Project Details */}
-                      <td className="p-6 min-w-[150px]">
-                        <div className="space-y-2">
-                          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                            <Calendar className="w-4 h-4" />
-                            <span>{project.timeline}</span>
-                          </div>
-                          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                            <Users className="w-4 h-4" />
-                            <span>{project.teamSize}</span>
-                          </div>
-                        </div>
-                      </td>
-
-                      {/* Links */}
-                      <td className="p-6 min-w-[120px]">
+                      {/* Links Column */}
+                      <td className="p-6 align-top">
                         <div className="flex items-center justify-center gap-3">
                           <a
                             href={project.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-2 rounded-xl border border-border hover:border-primary hover:bg-primary/5 transition-all duration-300 group/link"
+                            className="p-3 rounded-xl border border-border hover:border-primary hover:bg-primary/5 transition-all duration-300 group/link"
                             title="View Code"
                           >
                             <Github className="w-5 h-5 text-muted-foreground group-hover/link:text-primary transition-colors" />
@@ -151,10 +128,10 @@ const Projects = () => {
                               href={project.liveLink}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="p-2 rounded-xl bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20 hover:from-primary/20 hover:to-accent/20 transition-all duration-300 group/link"
+                              className="p-3 rounded-xl bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20 hover:from-primary/20 hover:to-accent/20 transition-all duration-300 group/link"
                               title="Live Demo"
                             >
-                              <Globe className="w-5 h-5 text-primary group-hover/link:scale-110 transition-transform" />
+                              <ExternalLink className="w-5 h-5 text-primary group-hover/link:scale-110 transition-transform" />
                             </a>
                           )}
                         </div>
@@ -164,26 +141,6 @@ const Projects = () => {
                 </tbody>
               </table>
             </div>
-          </div>
-        </div>
-
-        {/* Table Legend */}
-        <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm text-muted-foreground animate-fade-in-up animate-delay-600">
-          <div className="flex items-center gap-2">
-            <Github className="w-4 h-4" />
-            <span>Source Code</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Globe className="w-4 h-4" />
-            <span>Live Demo</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Calendar className="w-4 h-4" />
-            <span>Project Timeline</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Users className="w-4 h-4" />
-            <span>Team Size</span>
           </div>
         </div>
 
