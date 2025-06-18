@@ -35,19 +35,19 @@
     --card-foreground: 255 255 255;
     --popover: 10 10 10;
     --popover-foreground: 255 255 255;
-    --primary: 0 0 0;
-    --primary-foreground: 255 255 255;
+    --primary: 255 255 255;
+    --primary-foreground: 0 0 0;
     --secondary: 20 20 20;
     --secondary-foreground: 255 255 255;
     --muted: 20 20 20;
-    --muted-foreground: 163 163 163;
+    --muted-foreground: 200 200 200;
     --accent: 30 30 30;
     --accent-foreground: 255 255 255;
     --destructive: 239 68 68;
     --destructive-foreground: 255 255 255;
     --border: 40 40 40;
     --input: 40 40 40;
-    --ring: 0 0 0;
+    --ring: 255 255 255;
   }
 
   * {
@@ -152,11 +152,11 @@
 
   @keyframes pulse-glow {
     0%, 100% { 
-      box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
       transform: scale(1);
     }
     50% { 
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.4);
       transform: scale(1.02);
     }
   }
@@ -223,12 +223,12 @@
   }
 
   .hover-glow {
-    @apply transition-all duration-300 ease-out hover:shadow-lg hover:shadow-black/25;
+    @apply transition-all duration-300 ease-out hover:shadow-lg hover:shadow-white/25 dark:hover:shadow-white/10;
   }
 
   /* Focus states */
   .focus-ring {
-    @apply focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 focus:ring-offset-background;
+    @apply focus:outline-none focus:ring-2 focus:ring-white dark:focus:ring-white focus:ring-offset-2 focus:ring-offset-background;
   }
 
   /* Section spacing */
@@ -259,7 +259,7 @@
 
   /* Selection */
   ::selection {
-    @apply bg-black/20 text-black;
+    @apply bg-white/20 text-white;
   }
 
   /* Smooth transitions for theme switching */
@@ -273,7 +273,7 @@
   }
 
   .text-medium-contrast {
-    @apply text-gray-700 dark:text-gray-300;
+    @apply text-gray-700 dark:text-gray-200;
   }
 
   .text-low-contrast {
@@ -295,7 +295,7 @@
   }
 
   .btn-secondary {
-    @apply bg-transparent border-2 border-black text-black dark:text-gray-400 hover:bg-black hover:text-white dark:hover:bg-black dark:hover:text-white focus-ring rounded-xl px-6 py-3 font-medium transition-all duration-300;
+    @apply bg-transparent border-2 border-black dark:border-white text-black dark:text-white hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black focus-ring rounded-xl px-6 py-3 font-medium transition-all duration-300;
   }
 
   .btn-ghost {
