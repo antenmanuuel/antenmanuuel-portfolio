@@ -28,13 +28,7 @@ const Hero = () => {
                   repeat={0}
                   cursor={false}
                 />
-                {/* Static name with gradient after animation */}
-                <span className="block">
-                  <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                    Anten Manuuel
-                  </span>
-                  <span className="ml-3 animate-bounce-gentle">👋</span>
-                </span>
+                <span className="ml-3 animate-bounce-gentle">👋</span>
               </h1>
             </div>
 
@@ -43,14 +37,14 @@ const Hero = () => {
                 <TypeAnimation
                   sequence={[
                     3000, // Wait for name animation to complete
+                    'Fresh Computer Science Graduate',
+                    2000,
                     'Aspiring Software Engineer',
-                    1000,
-                    'Former Machine Learning Researcher',
-                    1000,
-                    'Former Walgreens Software Engineer Intern',
-                    1000,
-                    'Computer Science Graduate',
-                    1000,
+                    2000,
+                    'Machine Learning Enthusiast',
+                    2000,
+                    'Full-Stack Developer',
+                    2000,
                   ]}
                   wrapper="span"
                   speed={50}
