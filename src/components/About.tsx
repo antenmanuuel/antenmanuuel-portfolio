@@ -1,7 +1,7 @@
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Code, Brain, Users, Award } from 'lucide-react';
+import { Code, Brain, Users, Award, Target, Lightbulb } from 'lucide-react';
 
 const About = () => {
   const stats = [
@@ -13,36 +13,39 @@ const About = () => {
 
   const highlights = [
     {
-      title: "Academic Excellence",
-      description: "Computer Science graduate from Stony Brook University with a focus on AI and machine learning research.",
-      icon: "🎓",
+      title: "Full-Stack Development",
+      description: "Passionate about building end-to-end applications, from React frontends to Node.js/Python backends, with expertise in both web and mobile technologies.",
+      icon: "💻",
       color: "from-blue-500/20 to-cyan-500/20"
     },
     {
-      title: "Research Impact",
-      description: "Built attention visualizer tools that improved model debugging efficiency by 40% for 500+ researchers.",
-      icon: "🔬",
+      title: "AI & Machine Learning",
+      description: "Deep interest in AI research and applications, with hands-on experience in transformer models, attention mechanisms, and practical ML implementations.",
+      icon: "🤖",
       color: "from-purple-500/20 to-pink-500/20"
     },
     {
-      title: "Industry Experience",
-      description: "Software engineering intern at Walgreens, developing enterprise solutions that saved $30K in licensing costs.",
-      icon: "💼",
+      title: "Problem Solver",
+      description: "Love tackling complex challenges, whether it's optimizing algorithms, debugging systems, or designing scalable architectures.",
+      icon: "🧩",
       color: "from-green-500/20 to-emerald-500/20"
     },
     {
-      title: "Technical Leadership",
-      description: "Led development of full-stack applications with modern technologies and best practices.",
-      icon: "🚀",
+      title: "Continuous Learner",
+      description: "Always exploring new technologies and methodologies to stay current with industry trends and best practices.",
+      icon: "📚",
       color: "from-orange-500/20 to-red-500/20"
     }
   ];
 
-  const skills = {
-    technical: ["Machine Learning", "Full-Stack Development", "System Design", "Data Structures & Algorithms"],
-    tools: ["React/Next.js", "Python/FastAPI", "Node.js/Express", "MongoDB/PostgreSQL"],
-    soft: ["Problem Solving", "Team Leadership", "Communication", "Project Management"]
-  };
+  const interests = [
+    { name: "Frontend Development", icon: "🎨", description: "React, Next.js, TypeScript" },
+    { name: "Backend Development", icon: "⚙️", description: "Node.js, Python, APIs" },
+    { name: "Full-Stack Projects", icon: "🔄", description: "End-to-end solutions" },
+    { name: "AI/ML Applications", icon: "🧠", description: "Research & practical AI" },
+    { name: "System Design", icon: "🏗️", description: "Scalable architectures" },
+    { name: "Open Source", icon: "🌟", description: "Contributing to community" }
+  ];
 
   return (
     <section id="about" className="section-padding bg-gradient-to-b from-background via-muted/30 to-background relative overflow-hidden">
@@ -57,11 +60,10 @@ const About = () => {
             About Me
           </Badge>
           <h2 className="text-4xl lg:text-6xl font-bold bg-gradient-to-r from-foreground via-primary to-accent bg-clip-text text-transparent mb-6">
-            Crafting Digital Experiences
+            Building the Future
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            I'm a passionate software engineer who bridges the gap between cutting-edge research and practical applications, 
-            creating solutions that make a meaningful impact.
+            I'm passionate about creating innovative software solutions that bridge cutting-edge technology with real-world impact.
           </p>
         </div>
 
@@ -105,40 +107,45 @@ const About = () => {
             <Tabs defaultValue="story" className="w-full">
               <TabsList className="grid w-full grid-cols-3 mb-8">
                 <TabsTrigger value="story">My Story</TabsTrigger>
-                <TabsTrigger value="skills">Skills</TabsTrigger>
-                <TabsTrigger value="highlights">Highlights</TabsTrigger>
+                <TabsTrigger value="interests">Interests</TabsTrigger>
+                <TabsTrigger value="highlights">What I Do</TabsTrigger>
               </TabsList>
               
               <TabsContent value="story" className="space-y-6">
                 <div className="prose prose-lg max-w-none">
                   <p className="text-muted-foreground leading-relaxed">
-                    My journey in computer science began with a fascination for how technology can solve real-world problems. 
-                    As a recent graduate from Stony Brook University, I've had the privilege of working on cutting-edge research 
-                    in machine learning while gaining practical experience in the industry.
+                    I'm a recent Computer Science graduate from Stony Brook University with a genuine passion for technology 
+                    and problem-solving. What excites me most is the intersection of AI research and practical software development.
                   </p>
                   <p className="text-muted-foreground leading-relaxed">
-                    From developing attention visualization tools for transformer models to building enterprise-level applications 
-                    at Walgreens, I've consistently focused on creating solutions that are both technically sophisticated and 
-                    practically valuable. My passion lies in the intersection of AI research and software engineering.
+                    During my time at university, I've had the opportunity to work on research projects involving transformer 
+                    models and attention mechanisms, while also gaining real-world experience through internships. I love building 
+                    things that people actually use and find valuable.
+                  </p>
+                  <p className="text-muted-foreground leading-relaxed">
+                    I'm actively seeking opportunities in <span className="text-primary font-medium">full-stack development</span>, 
+                    <span className="text-accent font-medium"> frontend/backend roles</span>, or 
+                    <span className="text-primary font-medium"> AI-based positions</span> where I can contribute to meaningful projects 
+                    and continue growing as a developer.
                   </p>
                 </div>
               </TabsContent>
               
-              <TabsContent value="skills" className="space-y-6">
-                <div className="space-y-6">
-                  {Object.entries(skills).map(([category, items]) => (
-                    <div key={category}>
-                      <h4 className="text-lg font-semibold mb-3 capitalize text-foreground">
-                        {category === 'soft' ? 'Soft Skills' : category === 'technical' ? 'Technical Skills' : 'Tools & Technologies'}
-                      </h4>
-                      <div className="flex flex-wrap gap-2">
-                        {items.map((skill, index) => (
-                          <Badge key={index} variant="secondary" className="px-3 py-1 text-sm">
-                            {skill}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
+              <TabsContent value="interests" className="space-y-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {interests.map((interest, index) => (
+                    <Card key={index} className="group relative overflow-hidden border-border/50 bg-card/50 backdrop-blur-sm hover:bg-card/80 transition-all duration-300">
+                      <CardContent className="p-4">
+                        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                        <div className="relative z-10 flex items-center gap-3">
+                          <div className="text-2xl">{interest.icon}</div>
+                          <div>
+                            <h4 className="font-semibold text-foreground">{interest.name}</h4>
+                            <p className="text-sm text-muted-foreground">{interest.description}</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
                   ))}
                 </div>
               </TabsContent>

@@ -43,10 +43,10 @@ const Hero = () => {
             </div>
             
             {/* Floating badges */}
-            <div className="absolute -top-4 -right-4 bg-primary/90 backdrop-blur-sm text-primary-foreground px-4 py-2 rounded-full text-sm font-medium shadow-lg animate-bounce-slow">
+            <div className="absolute -top-4 -right-4 bg-primary text-primary-foreground px-4 py-2 rounded-full text-sm font-medium shadow-lg animate-bounce-slow">
               Available for hire
             </div>
-            <div className="absolute -bottom-4 -left-4 bg-accent/90 backdrop-blur-sm text-accent-foreground px-4 py-2 rounded-full text-sm font-medium shadow-lg animate-float">
+            <div className="absolute -bottom-4 -left-4 bg-accent text-accent-foreground px-4 py-2 rounded-full text-sm font-medium shadow-lg animate-float">
               CS Graduate
             </div>
           </div>
@@ -66,11 +66,13 @@ const Hero = () => {
                 <div className="text-2xl lg:text-3xl text-muted-foreground h-[80px] flex items-center">
                   <TypeAnimation
                     sequence={[
-                      'Aspiring Software Engineer',
-                      2000,
-                      'Machine Learning Researcher',
-                      2000,
                       'Full-Stack Developer',
+                      2000,
+                      'Frontend Specialist',
+                      2000,
+                      'Backend Engineer',
+                      2000,
+                      'AI/ML Enthusiast',
                       2000,
                       'Problem Solver',
                       2000,
@@ -84,11 +86,11 @@ const Hero = () => {
               </div>
 
               <p className="text-lg lg:text-xl text-muted-foreground max-w-2xl leading-relaxed animate-fade-in">
-                Computer Science graduate from Stony Brook University with expertise in 
-                <span className="text-primary font-medium"> machine learning</span>, 
-                <span className="text-accent font-medium"> full-stack development</span>, and 
-                <span className="text-primary font-medium"> software engineering</span>. 
-                Passionate about creating innovative solutions that make a difference.
+                Computer Science graduate passionate about creating innovative solutions. 
+                Seeking opportunities in <span className="text-primary font-medium">full-stack development</span>, 
+                <span className="text-accent font-medium"> frontend/backend roles</span>, or 
+                <span className="text-primary font-medium"> AI-based positions</span> where I can build 
+                impactful applications and grow as a developer.
               </p>
 
               {/* Enhanced CTA buttons */}
