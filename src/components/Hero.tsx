@@ -9,9 +9,9 @@ const Hero = () => {
       <div className="absolute inset-0 grid-pattern opacity-40" />
       
       {/* Floating Elements */}
-      <div className="absolute top-20 left-20 w-72 h-72 bg-gradient-to-br from-blue-400/10 to-blue-600/10 rounded-full blur-3xl animate-float" />
-      <div className="absolute bottom-20 right-20 w-96 h-96 bg-gradient-to-br from-blue-500/10 to-blue-700/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-br from-blue-400/5 to-blue-600/5 rounded-full blur-2xl animate-float" style={{ animationDelay: '4s' }} />
+      <div className="absolute top-20 left-20 w-72 h-72 bg-gradient-to-br from-blue-600/10 to-blue-800/10 rounded-full blur-3xl animate-float" />
+      <div className="absolute bottom-20 right-20 w-96 h-96 bg-gradient-to-br from-blue-700/10 to-blue-900/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
+      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-br from-blue-500/5 to-blue-700/5 rounded-full blur-2xl animate-float" style={{ animationDelay: '4s' }} />
 
       <div className="container-padding relative z-10">
         <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
