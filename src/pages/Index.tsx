@@ -103,20 +103,6 @@ const HomePage = () => {
                         </div>
                       ))}
                     </div>
-
-                    {/* Course Summary */}
-                    <div className="mt-8 p-6 rounded-2xl bg-gradient-to-r from-primary/5 to-accent/5 border border-primary/20">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                          <span className="text-2xl">🏆</span>
-                          <span className="text-lg font-semibold text-foreground">Academic Achievement</span>
-                        </div>
-                        <div className="text-right">
-                          <div className="text-2xl font-bold text-primary">{edu.coursework.length}</div>
-                          <div className="text-sm text-muted-foreground">Courses Completed</div>
-                        </div>
-                      </div>
-                    </div>
                   </div>
                 </div>
               </div>
