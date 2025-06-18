@@ -7,6 +7,7 @@ import About from "../components/About";
 import Skills from "../components/Skills";
 import Projects from "../components/Projects";
 import Contact from "../components/Contact";
+import Footer from "../components/Footer";
 import Experience from "../components/Experience";
 
 const HomePage = () => {
@@ -188,6 +189,7 @@ const HomePage = () => {
       <Skills />
       <Projects />
       <Contact />
+      <Footer />
 
       {/* Scroll to top button */}
       <button
