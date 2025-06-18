@@ -267,7 +267,7 @@
     @apply transition-colors duration-200;
   }
 
-  /* Better contrast for accessibility */
+  /* Better contrast for accessibility - FIXED FOR DARK MODE */
   .text-high-contrast {
     @apply text-black dark:text-white;
   }
@@ -328,5 +328,41 @@
 
   .dark .noise-texture::before {
     opacity: 0.05;
+  }
+
+  /* Force white text in dark mode for all text elements */
+  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+    color: white !important;
+  }
+
+  .dark p, .dark span, .dark div {
+    color: white !important;
+  }
+
+  .dark .text-medium-contrast {
+    color: rgb(229 231 235) !important; /* gray-200 */
+  }
+
+  .dark .text-low-contrast {
+    color: rgb(156 163 175) !important; /* gray-400 */
+  }
+
+  .dark .text-caption {
+    color: rgb(156 163 175) !important; /* gray-400 */
+  }
+
+  /* Navigation specific fixes */
+  .dark nav a {
+    color: rgb(229 231 235) !important;
+  }
+
+  .dark nav a:hover {
+    color: white !important;
+  }
+
+  /* Badge fixes */
+  .dark .bg-gray-900\/30 {
+    background-color: rgba(17, 24, 39, 0.3) !important;
+    color: rgb(229 231 235) !important;
   }
 }
