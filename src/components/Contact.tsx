@@ -95,7 +95,7 @@ const Contact = () => {
                     <MapPin className="w-5 h-5 text-primary" />
                     <span className="text-muted-foreground">Location</span>
                   </div>
-                  <span className="font-medium text-foreground">United States (Open to relocation)</span>
+                  <span className="font-medium text-foreground">US/Canada (Open to relocation)</span>
                 </div>
 
                 <div className="flex items-center justify-between">
