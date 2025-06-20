@@ -19,7 +19,7 @@ const Contact = () => {
           {/* Contact Methods */}
           <div className="space-y-6 animate-fade-in-up">
             <h3 className="text-2xl font-bold text-foreground mb-8">Get In Touch</h3>
-            
+
             {/* Email */}
             <a
               href="mailto:antenmanuuel01@gmail.com"
@@ -88,16 +88,16 @@ const Contact = () => {
                 <div className="w-4 h-4 rounded-full bg-green-500 animate-pulse"></div>
                 <span className="text-lg font-semibold text-green-700 dark:text-green-400">Available for Full-Time Opportunities</span>
               </div>
-              
+
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <MapPin className="w-5 h-5 text-primary" />
                     <span className="text-muted-foreground">Location</span>
                   </div>
-                  <span className="font-medium text-foreground">New York, US</span>
+                  <span className="font-medium text-foreground">United States (Open to relocation)</span>
                 </div>
-                
+
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <Clock className="w-5 h-5 text-primary" />
@@ -114,7 +114,7 @@ const Contact = () => {
                 <Users className="w-6 h-6 text-primary" />
                 Work Preferences
               </h4>
-              
+
               <div className="space-y-4">
                 <div className="flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-green-500/10 to-green-600/10 border border-green-500/20">
                   <Building className="w-6 h-6 text-green-600" />
@@ -123,7 +123,7 @@ const Contact = () => {
                     <p className="text-sm text-muted-foreground">Open to office-based roles</p>
                   </div>
                 </div>
-                
+
                 <div className="flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-blue-500/10 to-blue-600/10 border border-blue-500/20">
                   <Users className="w-6 h-6 text-blue-600" />
                   <div>
@@ -131,7 +131,7 @@ const Contact = () => {
                     <p className="text-sm text-muted-foreground">Flexible office & remote mix</p>
                   </div>
                 </div>
-                
+
                 <div className="flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-purple-500/10 to-purple-600/10 border border-purple-500/20">
                   <Globe className="w-6 h-6 text-purple-600" />
                   <div>
