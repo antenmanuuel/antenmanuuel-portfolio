@@ -15,12 +15,12 @@ const Footer = () => {
                 Anten Manuuel
               </h3>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                Recent Computer Science graduate from Stony Brook University, passionate about software engineering 
+                Recent Computer Science graduate from Stony Brook University, passionate about software engineering
                 and machine learning. Ready to contribute to innovative projects and grow with a dynamic team.
               </p>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <MapPin className="w-4 h-4" />
-                <span>New York, United States</span>
+                <span>Hauppauge, New York, United States</span>
               </div>
             </div>
           </div>
