@@ -1,5 +1,5 @@
 import { TypeAnimation } from 'react-type-animation';
-import { Github, Linkedin, Download, ArrowRight, Mail, Phone } from 'lucide-react';
+import { Github, Linkedin, Download, ArrowRight, Mail, Phone, MapPin } from 'lucide-react';
 
 const Hero = () => {
   return (
@@ -44,39 +44,47 @@ const Hero = () => {
 
             <div className="animate-fade-in-up animate-delay-300">
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                Recent Computer Science graduate from Stony Brook University with hands-on experience 
-                in software engineering and machine learning. Seeking entry-level opportunities to contribute 
+                Recent Computer Science graduate from Stony Brook University with hands-on experience
+                in software engineering and machine learning. Seeking entry-level opportunities to contribute
                 to innovative projects and grow with a dynamic team.
               </p>
+            </div>
+
+            {/* Current Location */}
+            <div className="animate-fade-in-up animate-delay-350">
+              <div className="flex items-center justify-center lg:justify-start gap-2 text-muted-foreground">
+                <MapPin className="w-5 h-5 text-primary" />
+                <span className="text-lg">Currently in Hauppauge, New York, United States</span>
+              </div>
             </div>
 
             {/* Social Links */}
             <div className="animate-fade-in-up animate-delay-400">
               <div className="flex justify-center lg:justify-start gap-4 mb-8">
-                <a 
-                  href="https://github.com/antenmanuuel" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
+                <a
+                  href="https://github.com/antenmanuuel"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="p-4 rounded-2xl bg-card border border-border hover:border-primary transition-all duration-300 hover-lift-gentle group"
                 >
                   <Github className="w-6 h-6 group-hover:text-primary transition-colors" />
                 </a>
-                <a 
-                  href="https://www.linkedin.com/in/anten-manuuel/" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
+                <a
+                  href="https://www.linkedin.com/in/anten-manuuel/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="p-4 rounded-2xl bg-card border border-border hover:border-primary transition-all duration-300 hover-lift-gentle group"
                 >
                   <Linkedin className="w-6 h-6 group-hover:text-primary transition-colors" />
                 </a>
-                <a 
-                  href="mailto:antenmanuuel01@gmail.com" 
+                <a
+                  href="mailto:antenmanuuel01@gmail.com"
                   className="p-4 rounded-2xl bg-card border border-border hover:border-primary transition-all duration-300 hover-lift-gentle group"
                 >
                   <Mail className="w-6 h-6 group-hover:text-primary transition-colors" />
                 </a>
-                <a 
-                  href="tel:+16312027772" 
+                <a
+                  href="tel:+16312027772"
                   className="p-4 rounded-2xl bg-card border border-border hover:border-primary transition-all duration-300 hover-lift-gentle group"
                 >
                   <Phone className="w-6 h-6 group-hover:text-primary transition-colors" />
@@ -117,10 +125,10 @@ const Hero = () => {
                   className="w-full h-full object-cover"
                 />
               </div>
-              
+
               {/* Floating elements */}
               <div className="absolute -top-6 -right-6 w-32 h-32 bg-primary/20 rounded-full blur-2xl animate-pulse"></div>
-              <div className="absolute -bottom-6 -left-6 w-40 h-40 bg-accent/20 rounded-full blur-2xl animate-pulse" style={{animationDelay: '1s'}}></div>
+              <div className="absolute -bottom-6 -left-6 w-40 h-40 bg-accent/20 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '1s' }}></div>
             </div>
           </div>
         </div>
