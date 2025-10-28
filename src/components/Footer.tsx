@@ -15,12 +15,14 @@ const Footer = () => {
                 Anten Manuuel
               </h3>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                Recent Computer Science graduate from Stony Brook University, passionate about software engineering
-                and machine learning. Ready to contribute to innovative projects and grow with a dynamic team.
+                Software Engineer I at Walgreens on the Pharmacy Technology team, primarily focused on maintaining and modernizing
+                legacy systems that power critical pharmacy operations. Graduate of Stony Brook University with a strong background
+                in software engineering and machine learning, dedicated to building reliable and efficient solutions that drive impact.
               </p>
+
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <MapPin className="w-4 h-4" />
-                <span>Hauppauge, New York, United States</span>
+                <span>Deerfield, Illinois, United States</span>
               </div>
             </div>
           </div>

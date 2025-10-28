@@ -26,11 +26,9 @@ const Hero = () => {
               <div className="text-2xl md:text-3xl text-muted-foreground h-20 flex items-center justify-center lg:justify-start">
                 <TypeAnimation
                   sequence={[
-                    'Fresh Computer Science Graduate',
+                    'Software Engineer 1 at Walgreens',
                     2000,
-                    'Aspiring Software Engineer',
-                    2000,
-                    'Machine Learning Enthusiast',
+                    'Stony Brook University Graduate',
                     2000,
                     'Full-Stack Developer',
                     2000,
@@ -44,9 +42,9 @@ const Hero = () => {
 
             <div className="animate-fade-in-up animate-delay-300">
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                Recent Computer Science graduate from Stony Brook University with hands-on experience
-                in software engineering and machine learning. Seeking entry-level opportunities to contribute
-                to innovative projects and grow with a dynamic team.
+                Software Engineer I at Walgreens on the Pharmacy Technology team, primarily working on modernizing and maintaining legacy
+                systems that support critical pharmacy operations. Graduate of Stony Brook University with a degree in Computer Science,
+                combining strong software engineering fundamentals with a growing interest in system optimization and modernization.
               </p>
             </div>
 
@@ -54,7 +52,7 @@ const Hero = () => {
             <div className="animate-fade-in-up animate-delay-350">
               <div className="flex items-center justify-center lg:justify-start gap-2 text-muted-foreground">
                 <MapPin className="w-5 h-5 text-primary" />
-                <span className="text-lg">Currently in Hauppauge, New York, United States</span>
+                <span className="text-lg">Currently in Deerfield, Illinois, United States</span>
               </div>
             </div>
 

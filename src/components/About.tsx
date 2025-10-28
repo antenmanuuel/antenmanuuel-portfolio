@@ -1,30 +1,35 @@
 const About = () => {
   const highlights = [
     {
-      title: "Fresh Graduate Journey",
-      description: "Recently graduated from Stony Brook University with a Computer Science degree in May 2025. My academic journey provided me with strong foundations in software engineering, algorithms, and machine learning, preparing me for real-world challenges.",
-      icon: "🎓",
+      title: "Professional Journey",
+      description:
+        "Currently working as a Software Engineer I at Walgreens on the Pharmacy Technology team, primarily focused on maintaining and modernizing legacy systems that support critical pharmacy operations. This role has strengthened my expertise in large-scale software systems and collaborative enterprise development.",
+      icon: "💼",
       color: "from-blue-500/10 to-blue-600/10"
     },
     {
-      title: "Learning & Growth", 
-      description: "Passionate about continuous learning in full-stack development and machine learning research, particularly in natural language processing. I've worked on projects involving deep learning models and optimization techniques.",
+      title: "Continuous Learning",
+      description:
+        "Dedicated to expanding my skills in full-stack development, system optimization, and machine learning. I actively explore modern frameworks and AI-driven solutions, especially in natural language processing and deep learning research.",
       icon: "📚",
       color: "from-green-500/10 to-green-600/10"
     },
     {
-      title: "Hands-on Experience",
-      description: "Built practical projects like a BERT Attention Visualizer that helps researchers analyze transformer models. Through work experience and personal projects, I've gained skills in optimizing performance and building user-friendly interfaces.",
+      title: "Technical Projects",
+      description:
+        "Developed projects like a BERT Attention Visualizer to help researchers analyze transformer models. My hands-on experience spans building user-centric applications, optimizing backend processes, and improving system performance.",
       icon: "💻",
       color: "from-purple-500/10 to-purple-600/10"
     },
     {
-      title: "Ready to Contribute",
-      description: "Eager to start my professional journey and contribute to meaningful projects. I'm seeking entry-level opportunities where I can apply my skills, learn from experienced teams, and make a positive impact in the tech industry.",
+      title: "Career Growth",
+      description:
+        "As I continue my professional journey, I aim to contribute to impactful software initiatives in healthcare technology and beyond—combining technical precision with a drive for continuous innovation.",
       icon: "🚀",
       color: "from-orange-500/10 to-orange-600/10"
     }
   ];
+
 
   return (
     <section id="about" className="section-padding bg-gradient-to-b from-background to-muted/30">
@@ -56,7 +61,7 @@ const About = () => {
                     }}
                   />
                 </div>
-                
+
                 {/* Floating Stats */}
                 <div className="absolute -bottom-4 -right-4 grid grid-cols-2 gap-2">
                   <div className="bg-card/90 backdrop-blur-sm border border-border rounded-2xl p-3 text-center shadow-lg">
@@ -115,24 +120,24 @@ const About = () => {
             </h3>
             <p className="text-muted-foreground">Capturing moments from my academic and professional growth</p>
           </div>
-          
+
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { 
-                src: "/images/walgreens-placeholder.jpg", 
-                alt: "Professional Experience", 
+              {
+                src: "/images/walgreens-placeholder.jpg",
+                alt: "Professional Experience",
                 fallback: "https://images.unsplash.com/photo-1587019158091-1a103c5dd17f?q=80&w=400",
                 description: "Gaining real-world experience in software development"
               },
-              { 
-                src: "/images/travel.jpg", 
-                alt: "Exploring", 
+              {
+                src: "/images/travel.jpg",
+                alt: "Exploring",
                 fallback: "https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?q=80&w=400",
                 description: "Discovering new perspectives and cultures"
               },
-              { 
-                src: "/images/stony-brook-campus-aerial.jpg", 
-                alt: "Campus Life", 
+              {
+                src: "/images/stony-brook-campus-aerial.jpg",
+                alt: "Campus Life",
                 fallback: "https://live.staticflickr.com/65535/48016318812_2b5f2d9e22_b.jpg",
                 description: "Beautiful memories from my university years"
               }
@@ -169,7 +174,7 @@ const About = () => {
             </h3>
             <p className="text-muted-foreground">Building connections and learning through community</p>
           </div>
-          
+
           <div className="grid md:grid-cols-2 gap-6">
             <div className="group p-6 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all duration-500 hover-lift-gentle">
               <div className="flex items-start gap-4 mb-3">

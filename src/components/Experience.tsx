@@ -24,6 +24,17 @@ const Experience = () => {
 
   const workExperience = [
     {
+      title: "Software Engineer 1",
+      company: "Walgreens",
+      period: "August 2025 - Present",
+      logo: "/images/walgreens-logo.png", // Add logo path
+      logoFallback: "💊", // Fallback emoji if logo fails to load
+      achievements: [
+        "Enhanced legacy pharmacy applications, including internal reporting and order processing tools, to improve data accuracy and usability across 8,700+ Walgreens stores, by adding new fields, upgrading existing functionalities, and integrating changes involving Tuxedo and WSDL services.",
+        "Supported large-scale pharmacy operations, contributing to systems processing over 200M prescriptions annually, by maintaining and optimizing backend components within Intercom Plus (IC+) using Java, JSP, Spring Framework, and Oracle DB"
+      ]
+    },
+    {
       title: "Machine Learning Researcher",
       company: "Stony Brook University",
       period: "January 2025 - May 2025",
@@ -36,7 +47,7 @@ const Experience = () => {
       ]
     },
     {
-      title: "Software Engineer",
+      title: "Software Engineer Intern",
       company: "Walgreens",
       period: "June 2024 - August 2024",
       logo: "/images/walgreens-logo.png", // Add logo path
