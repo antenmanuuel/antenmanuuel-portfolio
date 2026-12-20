@@ -1,78 +1,61 @@
-const Experience = () => {
-  const education = [
-    {
-      degree: "Bachelor of Science in Computer Science",
-      institution: "Stony Brook University",
-      period: "Spring 2022 - May 2025",
-      specialization: "Artificial Intelligence and Data Science",
-      logo: "/images/stony-brook-logo.png", // Optional university logo
-      logoFallback: "🎓", // Fallback emoji if logo fails to load
-      coursework: [
-        "System Fundamentals I",
-        "System Fundamentals II", 
-        "Object-Oriented Programming",
-        "Data Structures and Algorithms",
-        "Machine Learning",
-        "Analysis of Algorithms",
-        "Software Engineering",
-        "Computer Networks",
-        "Scripting Languages",
-        "Intro to Data Science"
-      ],
-    }
-  ];
+import { education, experience } from "@/data/portfolio";
 
-  const workExperience = [
-    {
-      title: "Software Engineer 1",
-      company: "Walgreens",
-      period: "August 2025 - Present",
-      logo: "/images/walgreens-logo.png", // Add logo path
-      logoFallback: "💊", // Fallback emoji if logo fails to load
-      achievements: [
-        "Enhanced legacy pharmacy applications, including internal reporting and order processing tools, to improve data accuracy and usability across 8,700+ Walgreens stores, by adding new fields, upgrading existing functionalities, and integrating changes involving Tuxedo and WSDL services.",
-        "Supported large-scale pharmacy operations, contributing to systems processing over 200M prescriptions annually, by maintaining and optimizing backend components within Intercom Plus (IC+) using Java, JSP, Spring Framework, and Oracle DB"
-      ]
-    },
-    {
-      title: "Machine Learning Researcher",
-      company: "Stony Brook University",
-      period: "January 2025 - May 2025",
-      logo: "/images/stony-brook-logo.png", // Add logo path
-      logoFallback: "🎓", // Fallback emoji if logo fails to load
-      achievements: [
-        "Built a full-stack attention visualizer using React (Vite), D3.js, Tailwind CSS, and FastAPI, empowering 500+ researchers to interpret transformer behavior across BERT, RoBERTa, DistilBERT, and TinyBERT.",
-        "Implemented raw, rollout, and flow-based attention visualizations with token masking and word replacement analysis, reducing model debugging time by 40%.",
-        "Automated deployment workflows with GitHub Actions, achieving 99% uptime across Vercel (frontend) and Hugging Face Spaces (backend) and cutting release time to zero."
-      ]
-    },
-    {
-      title: "Software Engineer Intern",
-      company: "Walgreens",
-      period: "June 2024 - August 2024",
-      logo: "/images/walgreens-logo.png", // Add logo path
-      logoFallback: "💊", // Fallback emoji if logo fails to load
-      achievements: [
-        "Developed a reconciliation reporting tool using React.js, Tailwind CSS, and Spring Boot, replacing Tableau and cutting $30K in licensing costs while streamlining Pharma reporting.",
-        "Created a unified data view by consolidating IC+ and Promote Oracle databases, integrating 10M+ prescriptions and 200M+ drug transactions annually, enabling seamless access and improving reporting clarity.",
-        "Tested Spring Boot microservices, executing 10+ regression tests in Postman and verifying logs in Microsoft Azure, ensuring accurate data exchange for 200M+ prescriptions processed annually."
-      ]
-    },
-    {
-      title: "Information Technology Support Specialist",
-      company: "Stony Brook University",
-      period: "November 2022 - May 2024",
-      logo: "/images/stony-brook-logo.png", // Add logo path
-      logoFallback: "🖥️", // Fallback emoji if logo fails to load
-      achievements: [
-        "Managed 150+ computers, printers, and servers across 7 buildings, sustaining 99% system uptime",
-        "Resolved 20+ hardware/software issues for faculty, minimizing downtime and boosting productivity.",
-        "Installed 25+ computers, modernizing lab spaces and ensuring seamless departmental integration"
-      ]
-    }
-  ];
+const Experience = () => (
+  <section className="wrap grid gap-x-20 gap-y-16 py-16 md:py-24 lg:grid-cols-[7fr_4fr]">
+    <div id="experience">
+      <h2 className="heading reveal">Experience</h2>
+      <ol className="relative mt-10 space-y-14 pl-8 md:pl-12">
+        <li aria-hidden="true" className="absolute bottom-0 left-[7px] top-2 !mt-0 w-1 bg-coral" />
+        {experience.map((job) => (
+          <li key={`${job.title}-${job.period}`} className="relative">
+            <span
+              aria-hidden="true"
+              className="absolute -left-8 top-1.5 h-[18px] w-[18px] rounded-full border-4 border-coral bg-white md:-left-12"
+            />
+            <div className="reveal">
+              <p className="font-semibold text-primary">{job.period}</p>
+              <h3 className="mt-1 text-2xl font-bold leading-tight">{job.title}</h3>
+              <p className="mt-1 text-muted-foreground">
+                {job.company}, {job.location}
+              </p>
+              <ul className="mt-4 max-w-prose list-disc space-y-2.5 pl-5 leading-relaxed marker:text-coral">
+                {job.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
 
-  return { education, workExperience };
-};
+    <div id="education">
+      <div className="lg:sticky lg:top-32">
+        <h2 className="heading reveal">Education</h2>
+        <div className="mt-10 space-y-10">
+          {education.map((entry) => (
+            <div key={entry.school} className="reveal">
+              <p className="font-semibold text-primary">{entry.period}</p>
+              <h3 className="mt-1 text-2xl font-bold leading-tight">{entry.school}</h3>
+              <p className="mt-2">{entry.degree}</p>
+              <p className="font-semibold">GPA: {entry.gpa}</p>
+              <p className="text-muted-foreground">{entry.location}</p>
+              {entry.coursework && (
+                <>
+                  <p className="mt-5 font-bold">Coursework</p>
+                  <ul className="mt-2 space-y-1">
+                    {entry.coursework.map((course) => (
+                      <li key={course}>{course}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+);
 
 export default Experience;

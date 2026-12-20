@@ -1,105 +1,65 @@
-import { useState, useEffect } from 'react';
-import { FileText, Menu, X } from 'lucide-react';
+import { useEffect, useRef, useState } from "react";
+import { navItems, profile } from "@/data/portfolio";
 
 const Navigation = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const nav = useRef<HTMLElement>(null);
+  const [active, setActive] = useState("");
+  const [bar, setBar] = useState({ left: 0, width: 0 });
 
+  // The active section is the last one whose top has passed 40% of the screen.
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    const update = () => {
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const passed = navItems.filter(
+        ({ href }) => document.querySelector(href)!.getBoundingClientRect().top <= window.innerHeight * 0.4,
+      );
+      const current = (atEnd ? navItems : passed).slice(-1)[0]?.href ?? "";
+      setActive(current);
+      const link = nav.current?.querySelector<HTMLElement>(`a[href="${current}"]`);
+      if (link) setBar({ left: link.offsetLeft, width: link.offsetWidth });
     };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    update();
+    document.fonts.ready.then(update);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
-  const navItems = [
-    { label: 'About', href: '#about' },
-    { label: 'Education', href: '#education' },
-    { label: 'Experience', href: '#work-experience' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Contact', href: '#contact' },
-  ];
-
   return (
-    <>
-      <nav className={`fixed w-full z-50 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-background/90 backdrop-blur-md border-b border-border py-3' 
-          : 'bg-transparent py-6'
-      }`}>
-        <div className="max-w-7xl mx-auto flex justify-between items-center px-6">
-          <a
-            href="#"
-            className="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent hover:from-accent hover:to-primary transition-all duration-300"
-          >
-            Anten Manuuel
-          </a>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="text-sm text-muted-foreground hover:text-primary transition-colors duration-300 font-medium"
-              >
-                {item.label}
-              </a>
-            ))}
+    <header className="sticky top-0 z-20 bg-navy text-white">
+      <div className="wrap flex flex-wrap items-center justify-between gap-x-8 py-2 md:min-h-[4.5rem] md:py-4">
+        <a href="#top" className="py-2 text-lg font-bold">
+          {profile.name}
+        </a>
+        <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="light-link md:order-last">
+          Resume
+        </a>
+        <nav
+          ref={nav}
+          aria-label="Main"
+          className="relative flex w-full gap-x-3 text-[15px] max-md:justify-between md:ml-auto md:w-auto md:gap-x-8 md:text-base"
+        >
+          {navItems.map((item) => (
             <a
-              href="https://drive.google.com/file/d/1hPCqksK4iDhtRClZhwxcocL1b6yCmLsv/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-xl hover:shadow-lg transition-all duration-300 hover-lift-gentle font-semibold"
+              key={item.href}
+              href={item.href}
+              aria-current={active === item.href ? "true" : undefined}
+              className="py-2 transition-colors hover:text-coral"
             >
-              <FileText className="w-4 h-4" />
-              Resume
+              {item.label}
             </a>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="md:hidden">
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 text-muted-foreground hover:text-primary transition-colors rounded-xl"
-            >
-              {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden bg-background/95 backdrop-blur-md border-t border-border">
-            <div className="px-6 py-4 space-y-4">
-              {navItems.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="block text-sm text-muted-foreground hover:text-primary transition-colors py-2 font-medium"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
-              ))}
-              <a
-                href="https://drive.google.com/file/d/1hPCqksK4iDhtRClZhwxcocL1b6yCmLsv/view?usp=sharing"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-xl hover:shadow-lg transition-all duration-300 font-semibold"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                <FileText className="w-4 h-4" />
-                Resume
-              </a>
-            </div>
-          </div>
-        )}
-      </nav>
-    </>
+          ))}
+          <span
+            aria-hidden="true"
+            className="absolute bottom-0.5 left-0 h-[3px] origin-left bg-coral transition-[transform,width,opacity] duration-300"
+            style={{ width: bar.width, transform: `translateX(${bar.left}px)`, opacity: active ? 1 : 0 }}
+          />
+        </nav>
+      </div>
+    </header>
   );
 };
 
