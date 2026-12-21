@@ -81,6 +81,9 @@ export interface Project {
   description: string;
   stack: string[];
   link: string;
+  preview?: string;
+  /** Video that opens from the preview. */
+  demo?: string;
 }
 
 export const projects: Project[] = [
@@ -90,13 +93,8 @@ export const projects: Project[] = [
       "A full-stack platform for a flooring sales and installation business. Clients request quotes and track installs and invoices; the owner runs quoting, scheduling and billing. A retrieval-based assistant answers customer questions, and 280+ automated tests cover its four services.",
     stack: ["React", "Java", "Spring Boot", "MySQL", "Python", "FastAPI", "LangChain", "ChromaDB", "Claude API", "Docker"],
     link: "https://github.com/antenmanuuel/ai-flooring-business-platform",
-  },
-  {
-    title: "ParkWise",
-    description:
-      "Campus parking with reservations, navigation and payments. Dijkstra's algorithm on a Haversine-weighted graph finds the shortest path across 30+ modeled zones, and 16 Jest and Cypress suites cover booking and concurrent reservations.",
-    stack: ["React", "Express.js", "MongoDB", "Mapbox", "Stripe"],
-    link: "https://github.com/antenmanuuel/p4sbu-sbu11",
+    preview: "/images/ai-flooring-demo.jpg",
+    demo: "/videos/ai-flooring-demo.mp4",
   },
   {
     title: "BERT Attention Visualizer",
@@ -104,18 +102,14 @@ export const projects: Project[] = [
       "A research tool for seeing what transformer models pay attention to. Compares raw, rollout and flow-based attention, with token masking and word replacement.",
     stack: ["React", "D3.js", "FastAPI", "PyTorch", "Hugging Face"],
     link: "https://github.com/Team-Lasso/bert-attention-visualizer",
+    preview: "/images/bert-attention-visualizer.jpg",
   },
   {
-    title: "Medical360",
-    description: "Hospital management with real-time resource tracking and staff coordination over Socket.IO.",
-    stack: ["React", "Express.js", "MongoDB", "Socket.IO"],
-    link: "https://github.com/antenmanuuel/Medical360",
-  },
-  {
-    title: "Dev Collab Net",
-    description: "A question-and-answer community for developers, with reputation scores and user profiles.",
-    stack: ["React", "Express.js", "MongoDB", "Tailwind CSS"],
-    link: "https://github.com/antenmanuuel/DevCollabNet",
+    title: "ParkWise",
+    description:
+      "Campus parking with reservations, navigation and payments. Dijkstra's algorithm on a Haversine-weighted graph finds the shortest path across 30+ modeled zones, and 16 Jest and Cypress suites cover booking and concurrent reservations.",
+    stack: ["React", "Express.js", "MongoDB", "Mapbox", "Stripe"],
+    link: "https://github.com/antenmanuuel/p4sbu-sbu11",
   },
 ];
 

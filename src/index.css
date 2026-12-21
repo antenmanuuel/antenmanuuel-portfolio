@@ -91,7 +91,7 @@
   }
 
   .tile:hover,
-  .tile:focus-visible {
+  .tile:has(:focus-visible) {
     @apply -translate-y-1.5 bg-coral text-navy;
   }
 

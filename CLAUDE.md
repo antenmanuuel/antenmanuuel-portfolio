@@ -25,7 +25,7 @@ Single-page personal portfolio: Vite, React 18, TypeScript (non-strict), Tailwin
 **All content lives in `src/data/portfolio.ts`** (profile links, nav items, projects, experience, education, skills). Components in `src/components/` only handle layout, except for the prose in `Hero.tsx`, `About.tsx` and `Contact.tsx`.
 
 - `navItems` hrefs must match the section `id`s in the components.
-- Each project tile is one link to its GitHub repo. There are no live demo links.
+- Each project tile links to its GitHub repo. Each fills a row; one without a preview is only as tall as its text. A `preview` image (in `public/images/`) shows beside the text; if there is also a `demo` video (in `public/videos/`), the preview opens it in a dialog (`DemoVideo.tsx`). There are no live demo links.
 - The resume is served from `public/Anten_Manuuel_Resume.pdf`. When it is replaced, update `portfolio.ts` to match.
 - Images live in `public/images/` and are referenced as `/images/...`.
 
@@ -36,6 +36,6 @@ Single-page personal portfolio: Vite, React 18, TypeScript (non-strict), Tailwin
 - Shared classes `wrap` (page width), `heading` and `link` are defined in `src/index.css`. The font is loaded in `index.html`.
 - Keep the page personal (portrait, story, photos, clubs) and colorful. Motion stays quiet: the portrait entrance, the active-section underline in `Navigation.tsx`, soft fade-ins and hover effects. The owner rejected an interactive graph and an animated demo. Avoid glows, emoji icons and rounded card grids.
 - `.reveal` (scroll-in), `.rise` (page load) and `.tile` (project hover) are in `src/index.css`. All motion must respect `prefers-reduced-motion`.
-- Every project uses the same tile format, with no screenshots, embedded demos or featured project, by the owner's choice.
+- Projects use the same tile format, by the owner's choice. The owner asked for the preview images on AI Flooring Platform and BERT Attention Visualizer, and the demo video on AI Flooring Platform.
 - The owner is seeking summer 2027 internships and co-ops in the US, not full-time roles.
 - `src/components/ui/` is generated shadcn/ui code that the page sections don't use. `@/` aliases `src/`.
