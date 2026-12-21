@@ -26,6 +26,8 @@ export default {
         foreground: "hsl(var(--foreground))",
         navy: "hsl(var(--navy))",
         coral: "hsl(var(--coral))",
+        clay: "hsl(var(--clay))",
+        parchment: "hsl(var(--parchment))",
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
@@ -57,6 +59,7 @@ export default {
       },
       fontFamily: {
         sans: ["Schibsted Grotesk", "system-ui", "sans-serif"],
+        serif: ["Playfair Display", "Georgia", "serif"],
       },
       keyframes: {
         "fade-in": {

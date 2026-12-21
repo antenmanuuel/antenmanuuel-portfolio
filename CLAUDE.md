@@ -33,9 +33,11 @@ Single-page personal portfolio: Vite, React 18, TypeScript (non-strict), Tailwin
 
 - The site is light only (`forcedTheme="light"` in `App.tsx`). `ThemeToggle.tsx` and `src/App.css` are unused.
 - Colors are HSL CSS variables in `src/index.css`, mapped to Tailwind names in `tailwind.config.ts`. Use tokens such as `text-primary` and `bg-navy`.
-- Shared classes `wrap` (page width), `heading` and `link` are defined in `src/index.css`. The font is loaded in `index.html`.
-- Keep the page personal (portrait, story, photos, clubs) and colorful. Motion stays quiet: the portrait entrance, the active-section underline in `Navigation.tsx`, soft fade-ins and hover effects. The owner rejected an interactive graph and an animated demo. Avoid glows, emoji icons and rounded card grids.
-- `.reveal` (scroll-in), `.rise` (page load) and `.tile` (project hover) are in `src/index.css`. All motion must respect `prefers-reduced-motion`.
+- The look is editorial, inspired by rithika-sr.github.io: cream and parchment backgrounds, Playfair Display (`font-serif`) headings with an italic accent word, Schibsted Grotesk body text, a floating pill nav, and pill chips. Navy, blue and coral come from the portrait; `clay` is a deeper coral for accent text on cream. Fonts load in `index.html`.
+- `.backdrop` on the page wrapper tiles `public/images/chicago-doodles.svg`, faint Chicago line drawings (the L, Navy Pier wheel, Cloud Gate, Willis Tower, the Water Tower, flag stars). It shows through cream sections only, so don't give those sections a solid background. It is static.
+- Every section opens with `SectionTitle` (eyebrow label, title, italic accent). Shared classes in `src/index.css`: `wrap`, `eyebrow`, `heading`, `accent`, `link`, `button` (with `button-solid` or `button-outline`), `chip` and `card`.
+- Keep the page personal (portrait, story, photos, clubs) and colorful. Motion stays quiet: the portrait entrance, the active-section underline in `Navigation.tsx`, soft fade-ins and hover effects. The hero's skills strip is deliberately static, not a moving ticker. The owner rejected an interactive graph and an animated demo. Avoid glows, emoji icons and rounded card grids.
+- `.reveal` (scroll-in), `.rise` (page load), `.tile` (project hover), `.entry` (experience hover) and `.note` (the tilted, pinned skill notes on the `.board`) are in `src/index.css`. All motion must respect `prefers-reduced-motion`.
 - Projects use the same tile format, by the owner's choice. The owner asked for the preview images on AI Flooring Platform and BERT Attention Visualizer, and the demo video on AI Flooring Platform.
 - The owner is seeking summer 2027 internships and co-ops in the US, not full-time roles.
 - `src/components/ui/` is generated shadcn/ui code that the page sections don't use. `@/` aliases `src/`.

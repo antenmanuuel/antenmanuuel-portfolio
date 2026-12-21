@@ -25,10 +25,10 @@ const DemoVideo = ({ title, video, preview }: DemoVideoProps) => {
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`Watch the ${title} demo`}
-        className="photo relative z-10 block w-full self-center overflow-hidden border border-border"
+        className="photo relative z-10 block w-full self-center overflow-hidden rounded-2xl border border-border"
       >
         <img src={preview} alt="" width={1280} height={720} loading="lazy" className="block aspect-video w-full object-cover" />
-        <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 whitespace-nowrap items-center gap-2 bg-navy px-4 py-3 font-semibold text-white">
+        <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 whitespace-nowrap items-center gap-2 rounded-full bg-navy px-5 py-3 font-semibold text-white">
           <Play aria-hidden="true" className="h-4 w-4 fill-current" />
           Watch demo
         </span>

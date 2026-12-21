@@ -1,60 +1,40 @@
-import { education, experience } from "@/data/portfolio";
+import SectionTitle from "@/components/SectionTitle";
+import { experience } from "@/data/portfolio";
 
 const Experience = () => (
-  <section className="wrap grid gap-x-20 gap-y-16 py-16 md:py-24 lg:grid-cols-[7fr_4fr]">
-    <div id="experience">
-      <h2 className="heading reveal">Experience</h2>
-      <ol className="relative mt-10 space-y-14 pl-8 md:pl-12">
-        <li aria-hidden="true" className="absolute bottom-0 left-[7px] top-2 !mt-0 w-1 bg-coral" />
-        {experience.map((job) => (
-          <li key={`${job.title}-${job.period}`} className="relative">
+  <section id="experience" className="wrap py-20 md:py-28">
+    <SectionTitle eyebrow="Career" title="Where I've" accent="worked" />
+    <ol className="relative mt-12 space-y-6 pl-8 md:pl-12">
+      <li aria-hidden="true" className="absolute bottom-6 left-[7px] top-6 w-0.5 bg-gradient-to-b from-clay via-coral to-clay/10 md:left-[11px]" />
+      {experience.map((job) => (
+        <li key={`${job.title}-${job.period}`} className="reveal">
+          <article className="entry card relative grid gap-x-12 gap-y-5 p-6 md:grid-cols-[13rem_1fr] md:p-9">
             <span
               aria-hidden="true"
-              className="absolute -left-8 top-1.5 h-[18px] w-[18px] rounded-full border-4 border-coral bg-white md:-left-12"
+              className="entry-dot absolute -left-[32px] top-9 h-4 w-4 rounded-full border-[3px] border-clay bg-background transition-colors md:-left-[44px] md:top-11"
             />
-            <div className="reveal">
-              <p className="font-semibold text-primary">{job.period}</p>
-              <h3 className="mt-1 text-2xl font-bold leading-tight">{job.title}</h3>
-              <p className="mt-1 text-muted-foreground">
-                {job.company}, {job.location}
-              </p>
-              <ul className="mt-4 max-w-prose list-disc space-y-2.5 pl-5 leading-relaxed marker:text-coral">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.08em] text-clay">{job.period}</p>
+              <p className="mt-2 text-sm font-bold uppercase tracking-[0.12em] text-navy">{job.company}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{job.location}</p>
+            </div>
+            <div>
+              <h3 className="font-serif text-2xl font-bold leading-tight md:text-[1.65rem]">{job.title}</h3>
+              <ul className="mt-4 max-w-prose space-y-2.5 leading-relaxed text-muted-foreground">
                 {job.points.map((point) => (
-                  <li key={point}>{point}</li>
+                  <li key={point} className="relative pl-5">
+                    <span aria-hidden="true" className="absolute left-0 top-[0.05rem] text-clay">
+                      ▸
+                    </span>
+                    {point}
+                  </li>
                 ))}
               </ul>
             </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-
-    <div id="education">
-      <div className="lg:sticky lg:top-32">
-        <h2 className="heading reveal">Education</h2>
-        <div className="mt-10 space-y-10">
-          {education.map((entry) => (
-            <div key={entry.school} className="reveal">
-              <p className="font-semibold text-primary">{entry.period}</p>
-              <h3 className="mt-1 text-2xl font-bold leading-tight">{entry.school}</h3>
-              <p className="mt-2">{entry.degree}</p>
-              <p className="font-semibold">GPA: {entry.gpa}</p>
-              <p className="text-muted-foreground">{entry.location}</p>
-              {entry.coursework && (
-                <>
-                  <p className="mt-5 font-bold">Coursework</p>
-                  <ul className="mt-2 space-y-1">
-                    {entry.coursework.map((course) => (
-                      <li key={course}>{course}</li>
-                    ))}
-                  </ul>
-                </>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+          </article>
+        </li>
+      ))}
+    </ol>
   </section>
 );
 

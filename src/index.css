@@ -2,39 +2,46 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Navy and blue come from the suit and tie in the portrait. */
+/*
+ * Cream and parchment paper, with navy, blue and coral from the suit and tie in the portrait.
+ * Clay is a deeper coral that is dark enough for text on cream.
+ */
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 228 45% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 228 45% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 228 45% 11%;
+    --background: 36 75% 96%;
+    --parchment: 35 50% 90%;
+    --foreground: 228 45% 13%;
+    --card: 36 80% 98%;
+    --card-foreground: 228 45% 13%;
+    --popover: 36 80% 98%;
+    --popover-foreground: 228 45% 13%;
     --primary: 224 72% 45%;
     --primary-foreground: 0 0% 100%;
     --navy: 229 48% 20%;
     --coral: 14 100% 68%;
-    --secondary: 228 20% 95%;
-    --secondary-foreground: 228 45% 11%;
-    --muted: 228 20% 95%;
-    --muted-foreground: 228 12% 38%;
-    --accent: 228 20% 95%;
-    --accent-foreground: 228 45% 11%;
+    --clay: 14 68% 45%;
+    --secondary: 35 50% 90%;
+    --secondary-foreground: 228 45% 13%;
+    --muted: 35 50% 90%;
+    --muted-foreground: 228 14% 36%;
+    --accent: 35 50% 90%;
+    --accent-foreground: 228 45% 13%;
     --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
-    --border: 228 14% 85%;
-    --input: 228 14% 85%;
+    --border: 32 38% 80%;
+    --input: 32 38% 80%;
     --ring: 224 72% 45%;
     --radius: 0.25rem;
   }
 
   html {
-    scroll-padding-top: 8rem;
+    scroll-padding-top: 6rem;
   }
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    /* Playfair's old-style figures make "01" read as "o1", in the email address too. */
+    font-variant-numeric: lining-nums;
   }
 
   :focus-visible {
@@ -50,40 +57,58 @@
 }
 
 @layer components {
+  /* Faint Chicago line drawings tiled behind the page. Navy and parchment sections cover them. */
+  .backdrop {
+    background-image: url("/images/chicago-doodles.svg");
+    background-size: 760px 800px;
+    background-repeat: repeat;
+  }
+
   .wrap {
-    @apply mx-auto w-full max-w-[78.5rem] px-5;
+    @apply mx-auto w-full max-w-[78.5rem] px-5 md:px-8;
+  }
+
+  /* Small letter-spaced label above each section title. */
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.3em] text-clay;
   }
 
   .heading {
-    @apply text-4xl font-bold leading-[1.05] tracking-tight md:text-5xl;
+    @apply font-serif text-[clamp(2.5rem,6vw,4.25rem)] font-black leading-none tracking-[-0.02em];
+  }
+
+  /* The emphasised word in a heading. */
+  .accent {
+    @apply font-serif italic text-clay;
   }
 
   .link {
     @apply text-primary underline decoration-1 underline-offset-4 hover:decoration-2;
   }
 
-  .light-link {
-    @apply py-2 font-semibold underline decoration-1 underline-offset-4 hover:decoration-2;
-  }
-
   .button {
-    @apply inline-block px-6 py-3.5 font-semibold transition-transform duration-200 hover:-translate-y-1;
+    @apply inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-xs font-bold uppercase tracking-[0.14em] transition-[transform,background-color,color] duration-200 hover:-translate-y-0.5;
   }
 
-  .portrait {
-    --edge: 0.75rem;
-    box-shadow: var(--edge) var(--edge) 0 hsl(var(--coral));
+  .button-solid {
+    @apply bg-navy text-white hover:bg-primary;
   }
 
-  @screen lg {
-    .portrait {
-      --edge: 1.25rem;
-    }
+  .button-outline {
+    @apply border border-foreground/25 text-foreground hover:border-foreground hover:bg-card;
+  }
+
+  .chip {
+    @apply rounded-full border border-clay/20 bg-clay/[0.06] px-3 py-1 text-xs font-medium text-foreground/80;
+  }
+
+  .card {
+    @apply rounded-3xl border border-border bg-card shadow-[0_8px_32px_hsl(var(--navy)/0.07)];
   }
 
   .tile,
-  .skill {
-    transition: transform 0.25s ease-out, background-color 0.25s, color 0.25s;
+  .entry {
+    transition: transform 0.3s ease-out, box-shadow 0.3s, border-color 0.3s;
   }
 
   .tile-arrow {
@@ -92,15 +117,63 @@
 
   .tile:hover,
   .tile:has(:focus-visible) {
-    @apply -translate-y-1.5 bg-coral text-navy;
+    @apply -translate-y-1.5 border-clay/50 shadow-[0_18px_48px_hsl(var(--navy)/0.14)];
   }
 
   .tile:hover .tile-arrow {
     transform: translate(0.3rem, -0.3rem);
   }
 
-  .skill:hover {
-    @apply -translate-y-0.5 bg-coral text-navy;
+  .entry:hover {
+    @apply border-clay/40 shadow-[0_18px_48px_hsl(var(--navy)/0.12)];
+  }
+
+  .entry:hover .entry-dot {
+    @apply bg-clay;
+  }
+
+  /* Skills are pinned to the board as slightly tilted paper notes. */
+  .note {
+    transition: transform 0.35s ease-out, box-shadow 0.35s;
+    box-shadow:
+      0 1px 2px hsl(var(--navy) / 0.08),
+      0 10px 24px hsl(var(--navy) / 0.12);
+  }
+
+  .board > :nth-child(odd) .note {
+    @apply bg-card;
+  }
+
+  .board > :nth-child(even) .note {
+    @apply bg-parchment;
+  }
+
+  .board > :nth-child(4n + 1) .note {
+    transform: rotate(-2deg);
+  }
+
+  .board > :nth-child(4n + 2) .note {
+    transform: rotate(1.5deg);
+  }
+
+  .board > :nth-child(4n + 3) .note {
+    transform: rotate(-1deg);
+  }
+
+  .board > :nth-child(4n + 4) .note {
+    transform: rotate(2deg);
+  }
+
+  .board .note:hover {
+    transform: rotate(0deg) translateY(-0.5rem);
+    box-shadow:
+      0 4px 6px hsl(var(--navy) / 0.1),
+      0 24px 48px hsl(var(--navy) / 0.18);
+  }
+
+  .pin {
+    background: radial-gradient(circle at 32% 30%, hsl(14 100% 82%) 0%, hsl(var(--coral)) 35%, hsl(var(--clay)) 100%);
+    box-shadow: 0 3px 6px hsl(var(--navy) / 0.35);
   }
 
   .photo img {
@@ -119,19 +192,7 @@
   }
 }
 
-@keyframes edge {
-  from {
-    box-shadow: 0 0 0 hsl(var(--coral));
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .portrait {
-    animation:
-      rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards,
-      edge 0.5s 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-  }
-
   .rise {
     animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   }

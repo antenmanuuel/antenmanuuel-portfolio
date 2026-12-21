@@ -6,13 +6,9 @@ export const profile = {
   phone: "+1 (631) 202-7772",
   phoneHref: "tel:+16312027772",
   location: "Wheeling, Illinois",
-  headline: "Software Engineer | Ex-Walgreens",
-  focus: [
-    "Backend & Full-Stack Development",
-    "AI/ML, RAG & LLM Applications",
-    "Java, Spring Boot, Python, React & SQL",
-  ],
+  roles: ["Software Engineer", "Backend", "Full-Stack", "AI/ML"],
   seeking: "Seeking Summer 2027 Internships & Co-ops",
+  strip: ["Java & Spring Boot", "React & TypeScript", "Python & FastAPI", "Oracle SQL", "RAG & LLM Apps", "Docker & CI/CD"],
   github: "https://github.com/antenmanuuel",
   linkedin: "https://www.linkedin.com/in/anten-manuuel/",
   resume: "/Anten_Manuuel_Resume.pdf",
@@ -22,8 +18,16 @@ export const navItems = [
   { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
+  { label: "Education", href: "#education" },
   { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
+];
+
+/** Stat chips in the hero. Each figure comes from the resume. */
+export const highlights = [
+  { value: "Ex-Walgreens", label: "Software Engineer I" },
+  { value: "4.0", label: "GPA · Illinois Tech" },
+  { value: "20,000+", label: "pharmacy operators supported" },
 ];
 
 export const photos = [

@@ -4,7 +4,7 @@ import { navItems, profile } from "@/data/portfolio";
 const Navigation = () => {
   const nav = useRef<HTMLElement>(null);
   const [active, setActive] = useState("");
-  const [bar, setBar] = useState({ left: 0, width: 0 });
+  const [bar, setBar] = useState({ left: 0, top: 0, width: 0 });
 
   // The active section is the last one whose top has passed 40% of the screen.
   useEffect(() => {
@@ -16,7 +16,8 @@ const Navigation = () => {
       const current = (atEnd ? navItems : passed).slice(-1)[0]?.href ?? "";
       setActive(current);
       const link = nav.current?.querySelector<HTMLElement>(`a[href="${current}"]`);
-      if (link) setBar({ left: link.offsetLeft, width: link.offsetWidth });
+      // On small screens the links wrap onto two rows, so the underline follows the row too.
+      if (link) setBar({ left: link.offsetLeft, top: link.offsetTop + link.offsetHeight - 12, width: link.offsetWidth });
     };
     update();
     document.fonts.ready.then(update);
@@ -29,35 +30,48 @@ const Navigation = () => {
   }, []);
 
   return (
-    <header className="sticky top-0 z-20 bg-navy text-white">
-      <div className="wrap flex flex-wrap items-center justify-between gap-x-8 py-2 md:min-h-[4.5rem] md:py-4">
-        <a href="#top" className="py-2 text-lg font-bold">
-          {profile.name}
-        </a>
-        <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="light-link md:order-last">
-          Resume
+    <header className="sticky top-3 z-20 px-3 md:top-4">
+      {/*
+        A floating pill: monogram, section links, then the resume.
+        On small screens the monogram and resume share the top row and the links sit below.
+      */}
+      <div className="mx-auto flex max-w-full flex-wrap items-stretch justify-between rounded-3xl border border-clay/25 bg-background/90 shadow-[0_6px_32px_hsl(var(--navy)/0.14)] backdrop-blur md:w-fit md:flex-nowrap md:rounded-full">
+        <a
+          href="#top"
+          aria-label={`${profile.name}, back to top`}
+          className="flex items-center px-5 py-2 font-serif text-lg font-black italic md:border-r md:border-clay/20 md:px-6 md:py-0"
+        >
+          AM
         </a>
         <nav
           ref={nav}
           aria-label="Main"
-          className="relative flex w-full gap-x-3 text-[15px] max-md:justify-between md:ml-auto md:w-auto md:gap-x-8 md:text-base"
+          className="relative order-last flex w-full flex-wrap items-center justify-center gap-x-5 border-t border-clay/20 px-4 text-[11px] font-semibold uppercase tracking-[0.1em] md:order-none md:w-auto md:flex-nowrap md:gap-x-7 md:border-t-0 md:px-6 md:text-xs md:tracking-[0.12em]"
         >
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
               aria-current={active === item.href ? "true" : undefined}
-              className="py-2 transition-colors hover:text-coral"
+              className="whitespace-nowrap py-3 transition-colors hover:text-clay md:py-4 aria-[current]:text-clay"
             >
               {item.label}
             </a>
           ))}
           <span
             aria-hidden="true"
-            className="absolute bottom-0.5 left-0 h-[3px] origin-left bg-coral transition-[transform,width,opacity] duration-300"
-            style={{ width: bar.width, transform: `translateX(${bar.left}px)`, opacity: active ? 1 : 0 }}
+            className="absolute left-0 top-0 h-0.5 origin-left bg-clay transition-[transform,width,opacity] duration-300"
+            style={{ width: bar.width, transform: `translate(${bar.left}px, ${bar.top}px)`, opacity: active ? 1 : 0 }}
           />
         </nav>
+        <a
+          href={profile.resume}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="m-1.5 flex items-center whitespace-nowrap rounded-full bg-navy px-4 text-[11px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-primary md:px-5 md:text-xs"
+        >
+          Resume
+        </a>
       </div>
     </header>
   );
