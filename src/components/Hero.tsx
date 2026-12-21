@@ -7,11 +7,10 @@ const Hero = () => (
     <div className="wrap grid items-center gap-x-16 gap-y-12 pb-16 pt-12 md:grid-cols-[1fr_auto] md:pb-24 md:pt-20">
       <div>
         <p className="rise text-sm font-medium tracking-[0.12em] text-clay">
-          <span aria-hidden="true" className="mr-3 inline-block h-1.5 w-1.5 rounded-full bg-clay align-middle" />
           {profile.roles.join("  ·  ")}
         </p>
         <h1 className="rise mt-6 font-serif leading-[0.9] [animation-delay:80ms]">
-          <span className="block text-[clamp(3.5rem,11vw,8rem)] font-black uppercase tracking-[-0.02em] text-navy">
+          <span className="block text-[clamp(3.5rem,11vw,8rem)] font-black uppercase tracking-[-0.02em] text-ink">
             {first}
           </span>
           <span className="mt-2 block text-[clamp(2.25rem,6vw,4.25rem)] font-bold italic tracking-wide text-clay">
@@ -31,12 +30,15 @@ const Hero = () => (
               key={item.label}
               className="flex items-baseline gap-2 rounded-full border border-clay/25 bg-card px-4 py-2 text-sm"
             >
-              <strong className="font-serif text-base font-black text-navy">{item.value}</strong>
+              <strong className="font-serif text-base font-black text-ink">{item.value}</strong>
               <span className="text-muted-foreground">{item.label}</span>
             </li>
           ))}
         </ul>
-        <p className="rise mt-8 font-serif text-lg italic text-navy [animation-delay:320ms]">{profile.seeking}</p>
+        <p className="rise mt-8 font-serif text-lg italic text-ink [animation-delay:320ms]">{profile.seeking}</p>
+        <p className="rise mt-1 text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground [animation-delay:320ms]">
+          {profile.relocation}
+        </p>
         <div className="rise mt-6 flex flex-wrap items-center gap-3 [animation-delay:400ms]">
           <a href={`mailto:${profile.email}`} className="button button-solid">
             Email me
@@ -64,7 +66,7 @@ const Hero = () => (
           alt="Anten Manuuel"
           width={400}
           height={480}
-          className="relative h-60 w-52 rounded-[1.75rem] object-cover object-[50%_35%] shadow-[0_24px_60px_hsl(var(--navy)/0.3)] md:h-80 md:w-64 lg:h-[30rem] lg:w-[25rem]"
+          className="relative h-60 w-52 rounded-[1.75rem] object-cover object-[50%_35%] shadow-[0_24px_60px_hsl(var(--shadow)/0.3)] md:h-80 md:w-64 lg:h-[30rem] lg:w-[25rem]"
         />
       </div>
     </div>

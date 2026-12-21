@@ -32,6 +32,41 @@
     --input: 32 38% 80%;
     --ring: 224 72% 45%;
     --radius: 0.25rem;
+    --ink: 229 48% 20%;
+    --shadow: 229 48% 20%;
+    /* The CTA Blue Line, for the experience route map. */
+    --cta: 197 100% 44%;
+    /* Lake Michigan in the 3D footer. */
+    --lake: 199 68% 66%;
+  }
+
+  /* Night: deep navy paper, cream ink, and brighter coral and blue so accents stay legible. */
+  .dark {
+    color-scheme: dark;
+    --background: 228 32% 8%;
+    --parchment: 228 28% 11%;
+    --foreground: 36 45% 92%;
+    --card: 228 24% 14%;
+    --card-foreground: 36 45% 92%;
+    --popover: 228 24% 14%;
+    --popover-foreground: 36 45% 92%;
+    --primary: 222 85% 70%;
+    --primary-foreground: 228 45% 10%;
+    --navy: 229 42% 17%;
+    --clay: 14 90% 66%;
+    --secondary: 228 24% 16%;
+    --secondary-foreground: 36 45% 92%;
+    --muted: 228 24% 16%;
+    --muted-foreground: 228 14% 72%;
+    --accent: 228 24% 16%;
+    --accent-foreground: 36 45% 92%;
+    --border: 228 20% 25%;
+    --input: 228 20% 25%;
+    --ring: 222 85% 70%;
+    --ink: 36 50% 94%;
+    --shadow: 0 0% 0%;
+    --cta: 197 100% 50%;
+    --lake: 199 70% 74%;
   }
 
   html {
@@ -57,13 +92,6 @@
 }
 
 @layer components {
-  /* Faint Chicago line drawings tiled behind the page. Navy and parchment sections cover them. */
-  .backdrop {
-    background-image: url("/images/chicago-doodles.svg");
-    background-size: 760px 800px;
-    background-repeat: repeat;
-  }
-
   .wrap {
     @apply mx-auto w-full max-w-[78.5rem] px-5 md:px-8;
   }
@@ -91,7 +119,7 @@
   }
 
   .button-solid {
-    @apply bg-navy text-white hover:bg-primary;
+    @apply bg-navy text-white hover:bg-primary dark:bg-coral dark:text-navy dark:hover:bg-ink;
   }
 
   .button-outline {
@@ -103,7 +131,7 @@
   }
 
   .card {
-    @apply rounded-3xl border border-border bg-card shadow-[0_8px_32px_hsl(var(--navy)/0.07)];
+    @apply rounded-3xl border border-border bg-card shadow-[0_8px_32px_hsl(var(--shadow)/0.07)];
   }
 
   .tile,
@@ -117,7 +145,7 @@
 
   .tile:hover,
   .tile:has(:focus-visible) {
-    @apply -translate-y-1.5 border-clay/50 shadow-[0_18px_48px_hsl(var(--navy)/0.14)];
+    @apply -translate-y-1.5 border-clay/50 shadow-[0_18px_48px_hsl(var(--shadow)/0.14)];
   }
 
   .tile:hover .tile-arrow {
@@ -125,19 +153,19 @@
   }
 
   .entry:hover {
-    @apply border-clay/40 shadow-[0_18px_48px_hsl(var(--navy)/0.12)];
+    @apply border-clay/40 shadow-[0_18px_48px_hsl(var(--shadow)/0.12)];
   }
 
   .entry:hover .entry-dot {
-    @apply bg-clay;
+    @apply bg-cta;
   }
 
   /* Skills are pinned to the board as slightly tilted paper notes. */
   .note {
     transition: transform 0.35s ease-out, box-shadow 0.35s;
     box-shadow:
-      0 1px 2px hsl(var(--navy) / 0.08),
-      0 10px 24px hsl(var(--navy) / 0.12);
+      0 1px 2px hsl(var(--shadow) / 0.08),
+      0 10px 24px hsl(var(--shadow) / 0.12);
   }
 
   .board > :nth-child(odd) .note {
@@ -167,13 +195,13 @@
   .board .note:hover {
     transform: rotate(0deg) translateY(-0.5rem);
     box-shadow:
-      0 4px 6px hsl(var(--navy) / 0.1),
-      0 24px 48px hsl(var(--navy) / 0.18);
+      0 4px 6px hsl(var(--shadow) / 0.1),
+      0 24px 48px hsl(var(--shadow) / 0.18);
   }
 
   .pin {
     background: radial-gradient(circle at 32% 30%, hsl(14 100% 82%) 0%, hsl(var(--coral)) 35%, hsl(var(--clay)) 100%);
-    box-shadow: 0 3px 6px hsl(var(--navy) / 0.35);
+    box-shadow: 0 3px 6px hsl(var(--shadow) / 0.35);
   }
 
   .photo img {

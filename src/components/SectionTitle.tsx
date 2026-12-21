@@ -9,7 +9,10 @@ interface SectionTitleProps {
 
 const SectionTitle = ({ eyebrow, title, accent, intro, light }: SectionTitleProps) => (
   <div className="reveal">
-    <p className={`eyebrow ${light ? "text-coral" : ""}`}>{eyebrow}</p>
+    <p className={`eyebrow flex items-center gap-3 ${light ? "text-coral" : ""}`}>
+      <span aria-hidden="true" className="h-px w-7 bg-current" />
+      {eyebrow}
+    </p>
     <h2 className="heading mt-3">
       {title} <em className={`accent ${light ? "text-coral" : ""}`}>{accent}</em>
     </h2>

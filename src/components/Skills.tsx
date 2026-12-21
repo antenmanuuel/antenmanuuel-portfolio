@@ -15,7 +15,7 @@ const Skills = () => (
         <li key={group.category} className="reveal">
           <div className="note relative h-full px-6 pb-7 pt-8">
             <span aria-hidden="true" className="pin absolute -top-3 left-1/2 h-6 w-6 -translate-x-1/2 rounded-full" />
-            <h3 className="border-b-2 border-dashed border-navy/20 pb-3 text-lg font-bold leading-tight">
+            <h3 className="border-b-2 border-dashed border-ink/20 pb-3 text-lg font-bold leading-tight">
               {group.category}
             </h3>
             <ul className="mt-4 space-y-2">

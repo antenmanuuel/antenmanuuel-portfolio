@@ -27,6 +27,8 @@ export default {
         navy: "hsl(var(--navy))",
         coral: "hsl(var(--coral))",
         clay: "hsl(var(--clay))",
+        ink: "hsl(var(--ink))",
+        cta: "hsl(var(--cta))",
         parchment: "hsl(var(--parchment))",
         primary: {
           DEFAULT: "hsl(var(--primary))",

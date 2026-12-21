@@ -1,4 +1,14 @@
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { profile } from "@/data/portfolio";
+
+// three.js is loaded only when the footer comes near, so it never slows the first screen.
+const CitiesSkyline3D = lazy(() => import("@/components/CitiesSkyline3D"));
+
+/* One Marina City "corncob" tower: a rounded top and rows of scalloped balconies. */
+const marinaTower = (x: number) => {
+  const rows = Array.from({ length: 9 }, (_, i) => `M${x} ${110 + i * 9}q5 4 10 0q5 4 10 0`).join("");
+  return `M${x} 190V102q10 -12 20 0V190${rows}`;
+};
 
 /* Line drawing of the move: New York on the left, a flight across, Chicago on the right. */
 const Skyline = () => (
@@ -31,39 +41,76 @@ const Skyline = () => (
     <rect x="870" y="130" width="40" height="60" />
     <path d="M925 190l7-130h36l7 130M932 60l39 65M968 60l-39 65M940 60V18M960 60V18" />
     <path d="M990 190v-80h40v80M995 110V85h30v25M1002 85V65h16v20M1010 65V32" />
-    <rect x="1045" y="140" width="45" height="50" />
+    <path d={marinaTower(1047) + marinaTower(1070)} />
     <rect x="1100" y="80" width="40" height="110" />
     <rect x="1150" y="155" width="35" height="35" />
 
     <path d="M0 190h1200" />
     <text x="250" y="206" textAnchor="middle" fill="currentColor" stroke="none" fontSize="11" letterSpacing="3">
-      NEW YORK
+      NEW YORK · 40.71° N, 74.01° W
     </text>
     <text x="960" y="206" textAnchor="middle" fill="currentColor" stroke="none" fontSize="11" letterSpacing="3">
-      CHICAGO
+      CHICAGO · 41.88° N, 87.63° W
     </text>
   </svg>
 );
 
-const Footer = () => (
-  <footer>
-    <div className="bg-parchment pt-4 text-navy/50">
-      <div className="mx-auto max-w-[90rem] px-3">
-        <Skyline />
-      </div>
+const Footer = () => {
+  const area = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const watch = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNear(true);
+          watch.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    if (area.current) watch.observe(area.current);
+    return () => watch.disconnect();
+  }, []);
+
+  // The line drawing shows until the 3D model loads, and stays if WebGL is unavailable.
+  const lineArt = (
+    <div className="flex h-full items-end">
+      <Skyline />
     </div>
-    <div className="bg-navy text-white/75">
-      <div className="wrap flex flex-wrap items-center justify-between gap-4 py-6 text-sm">
-        <p>
-          © {new Date().getFullYear()} {profile.name}
+  );
+
+  return (
+    <footer>
+      <div className="bg-parchment pt-4 text-ink/50">
+        <div ref={area} className="mx-auto h-[300px] max-w-[90rem] px-3 sm:h-[380px] md:h-[460px]">
+          {near ? (
+            <Suspense fallback={lineArt}>
+              <CitiesSkyline3D fallback={lineArt} />
+            </Suspense>
+          ) : (
+            lineArt
+          )}
+        </div>
+        <p className="wrap flex flex-wrap justify-between gap-x-6 gap-y-1 pb-3 text-[11px] uppercase tracking-[0.25em]">
+          <span>New York · 40.71° N, 74.01° W</span>
+          <span className="hidden [@media(pointer:fine)]:inline">Drag to look around</span>
+          <span>Chicago · 41.88° N, 87.63° W</span>
         </p>
-        <p className="font-serif italic">From New York to Chicago · open to relocating</p>
-        <a href="#top" className="underline underline-offset-4 hover:text-white">
-          Back to top
-        </a>
       </div>
-    </div>
-  </footer>
-);
+      <div className="bg-navy text-white/75">
+        <div className="wrap flex flex-wrap items-center justify-between gap-4 py-6 text-sm">
+          <p>
+            © {new Date().getFullYear()} {profile.name}
+          </p>
+          <p className="font-serif italic">From New York to Chicago · open to relocating anywhere in the US</p>
+          <a href="#top" className="underline underline-offset-4 hover:text-white">
+            Back to top
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+};
 
 export default Footer;

@@ -9,7 +9,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
 const Index = () => (
-  <div id="top" className="backdrop">
+  <div id="top">
     <Navigation />
     <Hero />
     <About />

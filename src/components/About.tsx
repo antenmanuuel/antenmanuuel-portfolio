@@ -30,7 +30,7 @@ const About = () => (
           className={`photo reveal relative overflow-hidden rounded-2xl bg-navy max-md:aspect-[4/5] ${photo.className}`}
         >
           <img src={photo.src} alt={photo.alt} loading="lazy" className={`h-full w-full object-cover ${photo.focus}`} />
-          <figcaption className="absolute bottom-3 left-3 rounded-full bg-background/95 px-3 py-1.5 text-xs font-semibold text-navy md:text-sm">
+          <figcaption className="absolute bottom-3 left-3 rounded-full bg-background/95 px-3 py-1.5 text-xs font-semibold text-ink md:text-sm">
             {photo.caption}
           </figcaption>
         </figure>

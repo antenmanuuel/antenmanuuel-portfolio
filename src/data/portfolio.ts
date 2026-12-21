@@ -5,9 +5,10 @@ export const profile = {
   email: "antenmanuuel01@gmail.com",
   phone: "+1 (631) 202-7772",
   phoneHref: "tel:+16312027772",
-  location: "Wheeling, Illinois",
+  location: "the Chicago area",
   roles: ["Software Engineer", "Backend", "Full-Stack", "AI/ML"],
   seeking: "Seeking Summer 2027 Internships & Co-ops",
+  relocation: "Open to relocating anywhere in the US",
   strip: ["Java & Spring Boot", "React & TypeScript", "Python & FastAPI", "Oracle SQL", "RAG & LLM Apps", "Docker & CI/CD"],
   github: "https://github.com/antenmanuuel",
   linkedin: "https://www.linkedin.com/in/anten-manuuel/",
@@ -75,9 +76,9 @@ export const clubs = [
 ];
 
 export const lookingFor = [
-  { label: "Roles", value: "Software engineering internships and co-ops, summer 2027" },
-  { label: "Where", value: "United States, open to relocation" },
-  { label: "How", value: "In person, hybrid or fully remote" },
+  { label: "Roles", value: "Backend, full-stack and AI/ML software engineering internships and co-ops, summer 2027" },
+  { label: "Where", value: "Anywhere in the US. Happy to relocate." },
+  { label: "How", value: "In person, hybrid or fully remote, across time zones" },
 ];
 
 export interface Project {
@@ -116,6 +117,15 @@ export const projects: Project[] = [
     link: "https://github.com/antenmanuuel/p4sbu-sbu11",
   },
 ];
+
+/** The open station at the head of the Career Line: where I'm headed next. */
+export const nextStop = {
+  company: "Next stop: your team",
+  title: "Summer 2027 internship or co-op",
+  location: "Anywhere in the US",
+  period: "Summer 2027",
+  summary: "Backend, full-stack or AI/ML software engineering. In person, hybrid or remote, and happy to relocate.",
+};
 
 export const experience = [
   {

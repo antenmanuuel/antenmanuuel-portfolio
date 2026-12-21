@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
 import { navItems, profile } from "@/data/portfolio";
 
 const Navigation = () => {
@@ -35,13 +36,12 @@ const Navigation = () => {
         A floating pill: monogram, section links, then the resume.
         On small screens the monogram and resume share the top row and the links sit below.
       */}
-      <div className="mx-auto flex max-w-full flex-wrap items-stretch justify-between rounded-3xl border border-clay/25 bg-background/90 shadow-[0_6px_32px_hsl(var(--navy)/0.14)] backdrop-blur md:w-fit md:flex-nowrap md:rounded-full">
+      <div className="mx-auto flex max-w-full flex-wrap items-stretch justify-between rounded-3xl border border-clay/25 bg-background/90 shadow-[0_6px_32px_hsl(var(--shadow)/0.14)] backdrop-blur md:w-fit md:flex-nowrap md:rounded-full">
         <a
           href="#top"
-          aria-label={`${profile.name}, back to top`}
           className="flex items-center px-5 py-2 font-serif text-lg font-black italic md:border-r md:border-clay/20 md:px-6 md:py-0"
         >
-          AM
+          AM<span className="sr-only"> ({profile.name}), back to top</span>
         </a>
         <nav
           ref={nav}
@@ -64,14 +64,17 @@ const Navigation = () => {
             style={{ width: bar.width, transform: `translate(${bar.left}px, ${bar.top}px)`, opacity: active ? 1 : 0 }}
           />
         </nav>
-        <a
-          href={profile.resume}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="m-1.5 flex items-center whitespace-nowrap rounded-full bg-navy px-4 text-[11px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-primary md:px-5 md:text-xs"
-        >
-          Resume
-        </a>
+        <div className="flex items-stretch md:border-l md:border-clay/20 md:pl-1">
+          <ThemeToggle />
+          <a
+            href={profile.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="m-1.5 flex items-center whitespace-nowrap rounded-full bg-navy px-4 text-[11px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-primary dark:bg-coral dark:text-navy dark:hover:bg-ink md:px-5 md:text-xs"
+          >
+            Resume
+          </a>
+        </div>
       </div>
     </header>
   );
