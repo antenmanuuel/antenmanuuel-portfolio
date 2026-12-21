@@ -36,8 +36,6 @@
     --shadow: 229 48% 20%;
     /* The CTA Blue Line, for the experience route map. */
     --cta: 197 100% 44%;
-    /* Lake Michigan in the 3D footer. */
-    --lake: 199 68% 66%;
   }
 
   /* Night: deep navy paper, cream ink, and brighter coral and blue so accents stay legible. */
@@ -66,7 +64,6 @@
     --ink: 36 50% 94%;
     --shadow: 0 0% 0%;
     --cta: 197 100% 50%;
-    --lake: 199 70% 74%;
   }
 
   html {

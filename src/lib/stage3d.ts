@@ -6,45 +6,25 @@ import * as THREE from "three";
  * that only runs while the canvas is on screen, and full cleanup.
  */
 
-export type Role =
-  | "building"
-  | "dark"
-  | "ground"
-  | "river"
-  | "lake"
-  | "park"
-  | "liberty"
-  | "track"
-  | "train"
-  | "wheel"
-  | "edge"
-  | "path";
+export type Role = "building" | "dark" | "ground" | "track" | "train" | "edge";
 
-// A CSS variable name, or a fixed color for things that are the same in both themes.
+// The CSS variable each part is colored from.
 const ROLE_COLORS: Record<Role, string> = {
   building: "--card",
   dark: "--navy",
   ground: "--parchment",
-  river: "--cta",
-  lake: "--lake",
-  park: "#9cc08c",
-  liberty: "#7fb3a3",
   track: "--navy",
   train: "--cta",
-  wheel: "--coral",
   edge: "--ink",
-  path: "--ink",
 };
 
-export type Materials = Record<Role, THREE.MeshStandardMaterial | THREE.LineBasicMaterial | THREE.LineDashedMaterial>;
+export type Materials = Record<Role, THREE.MeshStandardMaterial | THREE.LineBasicMaterial>;
 
 // Reads a "h s% l%" CSS variable into a three.js color.
 export const cssColor = (name: string) => {
   const [h, s, l] = getComputedStyle(document.documentElement).getPropertyValue(name).trim().split(/\s+/);
   return new THREE.Color().setStyle(`hsl(${h}, ${s}, ${l})`);
 };
-
-const isDark = () => document.documentElement.classList.contains("dark");
 
 // A small seeded random, so generated blocks are the same on every visit.
 export const seeded = (seed: number) => () => {
@@ -66,12 +46,6 @@ export const makeKit = (group: THREE.Group, materials: Materials) => {
   /** A box standing on the ground, or on top of something at `base`. */
   const box = (x: number, z: number, w: number, d: number, h: number, role: Role = "building", base = 0) =>
     add(new THREE.BoxGeometry(w, h, d), role, x, base + h / 2, z);
-  /** A square tower that narrows toward the top. */
-  const taper = (x: number, z: number, bottom: number, top: number, h: number, role: Role = "building", base = 0) => {
-    const geometry = new THREE.CylinderGeometry(top, bottom, h, 4, 1);
-    geometry.rotateY(Math.PI / 4);
-    return add(geometry, role, x, base + h / 2, z);
-  };
   const mast = (x: number, z: number, base: number, h: number) =>
     add(new THREE.CylinderGeometry(0.12, 0.12, h, 6), "dark", x, base + h / 2, z, false);
   /** A seeded scatter of lower blocks on a grid, skipping anywhere `blocked` says. */
@@ -94,7 +68,7 @@ export const makeKit = (group: THREE.Group, materials: Materials) => {
       }
     }
   };
-  return { add, box, taper, mast, fillers };
+  return { add, box, mast, fillers };
 };
 
 interface StageOptions {
@@ -131,19 +105,12 @@ export const createStage = (el: HTMLElement, options: StageOptions) => {
       role,
       role === "edge"
         ? new THREE.LineBasicMaterial({ transparent: true, opacity: 0.55 })
-        : role === "path"
-          ? new THREE.LineDashedMaterial({ dashSize: 2, gapSize: 2.5, transparent: true, opacity: 0.6 })
-          : new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0 }),
+        : new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0 }),
     ]),
   ) as Materials;
 
   const paint = () => {
-    for (const role of Object.keys(ROLE_COLORS) as Role[]) {
-      const value = ROLE_COLORS[role];
-      materials[role].color.copy(value.startsWith("--") ? cssColor(value) : new THREE.Color(value));
-    }
-    // At night the pale water would glare, so it sinks halfway into the background.
-    if (isDark()) materials.lake.color.lerp(cssColor("--background"), 0.55);
+    for (const role of Object.keys(ROLE_COLORS) as Role[]) materials[role].color.copy(cssColor(ROLE_COLORS[role]));
   };
   paint();
   const themeWatch = new MutationObserver(paint);
@@ -186,7 +153,6 @@ export const createStage = (el: HTMLElement, options: StageOptions) => {
     target,
     materials,
     reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    touch: window.matchMedia("(pointer: coarse)").matches,
     /** Called every frame with elapsed seconds and the time since the last frame. */
     setFrame: (fn: (seconds: number, delta: number) => void) => {
       onFrame = fn;

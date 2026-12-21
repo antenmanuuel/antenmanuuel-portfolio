@@ -13,6 +13,7 @@ export const profile = {
   github: "https://github.com/antenmanuuel",
   linkedin: "https://www.linkedin.com/in/anten-manuuel/",
   resume: "/Anten_Manuuel_Resume.pdf",
+  source: "https://github.com/antenmanuuel/antenmanuuel-portfolio",
 };
 
 export const navItems = [
