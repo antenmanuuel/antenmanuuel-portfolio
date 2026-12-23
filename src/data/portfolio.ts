@@ -94,11 +94,11 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: "AI Flooring Platform",
+    title: "FloorWise AI",
     description:
       "A full-stack platform for a flooring sales and installation business. Clients request quotes and track installs and invoices; the owner runs quoting, scheduling and billing. A retrieval-based assistant answers customer questions, and 280+ automated tests cover its four services.",
     stack: ["React", "Java", "Spring Boot", "MySQL", "Python", "FastAPI", "LangChain", "ChromaDB", "Claude API", "Docker"],
-    link: "https://github.com/antenmanuuel/ai-flooring-business-platform",
+    link: "https://github.com/antenmanuuel/floorwise-ai",
     preview: "/images/ai-flooring-demo.jpg",
     demo: "/videos/ai-flooring-demo.mp4",
   },
@@ -115,7 +115,7 @@ export const projects: Project[] = [
     description:
       "Campus parking with reservations, navigation and payments. Dijkstra's algorithm on a Haversine-weighted graph finds the shortest path across 30+ modeled zones, and 16 Jest and Cypress suites cover booking and concurrent reservations.",
     stack: ["React", "Express.js", "MongoDB", "Mapbox", "Stripe"],
-    link: "https://github.com/antenmanuuel/p4sbu-sbu11",
+    link: "https://github.com/antenmanuuel/parkwise",
   },
 ];
 
