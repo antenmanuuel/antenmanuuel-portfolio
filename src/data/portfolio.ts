@@ -110,6 +110,7 @@ export const projects: Project[] = [
       "A research tool for seeing what transformer models pay attention to. Compares raw, rollout and flow-based attention, with token masking and word replacement.",
     stack: ["React", "D3.js", "FastAPI", "PyTorch", "Hugging Face"],
     link: "https://github.com/Team-Lasso/bert-attention-visualizer",
+    live: "https://bert-attention-visualizer.vercel.app",
     preview: "/images/bert-attention-visualizer.jpg",
   },
   {
