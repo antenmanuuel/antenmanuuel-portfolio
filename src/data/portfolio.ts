@@ -87,6 +87,8 @@ export interface Project {
   description: string;
   stack: string[];
   link: string;
+  /** Deployed site, linked beside GitHub. */
+  live?: string;
   preview?: string;
   /** Video that opens from the preview. */
   demo?: string;
@@ -116,6 +118,8 @@ export const projects: Project[] = [
       "Campus parking with reservations, navigation and payments. Dijkstra's algorithm on a Haversine-weighted graph finds the shortest path across 30+ modeled zones, and 16 Jest and Cypress suites cover booking and concurrent reservations.",
     stack: ["React", "Express.js", "MongoDB", "Mapbox", "Stripe"],
     link: "https://github.com/antenmanuuel/parkwise",
+    live: "https://parkwise-lake.vercel.app",
+    preview: "/images/parkwise.jpg",
   },
 ];
 

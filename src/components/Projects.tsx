@@ -32,7 +32,7 @@ const Projects = () => (
                     </li>
                   ))}
                 </ul>
-                <div className="mt-auto">
+                <div className="mt-auto flex flex-wrap gap-x-6 gap-y-3">
                   {/* The link's ::after covers the tile, so the whole tile opens GitHub. */}
                   <a
                     href={project.link}
@@ -43,6 +43,18 @@ const Projects = () => (
                   >
                     View on GitHub
                   </a>
+                  {/* Raised above the tile-wide GitHub link so it gets its own clicks. */}
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit the ${project.title} live site`}
+                      className="relative z-10 text-xs font-bold uppercase tracking-[0.14em] text-clay underline underline-offset-4"
+                    >
+                      Visit live site
+                    </a>
+                  )}
                 </div>
               </div>
               {project.preview &&
