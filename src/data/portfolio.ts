@@ -148,9 +148,9 @@ export const experience = [
     location: "Deerfield, IL",
     period: "Aug. 2025 – Jul. 2026",
     points: [
-      "Refactored IC+ pharmacy applications with Java EE, JSP, HTML5 and DOM APIs to support Microsoft Edge, cutting rendering errors by 94% across 8,500+ stores and 20,000+ operators.",
-      "Extended SOAP service contracts and added field validation in Java and Spring for IC+ backend integrations, supporting 15+ clinical and regulatory data fields.",
-      "Optimized Oracle SQL queries and stored procedures in Java/JDBC reporting, cutting query execution time by 45%.",
+      "Reduced rendering errors by 94% across 8,500+ stores and 20,000+ operators by refactoring IC+ pharmacy applications with Java EE, JSP, HTML5 and DOM APIs for Microsoft Edge compatibility.",
+      "Supported 15+ clinical and regulatory data fields in IC+ backend integrations by extending SOAP service contracts and adding field validation in Java and Spring.",
+      "Cut query execution time by 45% in Java/JDBC reporting by optimizing Oracle SQL queries and stored procedures.",
     ],
   },
   {
@@ -159,9 +159,9 @@ export const experience = [
     location: "Deerfield, IL",
     period: "Jun. 2024 – Aug. 2024",
     points: [
-      "Developed a reconciliation tool with React, Tailwind CSS and Spring Boot that automated reporting and replaced Tableau, saving $30K+ a year in licensing.",
-      "Unified data from multiple Oracle databases into a single reporting view, improving consistency across 10M+ prescriptions and 200M+ drug transactions.",
-      "Ran 10+ regression tests with Postman and analyzed Microsoft Azure logs to verify Specialty pharmacy API responses and trace service failures.",
+      "Saved $30K+ a year in licensing costs by developing a reconciliation tool with React, Tailwind CSS and Spring Boot that automated reporting and replaced Tableau.",
+      "Improved reporting consistency across 10M+ prescriptions and 200M+ drug transactions by unifying data from multiple Oracle databases into a single reporting view.",
+      "Verified Specialty pharmacy API responses and traced service failures across 10+ regression tests, using Postman and Microsoft Azure logs.",
     ],
   },
   {
