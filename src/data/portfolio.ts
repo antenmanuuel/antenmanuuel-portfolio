@@ -154,17 +154,6 @@ export const experience = [
     ],
   },
   {
-    title: "Machine Learning Researcher",
-    company: "Stony Brook University",
-    location: "Stony Brook, NY",
-    period: "Jan. 2025 – May 2025",
-    points: [
-      "Built a full-stack attention visualizer with React (Vite), D3.js, Tailwind CSS and FastAPI, helping 500+ researchers interpret transformer behavior across BERT, RoBERTa, DistilBERT and TinyBERT.",
-      "Implemented raw, rollout and flow-based attention views with token masking and word replacement analysis, reducing model debugging time by 40%.",
-      "Automated deployment with GitHub Actions, with 99% uptime across Vercel (frontend) and Hugging Face Spaces (backend).",
-    ],
-  },
-  {
     title: "Software Engineer Intern",
     company: "Walgreens",
     location: "Deerfield, IL",
