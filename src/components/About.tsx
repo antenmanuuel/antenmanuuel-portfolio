@@ -15,7 +15,7 @@ const About = () => (
         <p>
           I'm now pursuing a master's in Information Technology and Management at Illinois Tech. Outside of that I keep
           learning by building, mostly full-stack apps and tools that use language models. My interest in NLP goes back
-          to the BERT Attention Visualizer, which helps researchers see what transformer models focus on.
+          to the Transformer Attention Visualizer, which helps researchers see what transformer models focus on.
         </p>
       </div>
     </div>

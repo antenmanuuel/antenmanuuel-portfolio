@@ -96,9 +96,9 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: "RxAssist",
+    title: "RxAssist AI",
     description:
-      "Search, compare and verify public drug labels in plain English, with answers that link back to the original label. It searches 137 labels by meaning and by exact words, and code checks every quote against the label before you see it. An MCP server gives Claude Code the same search through 11 read-only tools. An educational project, not medical advice.",
+      "Search, compare and verify public drug labels in plain English, with answers that link back to the original label. It answered 60 of 61 held-out questions, each citing an expected label section. An agent with an 11-tool MCP server picked the right tools for 92% of a 24-question benchmark, and Redis caching cut p95 latency for repeated searches by 94% with 20 simulated users. An educational project, not medical advice.",
     stack: ["Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL", "pgvector", "OpenSearch", "Redis", "LangGraph", "LangChain", "MCP", "Claude API", "Docker"],
     link: "https://github.com/antenmanuuel/rxassist",
     preview: "/images/rxassist.jpg",
@@ -106,17 +106,17 @@ export const projects: Project[] = [
   {
     title: "FloorWise AI",
     description:
-      "A full-stack platform for a flooring sales and installation business. Clients request quotes and track installs and invoices; the owner runs quoting, scheduling and billing. A retrieval-based assistant answers customer questions, and 280+ automated tests cover its four services.",
+      "A full-stack platform for a flooring sales and installation business. Clients request quotes and track installs and invoices; the owner runs quoting, scheduling and billing. A RAG assistant with hybrid search, reranking and grounding checks found the right source for all 40 evaluation questions, and structured price filters cut over-budget recommendations from 40% to 0%. 280+ automated tests cover its workflows.",
     stack: ["React", "Java", "Spring Boot", "MySQL", "Python", "FastAPI", "LangChain", "ChromaDB", "Claude API", "Docker"],
     link: "https://github.com/antenmanuuel/floorwise-ai",
     preview: "/images/ai-flooring-demo.jpg",
     demo: "/videos/ai-flooring-demo.mp4",
   },
   {
-    title: "BERT Attention Visualizer",
+    title: "Transformer Attention Visualizer",
     description:
-      "A research tool for seeing what transformer models pay attention to. Compares raw, rollout and flow-based attention, with token masking and word replacement.",
-    stack: ["React", "D3.js", "FastAPI", "PyTorch", "Hugging Face"],
+      "A research tool from Stony Brook for seeing what BERT, RoBERTa, DistilBERT and TinyBERT pay attention to, across up to 144 attention heads. Its max-flow attention algorithm raised correlation with gradient-based word importance by 85% over raw attention on a 300-sentence benchmark.",
+    stack: ["React", "TypeScript", "D3.js", "Python", "FastAPI", "PyTorch", "SciPy", "Hugging Face", "Docker"],
     link: "https://github.com/Team-Lasso/bert-attention-visualizer",
     live: "https://bert-attention-visualizer-seven.vercel.app",
     preview: "/images/bert-attention-visualizer.jpg",
@@ -148,11 +148,9 @@ export const experience = [
     location: "Deerfield, IL",
     period: "Aug. 2025 – Jul. 2026",
     points: [
-      "Modernized legacy IC+ pharmacy applications built on Java EE and JSP for Microsoft Edge, supporting 20,000+ operators across 8,500+ stores.",
-      "Replaced browser-dependent JavaScript and legacy controls with HTML5 and standard DOM APIs, cutting client-side rendering errors by 94%.",
-      "Tuned Oracle SQL queries, stored procedures and JDBC data access, cutting reporting query times by 45%.",
-      "Extended SOAP service contracts and added field validation in Java and Spring for 15+ clinical and regulatory data fields.",
-      "Used GitHub Copilot for Java/JSP refactoring and unit tests, improving development productivity by 30%.",
+      "Refactored IC+ pharmacy applications with Java EE, JSP, HTML5 and DOM APIs to support Microsoft Edge, cutting rendering errors by 94% across 8,500+ stores and 20,000+ operators.",
+      "Extended SOAP service contracts and added field validation in Java and Spring for IC+ backend integrations, supporting 15+ clinical and regulatory data fields.",
+      "Optimized Oracle SQL queries and stored procedures in Java/JDBC reporting, cutting query execution time by 45%.",
     ],
   },
   {
@@ -172,10 +170,9 @@ export const experience = [
     location: "Deerfield, IL",
     period: "Jun. 2024 – Aug. 2024",
     points: [
-      "Built a reconciliation reporting tool with React, Tailwind CSS and Spring Boot that replaced Tableau and saved $30K+ a year in licensing.",
-      "Combined reporting data from multiple Oracle databases into one view covering 10M+ prescriptions and 200M+ drug transactions.",
-      "Designed Figma prototypes that made report generation simpler for non-technical Production Support staff.",
-      "Ran 10+ Postman regression tests on Specialty pharmacy microservices and traced failures through Microsoft Azure logs.",
+      "Developed a reconciliation tool with React, Tailwind CSS and Spring Boot that automated reporting and replaced Tableau, saving $30K+ a year in licensing.",
+      "Unified data from multiple Oracle databases into a single reporting view, improving consistency across 10M+ prescriptions and 200M+ drug transactions.",
+      "Ran 10+ regression tests with Postman and analyzed Microsoft Azure logs to verify Specialty pharmacy API responses and trace service failures.",
     ],
   },
   {
@@ -206,7 +203,7 @@ export const education: Education[] = [
     degree: "M.S. in Information Technology and Management",
     gpa: "4.0",
     location: "Chicago, IL",
-    period: "Expected May 2028",
+    period: "Aug. 2026 – May 2028 (Expected)",
   },
   {
     school: "Stony Brook University",
@@ -229,18 +226,36 @@ export const education: Education[] = [
 ];
 
 export const skills = [
-  { category: "Languages", items: ["Java", "Python", "JavaScript", "TypeScript", "SQL"] },
-  { category: "Frontend", items: ["React", "D3.js", "Tailwind CSS", "HTML", "CSS"] },
+  {
+    category: "Languages",
+    items: ["Java", "Python", "JavaScript", "TypeScript", "SQL"],
+  },
+  {
+    category: "Frontend",
+    items: ["React", "Next.js", "D3.js", "Tailwind CSS", "HTML", "CSS", "JSP"],
+  },
   {
     category: "Backend",
-    items: ["Spring Boot", "Spring Framework", "Spring Security", "Spring JDBC", "Java EE (J2EE)", "JSP", "Node.js", "Express.js", "FastAPI", "Oracle Tuxedo"],
+    items: ["Spring Boot", "Spring Framework", "Spring JDBC", "Java EE (J2EE)", "Node.js", "Express.js", "FastAPI"],
   },
-  { category: "Databases", items: ["Oracle DB", "PostgreSQL", "MySQL", "MongoDB", "ChromaDB"] },
-  { category: "AI and ML", items: ["Hugging Face Transformers", "PyTorch", "NumPy", "LangChain", "RAG", "Anthropic Claude API"] },
-  { category: "Testing", items: ["Jest", "Cypress", "Postman"] },
-  { category: "AI-assisted development", items: ["Claude Code", "GitHub Copilot"] },
   {
-    category: "Cloud and DevOps",
-    items: ["Microsoft Azure", "Docker", "Git", "SVN", "GitHub Actions (CI/CD)", "Vercel", "Hugging Face Spaces"],
+    category: "Databases, search and caching",
+    items: ["Oracle DB", "PostgreSQL", "MySQL", "MongoDB", "ChromaDB", "pgvector", "OpenSearch", "Redis"],
+  },
+  {
+    category: "AI and ML",
+    items: ["LangChain", "LangGraph", "Claude API", "RAG", "Model Context Protocol (MCP)", "Hugging Face Transformers", "PyTorch", "SciPy"],
+  },
+  {
+    category: "Testing",
+    items: ["Jest", "Cypress", "Postman"],
+  },
+  {
+    category: "AI development tools",
+    items: ["GitHub Copilot", "Claude Code"],
+  },
+  {
+    category: "Cloud and developer tools",
+    items: ["Microsoft Azure", "Docker", "Git", "GitHub Actions"],
   },
 ];
