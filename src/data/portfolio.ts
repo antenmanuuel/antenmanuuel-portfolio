@@ -96,6 +96,14 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "RxAssist",
+    description:
+      "Search, compare and verify public drug labels in plain English, with answers that link back to the original label. It searches 137 labels by meaning and by exact words, and code checks every quote against the label before you see it. An MCP server gives Claude Code the same search through 11 read-only tools. An educational project, not medical advice.",
+    stack: ["Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL", "pgvector", "OpenSearch", "Redis", "LangGraph", "LangChain", "MCP", "Claude API", "Docker"],
+    link: "https://github.com/antenmanuuel/rxassist",
+    preview: "/images/rxassist.jpg",
+  },
+  {
     title: "FloorWise AI",
     description:
       "A full-stack platform for a flooring sales and installation business. Clients request quotes and track installs and invoices; the owner runs quoting, scheduling and billing. A retrieval-based assistant answers customer questions, and 280+ automated tests cover its four services.",
