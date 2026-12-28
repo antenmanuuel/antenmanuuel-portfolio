@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Status
+
+This repo is no longer the live portfolio. Make content and design changes in the `antenmanuuel.github.io` repo, which deploys to https://antenmanuuel.github.io/. `vercel.json` here redirects https://antenmanuuel-portfolio.vercel.app to that site. Keep it, the Vercel project and its address: job applications already sent link there.
+
 ## Commands
 
 ```bash

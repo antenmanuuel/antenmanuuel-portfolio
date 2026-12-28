@@ -1,6 +1,8 @@
 # Anten Manuuel — Portfolio
 
-**Live site:** https://antenmanuuel-portfolio.vercel.app
+**Live site:** https://antenmanuuel.github.io
+
+> The portfolio now lives in [antenmanuuel.github.io](https://github.com/antenmanuuel/antenmanuuel.github.io). This repo only redirects the old address, https://antenmanuuel-portfolio.vercel.app, to the live site (see `vercel.json`).
 
 Personal portfolio of Anten Manuuel, a software engineer (ex-Walgreens) and M.S. student at Illinois Tech, seeking summer 2027 internships and co-ops anywhere in the US (open to relocating).
 
